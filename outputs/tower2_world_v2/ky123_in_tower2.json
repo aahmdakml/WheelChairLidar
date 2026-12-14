@@ -1,0 +1,41 @@
+{
+  "world": "tower2_floor2_v2_with_ky123",
+  "source_model": "WheelChairSimul/wheelchair_simul/models/mysella_ky123/model.sdf",
+  "model_name": "mysella_ky123",
+  "spawn_pose_xyz_rpy_m_rad": [
+    19.8,
+    9.0,
+    0.01,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "model_mass_kg": 33.9,
+  "cog_model_xyz_m": [
+    -0.13421828908554573,
+    0.0,
+    0.31545722713864305
+  ],
+  "cog_world_xyz_m": [
+    19.665781710914455,
+    9.0,
+    0.32545722713864306
+  ],
+  "link_count": 11,
+  "joint_count": 10,
+  "joint_names": [
+    "lidar_mount_joint",
+    "left_drive_joint",
+    "right_drive_joint",
+    "left_caster_swivel_joint",
+    "left_caster_roll_joint",
+    "right_caster_swivel_joint",
+    "right_caster_roll_joint",
+    "battery_pack_fixed_joint",
+    "left_motor_fixed_joint",
+    "right_motor_fixed_joint"
+  ],
+  "control_topic": "/wheelchair/cmd_vel",
+  "lidar_topic": "/wheelchair/scan",
+  "cog_marker": "visual only; no added collision, mass, link, or joint"
+}

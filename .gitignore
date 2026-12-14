@@ -1,0 +1,17 @@
+# Python / ROS / CMake outputs
+__pycache__/
+*.py[cod]
+**/build/
+**/install/
+**/log/
+**/logs/
+work/tower2_world_plan/rviz_panel_ws/
+
+# Gazebo and user-local runtime state
+.gz/
+.ros/
+*.log
+
+# Experiment outputs. Keep curated previews/SDF under outputs tracked.
+outputs/tower2_world_v2/maps/
+outputs/tower2_world_v2/bags/
