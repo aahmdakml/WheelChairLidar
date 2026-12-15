@@ -1,0 +1,895 @@
+{
+  "name": "tower2_floor2_v1",
+  "units": "m",
+  "origin": "grid A/3; +X east to G, +Y north to 1, +Z up",
+  "grid_extent": {
+    "x": 39.6,
+    "y": 17.8
+  },
+  "floor_top_z": 0.0,
+  "wall_height": 3.0,
+  "wall_thickness_by_kind": {
+    "exterior": 0.2,
+    "partition": 0.15,
+    "core": 0.15,
+    "service": 0.15,
+    "office": 0.15
+  },
+  "excluded": [
+    "north deck",
+    "west exterior terrace",
+    "east bridge"
+  ],
+  "walls": [
+    {
+      "name": "exterior_south",
+      "x1": 0,
+      "y1": 0,
+      "x2": 39.6,
+      "y2": 0,
+      "kind": "exterior",
+      "confidence": "grid",
+      "thickness": 0.2,
+      "height": 3.0
+    },
+    {
+      "name": "exterior_north",
+      "x1": 0,
+      "y1": 17.8,
+      "x2": 39.6,
+      "y2": 17.8,
+      "kind": "exterior",
+      "confidence": "grid",
+      "thickness": 0.2,
+      "height": 3.0
+    },
+    {
+      "name": "exterior_west",
+      "x1": 0,
+      "y1": 0,
+      "x2": 0,
+      "y2": 17.8,
+      "kind": "exterior",
+      "confidence": "grid",
+      "thickness": 0.2,
+      "height": 3.0
+    },
+    {
+      "name": "exterior_east",
+      "x1": 39.6,
+      "y1": 0,
+      "x2": 39.6,
+      "y2": 17.8,
+      "kind": "exterior",
+      "confidence": "grid",
+      "thickness": 0.2,
+      "height": 3.0
+    },
+    {
+      "name": "west_core_face_1",
+      "x1": 7.2,
+      "y1": 0,
+      "x2": 7.2,
+      "y2": 7.55,
+      "kind": "partition",
+      "confidence": "visible_plus_assumed_opening",
+      "thickness": 0.15,
+      "height": 3.0
+    },
+    {
+      "name": "west_core_face_end",
+      "x1": 7.2,
+      "y1": 9.15,
+      "x2": 7.2,
+      "y2": 17.8,
+      "kind": "partition",
+      "confidence": "visible_plus_assumed_opening",
+      "thickness": 0.15,
+      "height": 3.0
+    },
+    {
+      "name": "east_core_face_1",
+      "x1": 32.4,
+      "y1": 0,
+      "x2": 32.4,
+      "y2": 7.55,
+      "kind": "partition",
+      "confidence": "visible_plus_assumed_opening",
+      "thickness": 0.15,
+      "height": 3.0
+    },
+    {
+      "name": "east_core_face_end",
+      "x1": 32.4,
+      "y1": 9.15,
+      "x2": 32.4,
+      "y2": 17.8,
+      "kind": "partition",
+      "confidence": "visible_plus_assumed_opening",
+      "thickness": 0.15,
+      "height": 3.0
+    },
+    {
+      "name": "west_core_mid",
+      "x1": 0,
+      "y1": 10.8,
+      "x2": 7.2,
+      "y2": 10.8,
+      "kind": "core",
+      "confidence": "interpreted",
+      "thickness": 0.15,
+      "height": 3.0
+    },
+    {
+      "name": "west_core_stair_lift",
+      "x1": 0,
+      "y1": 14.6,
+      "x2": 7.2,
+      "y2": 14.6,
+      "kind": "core",
+      "confidence": "interpreted",
+      "thickness": 0.15,
+      "height": 3.0
+    },
+    {
+      "name": "west_lift_split_1",
+      "x1": 2.2,
+      "y1": 10.8,
+      "x2": 2.2,
+      "y2": 14.6,
+      "kind": "core",
+      "confidence": "interpreted",
+      "thickness": 0.15,
+      "height": 3.0
+    },
+    {
+      "name": "west_lift_split_2",
+      "x1": 4.7,
+      "y1": 10.8,
+      "x2": 4.7,
+      "y2": 14.6,
+      "kind": "core",
+      "confidence": "interpreted",
+      "thickness": 0.15,
+      "height": 3.0
+    },
+    {
+      "name": "east_service_mid",
+      "x1": 32.4,
+      "y1": 10.8,
+      "x2": 39.6,
+      "y2": 10.8,
+      "kind": "core",
+      "confidence": "interpreted",
+      "thickness": 0.15,
+      "height": 3.0
+    },
+    {
+      "name": "east_service_split",
+      "x1": 32.4,
+      "y1": 14.25,
+      "x2": 39.6,
+      "y2": 14.25,
+      "kind": "core",
+      "confidence": "interpreted",
+      "thickness": 0.15,
+      "height": 3.0
+    },
+    {
+      "name": "east_service_vertical_1",
+      "x1": 35.0,
+      "y1": 14.25,
+      "x2": 35.0,
+      "y2": 17.8,
+      "kind": "core",
+      "confidence": "interpreted",
+      "thickness": 0.15,
+      "height": 3.0
+    },
+    {
+      "name": "east_service_vertical_2",
+      "x1": 37.25,
+      "y1": 14.25,
+      "x2": 37.25,
+      "y2": 17.8,
+      "kind": "core",
+      "confidence": "interpreted",
+      "thickness": 0.15,
+      "height": 3.0
+    },
+    {
+      "name": "east_lift_north",
+      "x1": 32.4,
+      "y1": 7.3,
+      "x2": 39.6,
+      "y2": 7.3,
+      "kind": "core",
+      "confidence": "interpreted",
+      "thickness": 0.15,
+      "height": 3.0
+    },
+    {
+      "name": "east_stair_north",
+      "x1": 32.4,
+      "y1": 3.0,
+      "x2": 39.6,
+      "y2": 3.0,
+      "kind": "core",
+      "confidence": "interpreted",
+      "thickness": 0.15,
+      "height": 3.0
+    },
+    {
+      "name": "east_lift_split_1",
+      "x1": 35.1,
+      "y1": 3.0,
+      "x2": 35.1,
+      "y2": 7.3,
+      "kind": "core",
+      "confidence": "interpreted",
+      "thickness": 0.15,
+      "height": 3.0
+    },
+    {
+      "name": "east_lift_split_2",
+      "x1": 37.25,
+      "y1": 3.0,
+      "x2": 37.25,
+      "y2": 7.3,
+      "kind": "core",
+      "confidence": "interpreted",
+      "thickness": 0.15,
+      "height": 3.0
+    },
+    {
+      "name": "service_west_north",
+      "x1": 12.6,
+      "y1": 10.8,
+      "x2": 12.6,
+      "y2": 17.8,
+      "kind": "service",
+      "confidence": "user_direction",
+      "thickness": 0.15,
+      "height": 3.0
+    },
+    {
+      "name": "service_west_south",
+      "x1": 12.6,
+      "y1": 0,
+      "x2": 12.6,
+      "y2": 7.3,
+      "kind": "service",
+      "confidence": "user_direction",
+      "thickness": 0.15,
+      "height": 3.0
+    },
+    {
+      "name": "service_east_north",
+      "x1": 27.2,
+      "y1": 10.8,
+      "x2": 27.2,
+      "y2": 17.8,
+      "kind": "service",
+      "confidence": "user_direction",
+      "thickness": 0.15,
+      "height": 3.0
+    },
+    {
+      "name": "service_east_south",
+      "x1": 27.2,
+      "y1": 0,
+      "x2": 27.2,
+      "y2": 7.3,
+      "kind": "service",
+      "confidence": "user_direction",
+      "thickness": 0.15,
+      "height": 3.0
+    },
+    {
+      "name": "service_north_entrances_1",
+      "x1": 12.6,
+      "y1": 10.8,
+      "x2": 15.35,
+      "y2": 10.8,
+      "kind": "service",
+      "confidence": "user_direction_approx_opening",
+      "thickness": 0.15,
+      "height": 3.0
+    },
+    {
+      "name": "service_north_entrances_2",
+      "x1": 16.95,
+      "y1": 10.8,
+      "x2": 22.25,
+      "y2": 10.8,
+      "kind": "service",
+      "confidence": "user_direction_approx_opening",
+      "thickness": 0.15,
+      "height": 3.0
+    },
+    {
+      "name": "service_north_entrances_end",
+      "x1": 23.85,
+      "y1": 10.8,
+      "x2": 27.2,
+      "y2": 10.8,
+      "kind": "service",
+      "confidence": "user_direction_approx_opening",
+      "thickness": 0.15,
+      "height": 3.0
+    },
+    {
+      "name": "service_south_entrances_1",
+      "x1": 12.6,
+      "y1": 7.3,
+      "x2": 15.35,
+      "y2": 7.3,
+      "kind": "service",
+      "confidence": "user_direction_approx_opening",
+      "thickness": 0.15,
+      "height": 3.0
+    },
+    {
+      "name": "service_south_entrances_2",
+      "x1": 16.95,
+      "y1": 7.3,
+      "x2": 22.25,
+      "y2": 7.3,
+      "kind": "service",
+      "confidence": "user_direction_approx_opening",
+      "thickness": 0.15,
+      "height": 3.0
+    },
+    {
+      "name": "service_south_entrances_end",
+      "x1": 23.85,
+      "y1": 7.3,
+      "x2": 27.2,
+      "y2": 7.3,
+      "kind": "service",
+      "confidence": "user_direction_approx_opening",
+      "thickness": 0.15,
+      "height": 3.0
+    },
+    {
+      "name": "service_north_divider",
+      "x1": 19.9,
+      "y1": 10.8,
+      "x2": 19.9,
+      "y2": 17.8,
+      "kind": "service",
+      "confidence": "user_direction",
+      "thickness": 0.15,
+      "height": 3.0
+    },
+    {
+      "name": "service_south_divider",
+      "x1": 19.9,
+      "y1": 0,
+      "x2": 19.9,
+      "y2": 7.3,
+      "kind": "service",
+      "confidence": "user_direction",
+      "thickness": 0.15,
+      "height": 3.0
+    },
+    {
+      "name": "office_west_north_side_1",
+      "x1": 10.8,
+      "y1": 10.8,
+      "x2": 10.8,
+      "y2": 11.75,
+      "kind": "office",
+      "confidence": "approx_opening",
+      "thickness": 0.15,
+      "height": 3.0
+    },
+    {
+      "name": "office_west_north_side_2",
+      "x1": 10.8,
+      "y1": 12.65,
+      "x2": 10.8,
+      "y2": 14.55,
+      "kind": "office",
+      "confidence": "approx_opening",
+      "thickness": 0.15,
+      "height": 3.0
+    },
+    {
+      "name": "office_west_north_side_end",
+      "x1": 10.8,
+      "y1": 15.45,
+      "x2": 10.8,
+      "y2": 17.8,
+      "kind": "office",
+      "confidence": "approx_opening",
+      "thickness": 0.15,
+      "height": 3.0
+    },
+    {
+      "name": "office_west_south_side_1",
+      "x1": 10.8,
+      "y1": 0,
+      "x2": 10.8,
+      "y2": 1.35,
+      "kind": "office",
+      "confidence": "approx_opening",
+      "thickness": 0.15,
+      "height": 3.0
+    },
+    {
+      "name": "office_west_south_side_2",
+      "x1": 10.8,
+      "y1": 2.25,
+      "x2": 10.8,
+      "y2": 4.75,
+      "kind": "office",
+      "confidence": "approx_opening",
+      "thickness": 0.15,
+      "height": 3.0
+    },
+    {
+      "name": "office_west_south_side_end",
+      "x1": 10.8,
+      "y1": 5.65,
+      "x2": 10.8,
+      "y2": 7.3,
+      "kind": "office",
+      "confidence": "approx_opening",
+      "thickness": 0.15,
+      "height": 3.0
+    },
+    {
+      "name": "office_east_north_side_1",
+      "x1": 29.0,
+      "y1": 10.8,
+      "x2": 29.0,
+      "y2": 11.75,
+      "kind": "office",
+      "confidence": "approx_opening",
+      "thickness": 0.15,
+      "height": 3.0
+    },
+    {
+      "name": "office_east_north_side_2",
+      "x1": 29.0,
+      "y1": 12.65,
+      "x2": 29.0,
+      "y2": 14.55,
+      "kind": "office",
+      "confidence": "approx_opening",
+      "thickness": 0.15,
+      "height": 3.0
+    },
+    {
+      "name": "office_east_north_side_end",
+      "x1": 29.0,
+      "y1": 15.45,
+      "x2": 29.0,
+      "y2": 17.8,
+      "kind": "office",
+      "confidence": "approx_opening",
+      "thickness": 0.15,
+      "height": 3.0
+    },
+    {
+      "name": "office_east_south_side_1",
+      "x1": 29.0,
+      "y1": 0,
+      "x2": 29.0,
+      "y2": 1.35,
+      "kind": "office",
+      "confidence": "approx_opening",
+      "thickness": 0.15,
+      "height": 3.0
+    },
+    {
+      "name": "office_east_south_side_2",
+      "x1": 29.0,
+      "y1": 2.25,
+      "x2": 29.0,
+      "y2": 4.75,
+      "kind": "office",
+      "confidence": "approx_opening",
+      "thickness": 0.15,
+      "height": 3.0
+    },
+    {
+      "name": "office_east_south_side_end",
+      "x1": 29.0,
+      "y1": 5.65,
+      "x2": 29.0,
+      "y2": 7.3,
+      "kind": "office",
+      "confidence": "approx_opening",
+      "thickness": 0.15,
+      "height": 3.0
+    },
+    {
+      "name": "office_west_north_front",
+      "x1": 7.2,
+      "y1": 10.8,
+      "x2": 10.8,
+      "y2": 10.8,
+      "kind": "office",
+      "confidence": "interpreted",
+      "thickness": 0.15,
+      "height": 3.0
+    },
+    {
+      "name": "office_west_north_split",
+      "x1": 7.2,
+      "y1": 14.25,
+      "x2": 10.8,
+      "y2": 14.25,
+      "kind": "office",
+      "confidence": "interpreted",
+      "thickness": 0.15,
+      "height": 3.0
+    },
+    {
+      "name": "office_west_south_front",
+      "x1": 7.2,
+      "y1": 7.3,
+      "x2": 10.8,
+      "y2": 7.3,
+      "kind": "office",
+      "confidence": "interpreted",
+      "thickness": 0.15,
+      "height": 3.0
+    },
+    {
+      "name": "office_west_south_split",
+      "x1": 7.2,
+      "y1": 3.0,
+      "x2": 10.8,
+      "y2": 3.0,
+      "kind": "office",
+      "confidence": "interpreted",
+      "thickness": 0.15,
+      "height": 3.0
+    },
+    {
+      "name": "office_east_north_front",
+      "x1": 29.0,
+      "y1": 10.8,
+      "x2": 32.4,
+      "y2": 10.8,
+      "kind": "office",
+      "confidence": "interpreted",
+      "thickness": 0.15,
+      "height": 3.0
+    },
+    {
+      "name": "office_east_north_split",
+      "x1": 29.0,
+      "y1": 14.25,
+      "x2": 32.4,
+      "y2": 14.25,
+      "kind": "office",
+      "confidence": "interpreted",
+      "thickness": 0.15,
+      "height": 3.0
+    },
+    {
+      "name": "office_east_south_front",
+      "x1": 29.0,
+      "y1": 7.3,
+      "x2": 32.4,
+      "y2": 7.3,
+      "kind": "office",
+      "confidence": "interpreted",
+      "thickness": 0.15,
+      "height": 3.0
+    },
+    {
+      "name": "office_east_south_split",
+      "x1": 29.0,
+      "y1": 3.0,
+      "x2": 32.4,
+      "y2": 3.0,
+      "kind": "office",
+      "confidence": "interpreted",
+      "thickness": 0.15,
+      "height": 3.0
+    }
+  ],
+  "openings": [
+    {
+      "name": "west_core_face_opening_1",
+      "x1": 7.2,
+      "y1": 7.55,
+      "x2": 7.2,
+      "y2": 9.15,
+      "width": 1.6000000000000005,
+      "confidence": "visible_plus_assumed_opening"
+    },
+    {
+      "name": "east_core_face_opening_1",
+      "x1": 32.4,
+      "y1": 7.55,
+      "x2": 32.4,
+      "y2": 9.15,
+      "width": 1.6000000000000005,
+      "confidence": "visible_plus_assumed_opening"
+    },
+    {
+      "name": "service_north_entrances_opening_1",
+      "x1": 15.35,
+      "y1": 10.8,
+      "x2": 16.95,
+      "y2": 10.8,
+      "width": 1.5999999999999996,
+      "confidence": "user_direction_approx_opening"
+    },
+    {
+      "name": "service_north_entrances_opening_2",
+      "x1": 22.25,
+      "y1": 10.8,
+      "x2": 23.85,
+      "y2": 10.8,
+      "width": 1.6000000000000014,
+      "confidence": "user_direction_approx_opening"
+    },
+    {
+      "name": "service_south_entrances_opening_1",
+      "x1": 15.35,
+      "y1": 7.3,
+      "x2": 16.95,
+      "y2": 7.3,
+      "width": 1.5999999999999996,
+      "confidence": "user_direction_approx_opening"
+    },
+    {
+      "name": "service_south_entrances_opening_2",
+      "x1": 22.25,
+      "y1": 7.3,
+      "x2": 23.85,
+      "y2": 7.3,
+      "width": 1.6000000000000014,
+      "confidence": "user_direction_approx_opening"
+    },
+    {
+      "name": "office_west_north_side_opening_1",
+      "x1": 10.8,
+      "y1": 11.75,
+      "x2": 10.8,
+      "y2": 12.65,
+      "width": 0.9000000000000004,
+      "confidence": "approx_opening"
+    },
+    {
+      "name": "office_west_north_side_opening_2",
+      "x1": 10.8,
+      "y1": 14.55,
+      "x2": 10.8,
+      "y2": 15.45,
+      "width": 0.8999999999999986,
+      "confidence": "approx_opening"
+    },
+    {
+      "name": "office_west_south_side_opening_1",
+      "x1": 10.8,
+      "y1": 1.35,
+      "x2": 10.8,
+      "y2": 2.25,
+      "width": 0.8999999999999999,
+      "confidence": "approx_opening"
+    },
+    {
+      "name": "office_west_south_side_opening_2",
+      "x1": 10.8,
+      "y1": 4.75,
+      "x2": 10.8,
+      "y2": 5.65,
+      "width": 0.9000000000000004,
+      "confidence": "approx_opening"
+    },
+    {
+      "name": "office_east_north_side_opening_1",
+      "x1": 29.0,
+      "y1": 11.75,
+      "x2": 29.0,
+      "y2": 12.65,
+      "width": 0.9000000000000004,
+      "confidence": "approx_opening"
+    },
+    {
+      "name": "office_east_north_side_opening_2",
+      "x1": 29.0,
+      "y1": 14.55,
+      "x2": 29.0,
+      "y2": 15.45,
+      "width": 0.8999999999999986,
+      "confidence": "approx_opening"
+    },
+    {
+      "name": "office_east_south_side_opening_1",
+      "x1": 29.0,
+      "y1": 1.35,
+      "x2": 29.0,
+      "y2": 2.25,
+      "width": 0.8999999999999999,
+      "confidence": "approx_opening"
+    },
+    {
+      "name": "office_east_south_side_opening_2",
+      "x1": 29.0,
+      "y1": 4.75,
+      "x2": 29.0,
+      "y2": 5.65,
+      "width": 0.9000000000000004,
+      "confidence": "approx_opening"
+    }
+  ],
+  "columns": [
+    {
+      "name": "column_A_north",
+      "x": 0,
+      "y": 17.8,
+      "width": 0.7,
+      "depth": 0.7,
+      "confidence": "grid_center_size_assumed"
+    },
+    {
+      "name": "column_B_north",
+      "x": 7.2,
+      "y": 17.8,
+      "width": 0.7,
+      "depth": 0.7,
+      "confidence": "grid_center_size_assumed"
+    },
+    {
+      "name": "column_C_north",
+      "x": 10.8,
+      "y": 17.8,
+      "width": 0.7,
+      "depth": 0.7,
+      "confidence": "grid_center_size_assumed"
+    },
+    {
+      "name": "column_D_north",
+      "x": 18.0,
+      "y": 17.8,
+      "width": 0.7,
+      "depth": 0.7,
+      "confidence": "grid_center_size_assumed"
+    },
+    {
+      "name": "column_E_north",
+      "x": 25.2,
+      "y": 17.8,
+      "width": 0.7,
+      "depth": 0.7,
+      "confidence": "grid_center_size_assumed"
+    },
+    {
+      "name": "column_F_north",
+      "x": 32.4,
+      "y": 17.8,
+      "width": 0.7,
+      "depth": 0.7,
+      "confidence": "grid_center_size_assumed"
+    },
+    {
+      "name": "column_G_north",
+      "x": 39.6,
+      "y": 17.8,
+      "width": 0.7,
+      "depth": 0.7,
+      "confidence": "grid_center_size_assumed"
+    },
+    {
+      "name": "column_A_middle",
+      "x": 0,
+      "y": 10.8,
+      "width": 0.7,
+      "depth": 0.7,
+      "confidence": "grid_center_size_assumed"
+    },
+    {
+      "name": "column_B_middle",
+      "x": 7.2,
+      "y": 10.8,
+      "width": 0.7,
+      "depth": 0.7,
+      "confidence": "grid_center_size_assumed"
+    },
+    {
+      "name": "column_C_middle",
+      "x": 10.8,
+      "y": 10.8,
+      "width": 0.7,
+      "depth": 0.7,
+      "confidence": "grid_center_size_assumed"
+    },
+    {
+      "name": "column_D_middle",
+      "x": 18.0,
+      "y": 10.8,
+      "width": 0.7,
+      "depth": 0.7,
+      "confidence": "grid_center_size_assumed"
+    },
+    {
+      "name": "column_E_middle",
+      "x": 25.2,
+      "y": 10.8,
+      "width": 0.7,
+      "depth": 0.7,
+      "confidence": "grid_center_size_assumed"
+    },
+    {
+      "name": "column_F_middle",
+      "x": 32.4,
+      "y": 10.8,
+      "width": 0.7,
+      "depth": 0.7,
+      "confidence": "grid_center_size_assumed"
+    },
+    {
+      "name": "column_G_middle",
+      "x": 39.6,
+      "y": 10.8,
+      "width": 0.7,
+      "depth": 0.7,
+      "confidence": "grid_center_size_assumed"
+    },
+    {
+      "name": "column_A_south",
+      "x": 0,
+      "y": 0.0,
+      "width": 0.7,
+      "depth": 0.7,
+      "confidence": "grid_center_size_assumed"
+    },
+    {
+      "name": "column_B_south",
+      "x": 7.2,
+      "y": 0.0,
+      "width": 0.7,
+      "depth": 0.7,
+      "confidence": "grid_center_size_assumed"
+    },
+    {
+      "name": "column_C_south",
+      "x": 10.8,
+      "y": 0.0,
+      "width": 0.7,
+      "depth": 0.7,
+      "confidence": "grid_center_size_assumed"
+    },
+    {
+      "name": "column_D_south",
+      "x": 18.0,
+      "y": 0.0,
+      "width": 0.7,
+      "depth": 0.7,
+      "confidence": "grid_center_size_assumed"
+    },
+    {
+      "name": "column_E_south",
+      "x": 25.2,
+      "y": 0.0,
+      "width": 0.7,
+      "depth": 0.7,
+      "confidence": "grid_center_size_assumed"
+    },
+    {
+      "name": "column_F_south",
+      "x": 32.4,
+      "y": 0.0,
+      "width": 0.7,
+      "depth": 0.7,
+      "confidence": "grid_center_size_assumed"
+    },
+    {
+      "name": "column_G_south",
+      "x": 39.6,
+      "y": 0.0,
+      "width": 0.7,
+      "depth": 0.7,
+      "confidence": "grid_center_size_assumed"
+    }
+  ]
+}

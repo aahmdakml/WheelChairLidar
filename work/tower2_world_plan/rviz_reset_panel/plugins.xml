@@ -1,0 +1,7 @@
+<library path="ky123_rviz_reset">
+  <class name="ky123_rviz_reset/ResetPanel"
+         type="ky123_rviz_reset::ResetPanel"
+         base_class_type="rviz_common::Panel">
+    <description>Reset the current SLAM Toolbox map and start mapping again.</description>
+  </class>
+</library>

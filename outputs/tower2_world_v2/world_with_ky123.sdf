@@ -1,0 +1,3751 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.11">
+  <world name="tower2_floor2_v2_with_ky123">
+    <gravity>0 0 -9.8</gravity>
+    <physics name="default_physics" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics" />
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands" />
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster" />
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <gui fullscreen="false">
+      <plugin name="3D View" filename="GzScene3D">
+        <gz-gui>
+          <title>3D View</title>
+          <property type="bool" key="showTitleBar">0</property>
+          <property type="string" key="state">docked</property>
+        </gz-gui>
+        <engine>ogre2</engine>
+        <scene>scene</scene>
+        <ambient_light>0.7 0.7 0.7</ambient_light>
+        <background_color>0.9 0.9 0.9</background_color>
+        <camera_pose>16.5 9 4 0 0.8 0</camera_pose>
+      </plugin>
+      <plugin name="World control" filename="WorldControl">
+        <play_pause>true</play_pause>
+        <step>true</step>
+        <start_paused>true</start_paused>
+        <service>/world/tower2_floor2_v2_with_ky123/control</service>
+        <stats_topic>/world/tower2_floor2_v2_with_ky123/stats</stats_topic>
+      </plugin>
+      <plugin name="World stats" filename="WorldStats" />
+      <plugin name="Entity tree" filename="EntityTree" />
+    </gui>
+    <scene>
+      <ambient>0.7 0.7 0.7 1</ambient>
+      <background>0.9 0.9 0.9 1</background>
+      <shadows>false</shadows>
+    </scene>
+    <light name="sun" type="directional">
+      <pose>0 0 12 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.3 -0.4 -0.8</direction>
+    </light>
+    <model name="tower2_floor">
+      <static>true</static>
+      <link name="floor_link">
+        <collision name="slab_collision">
+          <pose>19.80000 8.90000 -0.05000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>40.40000 18.60000 0.10000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="slab_visual">
+          <pose>19.80000 8.90000 -0.05000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>40.40000 18.60000 0.10000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.76000 0.78000 0.78000 1.00000</ambient>
+            <diffuse>0.76000 0.78000 0.78000 1.00000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="tower2_walls_and_columns">
+      <static>true</static>
+      <link name="structure_link">
+        <collision name="exterior_south_collision">
+          <pose>19.80000 0.00000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>39.60000 0.20000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="exterior_south_visual">
+          <pose>19.80000 0.00000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>39.60000 0.20000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.66000 0.70000 0.73000 1.00000</ambient>
+            <diffuse>0.66000 0.70000 0.73000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="exterior_north_collision">
+          <pose>19.80000 17.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>39.60000 0.20000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="exterior_north_visual">
+          <pose>19.80000 17.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>39.60000 0.20000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.66000 0.70000 0.73000 1.00000</ambient>
+            <diffuse>0.66000 0.70000 0.73000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="exterior_west_collision">
+          <pose>0.00000 8.90000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.20000 17.80000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="exterior_west_visual">
+          <pose>0.00000 8.90000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.20000 17.80000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.66000 0.70000 0.73000 1.00000</ambient>
+            <diffuse>0.66000 0.70000 0.73000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="exterior_east_collision">
+          <pose>39.60000 8.90000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.20000 17.80000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="exterior_east_visual">
+          <pose>39.60000 8.90000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.20000 17.80000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.66000 0.70000 0.73000 1.00000</ambient>
+            <diffuse>0.66000 0.70000 0.73000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="west_core_face_1_collision">
+          <pose>7.75000 4.03750 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 8.07500 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="west_core_face_1_visual">
+          <pose>7.75000 4.03750 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 8.07500 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="west_core_face_end_collision">
+          <pose>7.75000 13.61250 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 8.37500 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="west_core_face_end_visual">
+          <pose>7.75000 13.61250 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 8.37500 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="east_core_face_1_collision">
+          <pose>31.95000 4.03750 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 8.07500 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="east_core_face_1_visual">
+          <pose>31.95000 4.03750 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 8.07500 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="east_core_face_end_collision">
+          <pose>31.95000 13.61250 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 8.37500 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="east_core_face_end_visual">
+          <pose>31.95000 13.61250 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 8.37500 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="service_west_north_collision">
+          <pose>12.60000 14.00000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 7.60000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="service_west_north_visual">
+          <pose>12.60000 14.00000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 7.60000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="service_west_south_collision">
+          <pose>12.60000 3.65000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 7.30000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="service_west_south_visual">
+          <pose>12.60000 3.65000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 7.30000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="service_east_north_collision">
+          <pose>27.20000 14.00000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 7.60000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="service_east_north_visual">
+          <pose>27.20000 14.00000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 7.60000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="service_east_south_collision">
+          <pose>27.20000 3.65000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 7.30000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="service_east_south_visual">
+          <pose>27.20000 3.65000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 7.30000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="service_north_entrances_1_collision">
+          <pose>14.03750 10.20000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>2.87500 0.10000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="service_north_entrances_1_visual">
+          <pose>14.03750 10.20000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>2.87500 0.10000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="service_north_entrances_2_collision">
+          <pose>19.60000 10.20000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>5.55000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="service_north_entrances_2_visual">
+          <pose>19.60000 10.20000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>5.55000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="service_north_entrances_end_collision">
+          <pose>25.46250 10.20000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>3.47500 0.10000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="service_north_entrances_end_visual">
+          <pose>25.46250 10.20000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>3.47500 0.10000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="service_south_entrances_1_collision">
+          <pose>14.03750 7.30000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>2.87500 0.10000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="service_south_entrances_1_visual">
+          <pose>14.03750 7.30000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>2.87500 0.10000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="service_south_entrances_2_collision">
+          <pose>19.60000 7.30000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>5.55000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="service_south_entrances_2_visual">
+          <pose>19.60000 7.30000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>5.55000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="service_south_entrances_end_collision">
+          <pose>25.46250 7.30000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>3.47500 0.10000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="service_south_entrances_end_visual">
+          <pose>25.46250 7.30000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>3.47500 0.10000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="service_north_divider_collision">
+          <pose>19.90000 14.00000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 7.60000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="service_north_divider_visual">
+          <pose>19.90000 14.00000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 7.60000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="service_south_divider_collision">
+          <pose>19.90000 3.65000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 7.30000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="service_south_divider_visual">
+          <pose>19.90000 3.65000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 7.30000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="office_west_south_side_1_collision">
+          <pose>10.80000 0.72500 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 1.45000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="office_west_south_side_1_visual">
+          <pose>10.80000 0.72500 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 1.45000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="office_west_south_side_2_collision">
+          <pose>10.80000 3.50000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 2.70000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="office_west_south_side_2_visual">
+          <pose>10.80000 3.50000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 2.70000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="office_west_south_side_end_collision">
+          <pose>10.80000 6.42500 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 1.75000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="office_west_south_side_end_visual">
+          <pose>10.80000 6.42500 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 1.75000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="office_east_south_side_1_collision">
+          <pose>28.80000 0.72500 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 1.45000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="office_east_south_side_1_visual">
+          <pose>28.80000 0.72500 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 1.45000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="office_east_south_side_2_collision">
+          <pose>28.80000 3.50000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 2.70000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="office_east_south_side_2_visual">
+          <pose>28.80000 3.50000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 2.70000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="office_east_south_side_end_collision">
+          <pose>28.80000 6.42500 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 1.75000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="office_east_south_side_end_visual">
+          <pose>28.80000 6.42500 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 1.75000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="office_west_north_front_collision">
+          <pose>9.27500 10.20000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>3.05000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="office_west_north_front_visual">
+          <pose>9.27500 10.20000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>3.05000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="office_west_south_front_collision">
+          <pose>9.27500 7.30000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>3.05000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="office_west_south_front_visual">
+          <pose>9.27500 7.30000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>3.05000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="office_east_north_front_collision">
+          <pose>30.37500 10.20000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>3.15000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="office_east_north_front_visual">
+          <pose>30.37500 10.20000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>3.15000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="office_east_south_front_collision">
+          <pose>30.37500 7.30000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>3.15000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="office_east_south_front_visual">
+          <pose>30.37500 7.30000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>3.15000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="west_core_mid_1_collision">
+          <pose>2.37500 11.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.15000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="west_core_mid_1_visual">
+          <pose>2.37500 11.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.15000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="west_core_mid_2_collision">
+          <pose>4.50000 11.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.70000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="west_core_mid_2_visual">
+          <pose>4.50000 11.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.70000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="west_core_mid_end_collision">
+          <pose>6.90000 11.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.70000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="west_core_mid_end_visual">
+          <pose>6.90000 11.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.70000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="west_lift_split_1_collision">
+          <pose>1.80000 13.20000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 2.80000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="west_lift_split_1_visual">
+          <pose>1.80000 13.20000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 2.80000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="west_lift_split_2_collision">
+          <pose>4.50000 13.20000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 2.80000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="west_lift_split_2_visual">
+          <pose>4.50000 13.20000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 2.80000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="west_core_stair_lift_1_collision">
+          <pose>0.42500 14.60000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.85000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="west_core_stair_lift_1_visual">
+          <pose>0.42500 14.60000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.85000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="west_core_stair_lift_end_collision">
+          <pose>4.65000 14.60000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>6.20000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="west_core_stair_lift_end_visual">
+          <pose>4.65000 14.60000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>6.20000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="east_wc_male_south_1_collision">
+          <pose>32.22500 14.75000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.55000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="east_wc_male_south_1_visual">
+          <pose>32.22500 14.75000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.55000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="east_wc_male_south_end_collision">
+          <pose>33.70000 14.75000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.00000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="east_wc_male_south_end_visual">
+          <pose>33.70000 14.75000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.00000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="east_wc_female_south_1_collision">
+          <pose>38.32500 14.75000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.85000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="east_wc_female_south_1_visual">
+          <pose>38.32500 14.75000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.85000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="east_wc_female_south_end_collision">
+          <pose>39.52500 14.75000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.15000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="east_wc_female_south_end_visual">
+          <pose>39.52500 14.75000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.15000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="east_wc_left_vestibule_front_1_collision">
+          <pose>32.22500 13.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.55000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="east_wc_left_vestibule_front_1_visual">
+          <pose>32.22500 13.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.55000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="east_wc_left_vestibule_front_end_collision">
+          <pose>33.70000 13.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.00000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="east_wc_left_vestibule_front_end_visual">
+          <pose>33.70000 13.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.00000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="east_wc_right_vestibule_front_1_collision">
+          <pose>38.32500 13.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.85000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="east_wc_right_vestibule_front_1_visual">
+          <pose>38.32500 13.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.85000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="east_wc_right_vestibule_front_end_collision">
+          <pose>39.52500 13.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.15000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="east_wc_right_vestibule_front_end_visual">
+          <pose>39.52500 13.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.15000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="east_wc_male_east_collision">
+          <pose>34.20000 16.27500 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 3.05000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="east_wc_male_east_visual">
+          <pose>34.20000 16.27500 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 3.05000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="east_wc_central_divider_collision">
+          <pose>36.00000 16.27500 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 3.05000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="east_wc_central_divider_visual">
+          <pose>36.00000 16.27500 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 3.05000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="east_wc_female_west_collision">
+          <pose>37.90000 16.27500 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 3.05000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="east_wc_female_west_visual">
+          <pose>37.90000 16.27500 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 3.05000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="east_janitor_north_collision">
+          <pose>36.95000 14.75000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.90000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="east_janitor_north_visual">
+          <pose>36.95000 14.75000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.90000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="east_panel_west_collision">
+          <pose>34.20000 10.95000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 1.90000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="east_panel_west_visual">
+          <pose>34.20000 10.95000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 1.90000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="east_panel_south_collision">
+          <pose>36.05000 10.00000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>3.70000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="east_panel_south_visual">
+          <pose>36.05000 10.00000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>3.70000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="east_panel_north_collision">
+          <pose>36.05000 11.90000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>3.70000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="east_panel_north_visual">
+          <pose>36.05000 11.90000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>3.70000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="east_janitor_west_collision">
+          <pose>36.00000 13.32500 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 2.85000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="east_janitor_west_visual">
+          <pose>36.00000 13.32500 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 2.85000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="east_panel_east_1_collision">
+          <pose>37.90000 10.17500 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 0.35000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="east_panel_east_1_visual">
+          <pose>37.90000 10.17500 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 0.35000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="east_panel_east_end_collision">
+          <pose>37.90000 11.47500 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 0.85000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="east_panel_east_end_visual">
+          <pose>37.90000 11.47500 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 0.85000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="east_janitor_east_1_collision">
+          <pose>37.90000 12.36250 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 0.92500 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="east_janitor_east_1_visual">
+          <pose>37.90000 12.36250 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 0.92500 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="east_janitor_east_end_collision">
+          <pose>37.90000 14.13750 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 1.22500 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="east_janitor_east_end_visual">
+          <pose>37.90000 14.13750 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 1.22500 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="east_janitor_adjacent_west_1_collision">
+          <pose>34.20000 12.36250 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 0.92500 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="east_janitor_adjacent_west_1_visual">
+          <pose>34.20000 12.36250 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 0.92500 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="east_janitor_adjacent_west_end_collision">
+          <pose>34.20000 14.13750 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 1.22500 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="east_janitor_adjacent_west_end_visual">
+          <pose>34.20000 14.13750 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 1.22500 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="east_lift_front_1_collision">
+          <pose>32.57500 5.95000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.25000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="east_lift_front_1_visual">
+          <pose>32.57500 5.95000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.25000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="east_lift_front_2_collision">
+          <pose>34.95000 5.95000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>2.10000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="east_lift_front_2_visual">
+          <pose>34.95000 5.95000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>2.10000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="east_lift_front_end_collision">
+          <pose>37.30000 5.95000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.20000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="east_lift_front_end_visual">
+          <pose>37.30000 5.95000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.20000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="east_stair_front_1_collision">
+          <pose>35.02500 3.00000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>6.15000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="east_stair_front_1_visual">
+          <pose>35.02500 3.00000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>6.15000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="east_stair_front_end_collision">
+          <pose>39.20000 3.00000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.80000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="east_stair_front_end_visual">
+          <pose>39.20000 3.00000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.80000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="east_lift_split_1_collision">
+          <pose>35.10000 4.47500 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 2.95000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="east_lift_split_1_visual">
+          <pose>35.10000 4.47500 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 2.95000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="east_lift_split_2_collision">
+          <pose>37.90000 4.47500 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 2.95000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="east_lift_split_2_visual">
+          <pose>37.90000 4.47500 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 2.95000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="office_west_north_split_1_collision">
+          <pose>9.60000 13.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>3.70000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="office_west_north_split_1_visual">
+          <pose>9.60000 13.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>3.70000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="office_west_north_split_end_collision">
+          <pose>12.37500 13.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.45000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="office_west_north_split_end_visual">
+          <pose>12.37500 13.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.45000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="office_west_south_split_1_collision">
+          <pose>9.60000 3.75000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>3.70000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="office_west_south_split_1_visual">
+          <pose>9.60000 3.75000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>3.70000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="office_west_south_split_end_collision">
+          <pose>12.37500 3.75000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.45000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="office_west_south_split_end_visual">
+          <pose>12.37500 3.75000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.45000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="office_west_north_side_1_collision">
+          <pose>11.35000 11.02500 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 1.65000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="office_west_north_side_1_visual">
+          <pose>11.35000 11.02500 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 1.65000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="office_west_north_side_end_collision">
+          <pose>11.35000 13.17500 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 1.25000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="office_west_north_side_end_visual">
+          <pose>11.35000 13.17500 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 1.25000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="office_east_north_split_1_collision">
+          <pose>27.42500 13.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.45000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="office_east_north_split_1_visual">
+          <pose>27.42500 13.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.45000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="office_east_north_split_end_collision">
+          <pose>30.15000 13.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>3.60000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="office_east_north_split_end_visual">
+          <pose>30.15000 13.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>3.60000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="office_east_south_split_1_collision">
+          <pose>27.42500 3.75000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.45000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="office_east_south_split_1_visual">
+          <pose>27.42500 3.75000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.45000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="office_east_south_split_end_collision">
+          <pose>30.15000 3.75000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>3.60000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="office_east_south_split_end_visual">
+          <pose>30.15000 3.75000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>3.60000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="office_east_north_side_1_collision">
+          <pose>28.80000 11.02500 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 1.65000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="office_east_north_side_1_visual">
+          <pose>28.80000 11.02500 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 1.65000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="office_east_north_side_end_collision">
+          <pose>28.80000 13.17500 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 1.25000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="office_east_north_side_end_visual">
+          <pose>28.80000 13.17500 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 1.25000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="column_C_middle_north_cap_collision">
+          <pose>10.80000 11.50000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.10000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="column_C_middle_north_cap_visual">
+          <pose>10.80000 11.50000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.10000 0.10000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="column_C_middle_west_return_collision">
+          <pose>10.25000 10.85000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 1.30000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="column_C_middle_west_return_visual">
+          <pose>10.25000 10.85000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.10000 1.30000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.82000 0.85000 0.87000 1.00000</ambient>
+            <diffuse>0.82000 0.85000 0.87000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="column_A_north_collision">
+          <pose>0.00000 17.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.00000 1.30000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="column_A_north_visual">
+          <pose>0.00000 17.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.00000 1.30000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.39000 0.44000 0.47000 1.00000</ambient>
+            <diffuse>0.39000 0.44000 0.47000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="column_B_north_collision">
+          <pose>7.20000 17.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.00000 1.30000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="column_B_north_visual">
+          <pose>7.20000 17.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.00000 1.30000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.39000 0.44000 0.47000 1.00000</ambient>
+            <diffuse>0.39000 0.44000 0.47000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="column_C_north_collision">
+          <pose>10.80000 17.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.00000 1.30000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="column_C_north_visual">
+          <pose>10.80000 17.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.00000 1.30000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.39000 0.44000 0.47000 1.00000</ambient>
+            <diffuse>0.39000 0.44000 0.47000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="column_D_north_collision">
+          <pose>18.00000 17.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.00000 1.30000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="column_D_north_visual">
+          <pose>18.00000 17.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.00000 1.30000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.39000 0.44000 0.47000 1.00000</ambient>
+            <diffuse>0.39000 0.44000 0.47000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="column_E_north_collision">
+          <pose>25.20000 17.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.00000 1.30000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="column_E_north_visual">
+          <pose>25.20000 17.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.00000 1.30000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.39000 0.44000 0.47000 1.00000</ambient>
+            <diffuse>0.39000 0.44000 0.47000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="column_F_north_collision">
+          <pose>32.40000 17.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.00000 1.30000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="column_F_north_visual">
+          <pose>32.40000 17.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.00000 1.30000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.39000 0.44000 0.47000 1.00000</ambient>
+            <diffuse>0.39000 0.44000 0.47000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="column_G_north_collision">
+          <pose>39.60000 17.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.00000 1.30000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="column_G_north_visual">
+          <pose>39.60000 17.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.00000 1.30000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.39000 0.44000 0.47000 1.00000</ambient>
+            <diffuse>0.39000 0.44000 0.47000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="column_A_middle_collision">
+          <pose>0.00000 10.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.00000 1.30000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="column_A_middle_visual">
+          <pose>0.00000 10.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.00000 1.30000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.39000 0.44000 0.47000 1.00000</ambient>
+            <diffuse>0.39000 0.44000 0.47000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="column_B_middle_collision">
+          <pose>7.20000 10.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.00000 1.30000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="column_B_middle_visual">
+          <pose>7.20000 10.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.00000 1.30000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.39000 0.44000 0.47000 1.00000</ambient>
+            <diffuse>0.39000 0.44000 0.47000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="column_C_middle_collision">
+          <pose>10.80000 10.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.00000 1.30000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="column_C_middle_visual">
+          <pose>10.80000 10.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.00000 1.30000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.39000 0.44000 0.47000 1.00000</ambient>
+            <diffuse>0.39000 0.44000 0.47000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="column_D_middle_collision">
+          <pose>18.00000 10.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.00000 1.30000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="column_D_middle_visual">
+          <pose>18.00000 10.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.00000 1.30000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.39000 0.44000 0.47000 1.00000</ambient>
+            <diffuse>0.39000 0.44000 0.47000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="column_E_middle_collision">
+          <pose>25.20000 10.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.00000 1.30000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="column_E_middle_visual">
+          <pose>25.20000 10.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.00000 1.30000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.39000 0.44000 0.47000 1.00000</ambient>
+            <diffuse>0.39000 0.44000 0.47000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="column_F_middle_collision">
+          <pose>32.40000 10.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.00000 1.30000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="column_F_middle_visual">
+          <pose>32.40000 10.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.00000 1.30000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.39000 0.44000 0.47000 1.00000</ambient>
+            <diffuse>0.39000 0.44000 0.47000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="column_G_middle_collision">
+          <pose>39.60000 10.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.00000 1.30000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="column_G_middle_visual">
+          <pose>39.60000 10.80000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.00000 1.30000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.39000 0.44000 0.47000 1.00000</ambient>
+            <diffuse>0.39000 0.44000 0.47000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="column_A_south_collision">
+          <pose>0.00000 0.00000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.00000 1.30000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="column_A_south_visual">
+          <pose>0.00000 0.00000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.00000 1.30000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.39000 0.44000 0.47000 1.00000</ambient>
+            <diffuse>0.39000 0.44000 0.47000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="column_B_south_collision">
+          <pose>7.20000 0.00000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.00000 1.30000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="column_B_south_visual">
+          <pose>7.20000 0.00000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.00000 1.30000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.39000 0.44000 0.47000 1.00000</ambient>
+            <diffuse>0.39000 0.44000 0.47000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="column_C_south_collision">
+          <pose>10.80000 0.00000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.00000 1.30000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="column_C_south_visual">
+          <pose>10.80000 0.00000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.00000 1.30000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.39000 0.44000 0.47000 1.00000</ambient>
+            <diffuse>0.39000 0.44000 0.47000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="column_D_south_collision">
+          <pose>18.00000 0.00000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.00000 1.30000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="column_D_south_visual">
+          <pose>18.00000 0.00000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.00000 1.30000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.39000 0.44000 0.47000 1.00000</ambient>
+            <diffuse>0.39000 0.44000 0.47000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="column_E_south_collision">
+          <pose>25.20000 0.00000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.00000 1.30000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="column_E_south_visual">
+          <pose>25.20000 0.00000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.00000 1.30000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.39000 0.44000 0.47000 1.00000</ambient>
+            <diffuse>0.39000 0.44000 0.47000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="column_F_south_collision">
+          <pose>32.40000 0.00000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.00000 1.30000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="column_F_south_visual">
+          <pose>32.40000 0.00000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.00000 1.30000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.39000 0.44000 0.47000 1.00000</ambient>
+            <diffuse>0.39000 0.44000 0.47000 1.00000</diffuse>
+          </material>
+        </visual>
+        <collision name="column_G_south_collision">
+          <pose>39.60000 0.00000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.00000 1.30000 3.00000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="column_G_south_visual">
+          <pose>39.60000 0.00000 1.50000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>1.00000 1.30000 3.00000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.39000 0.44000 0.47000 1.00000</ambient>
+            <diffuse>0.39000 0.44000 0.47000 1.00000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="mysella_ky123">
+      <pose>19.8 9.0 0.01 0.0 0.0 0.0</pose>
+      <link name="base_link">
+        <inertial>
+          <pose>-0.01 0 0.40 0 0 0</pose>
+          <mass>17.7</mass>
+          <inertia>
+            <ixx>0.9918851612903226</ixx>
+            <iyy>1.5673064516129032</iyy>
+            <izz>1.3127690322580645</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <collision name="base_collision">
+          <pose>-0.03 0 0.33 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.57 0.45 0.11</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="seat_collision">
+          <pose>-0.07 0 0.385 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.45 0.45 0.03</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="backrest_collision">
+          <pose>-0.31 0 0.605 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.05 0.45 0.41</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="left_rear_upright">
+          <pose>-0.34000 0.22500 0.56500 -0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.013</radius>
+              <length>0.59</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.55 0.43 0.27 1</diffuse>
+            <ambient>0.55 0.43 0.27 1</ambient>
+          </material>
+        </visual>
+        <collision name="left_rear_upright_collision">
+          <pose>-0.34000 0.22500 0.56500 -0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.013</radius>
+              <length>0.59</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="left_seat_rail">
+          <pose>-0.08500 0.22500 0.37500 -0.00000 1.57080 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.0135</radius>
+              <length>0.49</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.43 0.34 0.20 1</diffuse>
+            <ambient>0.43 0.34 0.20 1</ambient>
+          </material>
+        </visual>
+        <collision name="left_seat_rail_collision">
+          <pose>-0.08500 0.22500 0.37500 -0.00000 1.57080 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.0135</radius>
+              <length>0.49</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="left_seat_to_caster_upper">
+          <pose>0.20500 0.22500 0.35250 -0.00000 2.03444 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.014</radius>
+              <length>0.10062305898749054</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.55 0.43 0.27 1</diffuse>
+            <ambient>0.55 0.43 0.27 1</ambient>
+          </material>
+        </visual>
+        <collision name="left_seat_to_caster_upper_collision">
+          <pose>0.20500 0.22500 0.35250 -0.00000 2.03444 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.014</radius>
+              <length>0.10062305898749054</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="left_seat_to_caster_drop">
+          <pose>0.26500 0.22500 0.30500 -0.00000 2.60117 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.014</radius>
+              <length>0.05830951894845301</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.55 0.43 0.27 1</diffuse>
+            <ambient>0.55 0.43 0.27 1</ambient>
+          </material>
+        </visual>
+        <collision name="left_seat_to_caster_drop_collision">
+          <pose>0.26500 0.22500 0.30500 -0.00000 2.60117 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.014</radius>
+              <length>0.05830951894845301</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="left_lower_rail">
+          <pose>-0.10000 0.22500 0.25500 -0.00000 1.63322 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.014</radius>
+              <length>0.480936586256442</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.43 0.34 0.20 1</diffuse>
+            <ambient>0.43 0.34 0.20 1</ambient>
+          </material>
+        </visual>
+        <collision name="left_lower_rail_collision">
+          <pose>-0.10000 0.22500 0.25500 -0.00000 1.63322 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.014</radius>
+              <length>0.480936586256442</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="left_lower_to_caster">
+          <pose>0.21000 0.22500 0.26000 -0.00000 1.29250 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.014</radius>
+              <length>0.1456021977856104</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.43 0.34 0.20 1</diffuse>
+            <ambient>0.43 0.34 0.20 1</ambient>
+          </material>
+        </visual>
+        <collision name="left_lower_to_caster_collision">
+          <pose>0.21000 0.22500 0.26000 -0.00000 1.29250 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.014</radius>
+              <length>0.1456021977856104</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="left_rear_motor_mount">
+          <pose>-0.29500 0.20750 0.23500 0.29784 2.23184 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.014</radius>
+              <length>0.11926860441876565</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.43 0.34 0.20 1</diffuse>
+            <ambient>0.43 0.34 0.20 1</ambient>
+          </material>
+        </visual>
+        <collision name="left_rear_motor_mount_collision">
+          <pose>-0.29500 0.20750 0.23500 0.29784 2.23184 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.014</radius>
+              <length>0.11926860441876565</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="left_caster_housing">
+          <pose>0.28000 0.22500 0.28000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.052 0.054 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.045 0.050 0.055 1</diffuse>
+            <ambient>0.045 0.050 0.055 1</ambient>
+          </material>
+        </visual>
+        <collision name="left_caster_housing_collision">
+          <pose>0.28 0.225 0.28 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.052 0.054 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="left_arm_support">
+          <pose>0.15000 0.22500 0.49250 -0.00000 0.16860 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.011</radius>
+              <length>0.23837994882120433</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.43 0.34 0.20 1</diffuse>
+            <ambient>0.43 0.34 0.20 1</ambient>
+          </material>
+        </visual>
+        <visual name="left_arm_rail">
+          <pose>-0.05500 0.22500 0.61000 -0.00000 1.57080 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.012</radius>
+              <length>0.51</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.55 0.43 0.27 1</diffuse>
+            <ambient>0.55 0.43 0.27 1</ambient>
+          </material>
+        </visual>
+        <visual name="left_arm_pad">
+          <pose>-0.04000 0.22500 0.63400 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.43 0.066 0.032</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.045 0.050 0.055 1</diffuse>
+            <ambient>0.045 0.050 0.055 1</ambient>
+          </material>
+        </visual>
+        <visual name="left_foot_support">
+          <pose>0.35500 0.17000 0.18500 0.42651 2.47330 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.011</radius>
+              <length>0.26589471600616665</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.43 0.34 0.20 1</diffuse>
+            <ambient>0.43 0.34 0.20 1</ambient>
+          </material>
+        </visual>
+        <visual name="left_rear_handle">
+          <pose>-0.38000 0.22500 0.87100 -0.00000 -1.30243 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.0125</radius>
+              <length>0.08296987405076613</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.55 0.43 0.27 1</diffuse>
+            <ambient>0.55 0.43 0.27 1</ambient>
+          </material>
+        </visual>
+        <visual name="left_handle_grip">
+          <pose>-0.43000 0.22500 0.88200 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.036 0.036</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.045 0.050 0.055 1</diffuse>
+            <ambient>0.045 0.050 0.055 1</ambient>
+          </material>
+        </visual>
+        <visual name="left_fender">
+          <pose>-0.29000 0.29475 0.28700 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.27 0.055 0.023</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.045 0.050 0.055 1</diffuse>
+            <ambient>0.045 0.050 0.055 1</ambient>
+          </material>
+        </visual>
+        <visual name="right_rear_upright">
+          <pose>-0.34000 -0.22500 0.56500 -0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.013</radius>
+              <length>0.59</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.55 0.43 0.27 1</diffuse>
+            <ambient>0.55 0.43 0.27 1</ambient>
+          </material>
+        </visual>
+        <collision name="right_rear_upright_collision">
+          <pose>-0.34000 -0.22500 0.56500 -0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.013</radius>
+              <length>0.59</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="right_seat_rail">
+          <pose>-0.08500 -0.22500 0.37500 -0.00000 1.57080 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.0135</radius>
+              <length>0.49</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.43 0.34 0.20 1</diffuse>
+            <ambient>0.43 0.34 0.20 1</ambient>
+          </material>
+        </visual>
+        <collision name="right_seat_rail_collision">
+          <pose>-0.08500 -0.22500 0.37500 -0.00000 1.57080 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.0135</radius>
+              <length>0.49</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="right_seat_to_caster_upper">
+          <pose>0.20500 -0.22500 0.35250 -0.00000 2.03444 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.014</radius>
+              <length>0.10062305898749054</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.55 0.43 0.27 1</diffuse>
+            <ambient>0.55 0.43 0.27 1</ambient>
+          </material>
+        </visual>
+        <collision name="right_seat_to_caster_upper_collision">
+          <pose>0.20500 -0.22500 0.35250 -0.00000 2.03444 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.014</radius>
+              <length>0.10062305898749054</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="right_seat_to_caster_drop">
+          <pose>0.26500 -0.22500 0.30500 -0.00000 2.60117 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.014</radius>
+              <length>0.05830951894845301</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.55 0.43 0.27 1</diffuse>
+            <ambient>0.55 0.43 0.27 1</ambient>
+          </material>
+        </visual>
+        <collision name="right_seat_to_caster_drop_collision">
+          <pose>0.26500 -0.22500 0.30500 -0.00000 2.60117 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.014</radius>
+              <length>0.05830951894845301</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="right_lower_rail">
+          <pose>-0.10000 -0.22500 0.25500 -0.00000 1.63322 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.014</radius>
+              <length>0.480936586256442</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.43 0.34 0.20 1</diffuse>
+            <ambient>0.43 0.34 0.20 1</ambient>
+          </material>
+        </visual>
+        <collision name="right_lower_rail_collision">
+          <pose>-0.10000 -0.22500 0.25500 -0.00000 1.63322 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.014</radius>
+              <length>0.480936586256442</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="right_lower_to_caster">
+          <pose>0.21000 -0.22500 0.26000 -0.00000 1.29250 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.014</radius>
+              <length>0.1456021977856104</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.43 0.34 0.20 1</diffuse>
+            <ambient>0.43 0.34 0.20 1</ambient>
+          </material>
+        </visual>
+        <collision name="right_lower_to_caster_collision">
+          <pose>0.21000 -0.22500 0.26000 -0.00000 1.29250 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.014</radius>
+              <length>0.1456021977856104</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="right_rear_motor_mount">
+          <pose>-0.29500 -0.20750 0.23500 -0.29784 2.23184 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.014</radius>
+              <length>0.11926860441876565</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.43 0.34 0.20 1</diffuse>
+            <ambient>0.43 0.34 0.20 1</ambient>
+          </material>
+        </visual>
+        <collision name="right_rear_motor_mount_collision">
+          <pose>-0.29500 -0.20750 0.23500 -0.29784 2.23184 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.014</radius>
+              <length>0.11926860441876565</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="right_caster_housing">
+          <pose>0.28000 -0.22500 0.28000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.052 0.054 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.045 0.050 0.055 1</diffuse>
+            <ambient>0.045 0.050 0.055 1</ambient>
+          </material>
+        </visual>
+        <collision name="right_caster_housing_collision">
+          <pose>0.28 -0.225 0.28 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.052 0.054 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="right_arm_support">
+          <pose>0.15000 -0.22500 0.49250 -0.00000 0.16860 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.011</radius>
+              <length>0.23837994882120433</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.43 0.34 0.20 1</diffuse>
+            <ambient>0.43 0.34 0.20 1</ambient>
+          </material>
+        </visual>
+        <visual name="right_arm_rail">
+          <pose>-0.05500 -0.22500 0.61000 -0.00000 1.57080 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.012</radius>
+              <length>0.51</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.55 0.43 0.27 1</diffuse>
+            <ambient>0.55 0.43 0.27 1</ambient>
+          </material>
+        </visual>
+        <visual name="right_arm_pad">
+          <pose>-0.04000 -0.22500 0.63400 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.43 0.066 0.032</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.045 0.050 0.055 1</diffuse>
+            <ambient>0.045 0.050 0.055 1</ambient>
+          </material>
+        </visual>
+        <visual name="right_foot_support">
+          <pose>0.35500 -0.17000 0.18500 -0.42651 2.47330 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.011</radius>
+              <length>0.26589471600616665</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.43 0.34 0.20 1</diffuse>
+            <ambient>0.43 0.34 0.20 1</ambient>
+          </material>
+        </visual>
+        <visual name="right_rear_handle">
+          <pose>-0.38000 -0.22500 0.87100 -0.00000 -1.30243 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.0125</radius>
+              <length>0.08296987405076613</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.55 0.43 0.27 1</diffuse>
+            <ambient>0.55 0.43 0.27 1</ambient>
+          </material>
+        </visual>
+        <visual name="right_handle_grip">
+          <pose>-0.43000 -0.22500 0.88200 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.036 0.036</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.045 0.050 0.055 1</diffuse>
+            <ambient>0.045 0.050 0.055 1</ambient>
+          </material>
+        </visual>
+        <visual name="right_fender">
+          <pose>-0.29000 -0.29475 0.28700 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.27 0.055 0.023</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.045 0.050 0.055 1</diffuse>
+            <ambient>0.045 0.050 0.055 1</ambient>
+          </material>
+        </visual>
+        <visual name="front_crossbar">
+          <pose>0.28000 0.00000 0.28000 -1.57080 0.00000 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.0125</radius>
+              <length>0.45</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.43 0.34 0.20 1</diffuse>
+            <ambient>0.43 0.34 0.20 1</ambient>
+          </material>
+        </visual>
+        <visual name="rear_crossbar">
+          <pose>-0.34000 0.00000 0.27000 -1.57080 0.00000 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.0125</radius>
+              <length>0.45</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.43 0.34 0.20 1</diffuse>
+            <ambient>0.43 0.34 0.20 1</ambient>
+          </material>
+        </visual>
+        <visual name="brace_a">
+          <pose>-0.09000 0.00000 0.32250 -0.72210 1.36380 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.009</radius>
+              <length>0.6808267033540915</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.045 0.050 0.055 1</diffuse>
+            <ambient>0.045 0.050 0.055 1</ambient>
+          </material>
+        </visual>
+        <visual name="brace_b">
+          <pose>-0.09000 0.00000 0.32250 0.72210 1.36380 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.009</radius>
+              <length>0.6808267033540915</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.045 0.050 0.055 1</diffuse>
+            <ambient>0.045 0.050 0.055 1</ambient>
+          </material>
+        </visual>
+        <visual name="seat_black_border">
+          <pose>-0.03000 0.00000 0.38800 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.48 0.48 0.014</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.045 0.050 0.055 1</diffuse>
+            <ambient>0.045 0.050 0.055 1</ambient>
+          </material>
+        </visual>
+        <visual name="seat_blue_fabric">
+          <pose>-0.03500 0.00000 0.39750 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.41 0.42 0.005</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.025 0.22 0.63 1</diffuse>
+            <ambient>0.025 0.22 0.63 1</ambient>
+          </material>
+        </visual>
+        <visual name="back_black_fabric">
+          <pose>-0.33700 0.00000 0.61000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.018 0.46 0.41</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.045 0.050 0.055 1</diffuse>
+            <ambient>0.045 0.050 0.055 1</ambient>
+          </material>
+        </visual>
+        <visual name="back_blue_front">
+          <pose>-0.31800 0.00000 0.62000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.006 0.37 0.3</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.025 0.22 0.63 1</diffuse>
+            <ambient>0.025 0.22 0.63 1</ambient>
+          </material>
+        </visual>
+        <visual name="back_blue_upper_panel">
+          <pose>-0.31400 0.00000 0.73500 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.007 0.3 0.055</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.012 0.12 0.38 1</diffuse>
+            <ambient>0.012 0.12 0.38 1</ambient>
+          </material>
+        </visual>
+        <visual name="rear_storage_pocket">
+          <pose>-0.35900 0.00000 0.59000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.015 0.3 0.18</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.045 0.050 0.055 1</diffuse>
+            <ambient>0.045 0.050 0.055 1</ambient>
+          </material>
+        </visual>
+        <visual name="left_footplate">
+          <pose>0.43000 0.11500 0.09000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.17 0.17 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.045 0.050 0.055 1</diffuse>
+            <ambient>0.045 0.050 0.055 1</ambient>
+          </material>
+        </visual>
+        <visual name="left_footplate_lip">
+          <pose>0.51500 0.11500 0.10800 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.17 0.025</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.025 0.028 0.030 1</diffuse>
+            <ambient>0.025 0.028 0.030 1</ambient>
+          </material>
+        </visual>
+        <visual name="right_footplate">
+          <pose>0.43000 -0.11500 0.09000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.17 0.17 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.045 0.050 0.055 1</diffuse>
+            <ambient>0.045 0.050 0.055 1</ambient>
+          </material>
+        </visual>
+        <visual name="right_footplate_lip">
+          <pose>0.51500 -0.11500 0.10800 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.17 0.025</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.025 0.028 0.030 1</diffuse>
+            <ambient>0.025 0.028 0.030 1</ambient>
+          </material>
+        </visual>
+        <visual name="joystick_arm">
+          <pose>0.19750 -0.28000 0.63000 0.35861 1.31824 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.011</radius>
+              <length>0.17095320997278762</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.045 0.050 0.055 1</diffuse>
+            <ambient>0.045 0.050 0.055 1</ambient>
+          </material>
+        </visual>
+        <visual name="joystick_console">
+          <pose>0.28500 -0.31000 0.66000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.13 0.11 0.055</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.045 0.050 0.055 1</diffuse>
+            <ambient>0.045 0.050 0.055 1</ambient>
+          </material>
+        </visual>
+        <visual name="joystick_button_0">
+          <pose>0.31000 -0.34000 0.69100 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.01</radius>
+              <length>0.003</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.18 0.58 0.88 1</diffuse>
+            <ambient>0.18 0.58 0.88 1</ambient>
+          </material>
+        </visual>
+        <visual name="joystick_button_1">
+          <pose>0.31000 -0.31000 0.69100 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.01</radius>
+              <length>0.003</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.18 0.58 0.88 1</diffuse>
+            <ambient>0.18 0.58 0.88 1</ambient>
+          </material>
+        </visual>
+        <visual name="joystick_button_2">
+          <pose>0.31000 -0.28000 0.69100 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.01</radius>
+              <length>0.003</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.18 0.58 0.88 1</diffuse>
+            <ambient>0.18 0.58 0.88 1</ambient>
+          </material>
+        </visual>
+        <visual name="joystick_stem">
+          <pose>0.25000 -0.31000 0.72000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.011</radius>
+              <length>0.075</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.045 0.050 0.055 1</diffuse>
+            <ambient>0.045 0.050 0.055 1</ambient>
+          </material>
+        </visual>
+        <visual name="joystick_knob">
+          <pose>0.25000 -0.31000 0.77000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <sphere>
+              <radius>0.027</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <diffuse>0.045 0.050 0.055 1</diffuse>
+            <ambient>0.045 0.050 0.055 1</ambient>
+          </material>
+        </visual>
+        <visual name="lidar_right_clamp">
+          <pose>0.20500 -0.22500 0.65000 -0.00000 1.57080 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.015</radius>
+              <length>0.11000000000000001</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.045 0.050 0.055 1</diffuse>
+            <ambient>0.045 0.050 0.055 1</ambient>
+          </material>
+        </visual>
+        <visual name="lidar_cross_arm">
+          <pose>0.32500 -0.11250 0.65000 -1.04688 1.57080 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.011</radius>
+              <length>0.2598557292037257</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.045 0.050 0.055 1</diffuse>
+            <ambient>0.045 0.050 0.055 1</ambient>
+          </material>
+        </visual>
+        <visual name="lidar_mounting_plate">
+          <pose>0.39000 0.00000 0.66500 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.047</radius>
+              <length>0.008</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.045 0.050 0.055 1</diffuse>
+            <ambient>0.045 0.050 0.055 1</ambient>
+          </material>
+        </visual>
+        <visual name="inspection_total_cog">
+          <pose>-0.13421829 0.00000000 0.31545723 0.00000000 0.00000000 0.00000000</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <sphere>
+              <radius>0.025</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>1 0.58 0.04 1</ambient>
+            <diffuse>1 0.58 0.04 1</diffuse>
+          </material>
+        </visual>
+        <visual name="inspection_cog_x">
+          <pose>-0.13421829 0.00000000 0.31545723 0.00000000 1.57079633 0.00000000</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <cylinder>
+              <radius>0.003</radius>
+              <length>0.105</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>1 0.58 0.04 1</ambient>
+            <diffuse>1 0.58 0.04 1</diffuse>
+          </material>
+        </visual>
+        <visual name="inspection_cog_y">
+          <pose>-0.13421829 0.00000000 0.31545723 1.57079633 0.00000000 0.00000000</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <cylinder>
+              <radius>0.003</radius>
+              <length>0.105</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>1 0.58 0.04 1</ambient>
+            <diffuse>1 0.58 0.04 1</diffuse>
+          </material>
+        </visual>
+        <visual name="inspection_cog_z">
+          <pose>-0.13421829 0.00000000 0.31545723 0.00000000 0.00000000 0.00000000</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <cylinder>
+              <radius>0.003</radius>
+              <length>0.105</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>1 0.58 0.04 1</ambient>
+            <diffuse>1 0.58 0.04 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <link name="lidar_link">
+        <pose>0.39 0 0.70 0 0 0</pose>
+        <inertial>
+          <mass>0.2</mass>
+          <inertia>
+            <ixx>0.00018</ixx>
+            <iyy>0.00018</iyy>
+            <izz>0.00020</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="lidar_body">
+          <pose>0 0 -0.015 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.045</radius>
+              <length>0.045</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.12 0.16 0.19 1</diffuse>
+          </material>
+        </visual>
+        <sensor name="front_lidar" type="gpu_lidar">
+          <pose>0 0 0 0 0 0</pose>
+          <topic>/wheelchair/scan</topic>
+          <update_rate>5.5</update_rate>
+          <always_on>true</always_on>
+          <visualize>true</visualize>
+          <ray>
+            <scan>
+              <horizontal>
+                <samples>1440</samples>
+                <resolution>1</resolution>
+                <min_angle>-3.141592653589793</min_angle>
+                <max_angle>3.141592653589793</max_angle>
+              </horizontal>
+            </scan>
+            <range>
+              <min>0.15</min>
+              <max>12.0</max>
+              <resolution>0.01</resolution>
+            </range>
+          </ray>
+        </sensor>
+      </link>
+      <joint name="lidar_mount_joint" type="fixed">
+        <parent>base_link</parent>
+        <child>lidar_link</child>
+      </joint>
+      <link name="left_drive_wheel">
+        <pose>-0.25 0.295 0.16 0 0 0</pose>
+        <inertial>
+          <mass>1.0</mass>
+          <inertia>
+            <ixx>0.00665</ixx>
+            <iyy>0.0128</iyy>
+            <izz>0.00665</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <collision name="tire_collision">
+          <pose>0 0 0 1.5707963 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.16</radius>
+              <length>0.06</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="tire">
+          <pose>0 0 0 1.5707963 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.16</radius>
+              <length>0.06</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.025 0.028 0.030 1</diffuse>
+          </material>
+        </visual>
+        <visual name="drive_axle_shaft">
+          <pose>0.00000 -0.03500 0.00000 1.57080 0.00000 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.017</radius>
+              <length>0.07</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.55 0.57 0.58 1</diffuse>
+            <ambient>0.55 0.57 0.58 1</ambient>
+          </material>
+        </visual>
+        <visual name="silver_rim">
+          <pose>0.00000 0.03300 0.00000 1.57080 0.00000 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.103</radius>
+              <length>0.006</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.55 0.57 0.58 1</diffuse>
+            <ambient>0.55 0.57 0.58 1</ambient>
+          </material>
+        </visual>
+        <visual name="black_spoke_face">
+          <pose>0.00000 0.03800 0.00000 1.57080 0.00000 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.082</radius>
+              <length>0.007</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.045 0.050 0.055 1</diffuse>
+            <ambient>0.045 0.050 0.055 1</ambient>
+          </material>
+        </visual>
+        <visual name="center_hub">
+          <pose>0.00000 0.04300 0.00000 1.57080 0.00000 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.035</radius>
+              <length>0.01</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.55 0.57 0.58 1</diffuse>
+            <ambient>0.55 0.57 0.58 1</ambient>
+          </material>
+        </visual>
+        <visual name="silver_spoke_0">
+          <pose>0.04500 0.04300 0.00000 0.00000 -0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.085 0.008 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.55 0.57 0.58 1</diffuse>
+            <ambient>0.55 0.57 0.58 1</ambient>
+          </material>
+        </visual>
+        <visual name="silver_spoke_1">
+          <pose>-0.02250 0.04300 0.03897 0.00000 -2.09440 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.085 0.008 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.55 0.57 0.58 1</diffuse>
+            <ambient>0.55 0.57 0.58 1</ambient>
+          </material>
+        </visual>
+        <visual name="silver_spoke_2">
+          <pose>-0.02250 0.04300 -0.03897 0.00000 -4.18879 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.085 0.008 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.55 0.57 0.58 1</diffuse>
+            <ambient>0.55 0.57 0.58 1</ambient>
+          </material>
+        </visual>
+      </link>
+      <joint name="left_drive_joint" type="revolute">
+        <parent>base_link</parent>
+        <child>left_drive_wheel</child>
+        <axis>
+          <xyz expressed_in="__model__">0 1 0</xyz>
+        </axis>
+      </joint>
+      <link name="right_drive_wheel">
+        <pose>-0.25 -0.295 0.16 0 0 0</pose>
+        <inertial>
+          <mass>1.0</mass>
+          <inertia>
+            <ixx>0.00665</ixx>
+            <iyy>0.0128</iyy>
+            <izz>0.00665</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <collision name="tire_collision">
+          <pose>0 0 0 1.5707963 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.16</radius>
+              <length>0.06</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="tire">
+          <pose>0 0 0 1.5707963 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.16</radius>
+              <length>0.06</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.025 0.028 0.030 1</diffuse>
+          </material>
+        </visual>
+        <visual name="drive_axle_shaft">
+          <pose>0.00000 0.03500 0.00000 1.57080 0.00000 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.017</radius>
+              <length>0.07</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.55 0.57 0.58 1</diffuse>
+            <ambient>0.55 0.57 0.58 1</ambient>
+          </material>
+        </visual>
+        <visual name="silver_rim">
+          <pose>0.00000 -0.03300 0.00000 1.57080 0.00000 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.103</radius>
+              <length>0.006</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.55 0.57 0.58 1</diffuse>
+            <ambient>0.55 0.57 0.58 1</ambient>
+          </material>
+        </visual>
+        <visual name="black_spoke_face">
+          <pose>0.00000 -0.03800 0.00000 1.57080 0.00000 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.082</radius>
+              <length>0.007</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.045 0.050 0.055 1</diffuse>
+            <ambient>0.045 0.050 0.055 1</ambient>
+          </material>
+        </visual>
+        <visual name="center_hub">
+          <pose>0.00000 -0.04300 0.00000 1.57080 0.00000 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.035</radius>
+              <length>0.01</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.55 0.57 0.58 1</diffuse>
+            <ambient>0.55 0.57 0.58 1</ambient>
+          </material>
+        </visual>
+        <visual name="silver_spoke_0">
+          <pose>0.04500 -0.04300 0.00000 0.00000 -0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.085 0.008 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.55 0.57 0.58 1</diffuse>
+            <ambient>0.55 0.57 0.58 1</ambient>
+          </material>
+        </visual>
+        <visual name="silver_spoke_1">
+          <pose>-0.02250 -0.04300 0.03897 0.00000 -2.09440 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.085 0.008 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.55 0.57 0.58 1</diffuse>
+            <ambient>0.55 0.57 0.58 1</ambient>
+          </material>
+        </visual>
+        <visual name="silver_spoke_2">
+          <pose>-0.02250 -0.04300 -0.03897 0.00000 -4.18879 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.085 0.008 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.55 0.57 0.58 1</diffuse>
+            <ambient>0.55 0.57 0.58 1</ambient>
+          </material>
+        </visual>
+      </link>
+      <joint name="right_drive_joint" type="revolute">
+        <parent>base_link</parent>
+        <child>right_drive_wheel</child>
+        <axis>
+          <xyz expressed_in="__model__">0 1 0</xyz>
+        </axis>
+      </joint>
+      <link name="left_caster_fork">
+        <pose>0.28 0.23 0.28 0 0 0</pose>
+        <inertial>
+          <mass>0.15</mass>
+          <inertia>
+            <ixx>0.0006</ixx>
+            <iyy>0.0006</iyy>
+            <izz>0.0006</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="single_fork_leg">
+          <pose>-0.01500 0.01700 -0.09000 -0.18421 -2.97644 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.014</radius>
+              <length>0.1856232744027537</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.43 0.34 0.20 1</diffuse>
+            <ambient>0.43 0.34 0.20 1</ambient>
+          </material>
+        </visual>
+        <visual name="caster_axle_stub">
+          <pose>-0.03000 0.01700 -0.18000 1.57080 0.00000 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.012</radius>
+              <length>0.034</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.55 0.57 0.58 1</diffuse>
+            <ambient>0.55 0.57 0.58 1</ambient>
+          </material>
+        </visual>
+      </link>
+      <joint name="left_caster_swivel_joint" type="revolute">
+        <parent>base_link</parent>
+        <child>left_caster_fork</child>
+        <axis>
+          <xyz>0 0 1</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+          <dynamics>
+            <damping>0.05</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="left_front_caster_wheel">
+        <pose>0.25 0.23 0.10 0 0 0</pose>
+        <inertial>
+          <mass>0.35</mass>
+          <inertia>
+            <ixx>0.000922</ixx>
+            <iyy>0.00175</iyy>
+            <izz>0.000922</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <collision name="caster_tire_collision">
+          <pose>0 0 0 1.5707963 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.10</radius>
+              <length>0.045</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="caster_tire">
+          <pose>0 0 0 1.5707963 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.10</radius>
+              <length>0.045</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.07 0.07 0.075 1</diffuse>
+          </material>
+        </visual>
+        <visual name="caster_hub">
+          <pose>0.00000 0.02500 0.00000 1.57080 0.00000 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.048</radius>
+              <length>0.006</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.045 0.050 0.055 1</diffuse>
+            <ambient>0.045 0.050 0.055 1</ambient>
+          </material>
+        </visual>
+      </link>
+      <joint name="left_caster_roll_joint" type="revolute">
+        <parent>left_caster_fork</parent>
+        <child>left_front_caster_wheel</child>
+        <axis>
+          <xyz expressed_in="left_caster_fork">0 1 0</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+          <dynamics>
+            <damping>0.02</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="right_caster_fork">
+        <pose>0.28 -0.23 0.28 0 0 0</pose>
+        <inertial>
+          <mass>0.15</mass>
+          <inertia>
+            <ixx>0.0006</ixx>
+            <iyy>0.0006</iyy>
+            <izz>0.0006</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="single_fork_leg">
+          <pose>-0.01500 -0.01700 -0.09000 0.18421 -2.97644 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.014</radius>
+              <length>0.1856232744027537</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.43 0.34 0.20 1</diffuse>
+            <ambient>0.43 0.34 0.20 1</ambient>
+          </material>
+        </visual>
+        <visual name="caster_axle_stub">
+          <pose>-0.03000 -0.01700 -0.18000 -1.57080 0.00000 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.012</radius>
+              <length>0.034</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.55 0.57 0.58 1</diffuse>
+            <ambient>0.55 0.57 0.58 1</ambient>
+          </material>
+        </visual>
+      </link>
+      <joint name="right_caster_swivel_joint" type="revolute">
+        <parent>base_link</parent>
+        <child>right_caster_fork</child>
+        <axis>
+          <xyz>0 0 1</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+          <dynamics>
+            <damping>0.05</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="right_front_caster_wheel">
+        <pose>0.25 -0.23 0.10 0 0 0</pose>
+        <inertial>
+          <mass>0.35</mass>
+          <inertia>
+            <ixx>0.000922</ixx>
+            <iyy>0.00175</iyy>
+            <izz>0.000922</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <collision name="caster_tire_collision">
+          <pose>0 0 0 1.5707963 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.10</radius>
+              <length>0.045</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="caster_tire">
+          <pose>0 0 0 1.5707963 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.10</radius>
+              <length>0.045</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.07 0.07 0.075 1</diffuse>
+          </material>
+        </visual>
+        <visual name="caster_hub">
+          <pose>0.00000 -0.02500 0.00000 1.57080 0.00000 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.048</radius>
+              <length>0.006</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.045 0.050 0.055 1</diffuse>
+            <ambient>0.045 0.050 0.055 1</ambient>
+          </material>
+        </visual>
+      </link>
+      <joint name="right_caster_roll_joint" type="revolute">
+        <parent>right_caster_fork</parent>
+        <child>right_front_caster_wheel</child>
+        <axis>
+          <xyz expressed_in="right_caster_fork">0 1 0</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+          <dynamics>
+            <damping>0.02</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
+        <left_joint>left_drive_joint</left_joint>
+        <right_joint>right_drive_joint</right_joint>
+        <wheel_separation>0.59</wheel_separation>
+        <wheel_radius>0.16</wheel_radius>
+        <topic>/wheelchair/cmd_vel</topic>
+        <odom_topic>/wheelchair/odom</odom_topic>
+        <frame_id>odom</frame_id>
+        <child_frame_id>base_link</child_frame_id>
+        <odom_publish_frequency>30</odom_publish_frequency>
+        <max_linear_velocity>1.67</max_linear_velocity>
+      </plugin>
+      <link name="battery_pack">
+        <pose>-0.37 0 0.25 0 0 0</pose>
+        <inertial>
+          <mass>8.0</mass>
+          <inertia>
+            <ixx>0.059333333</ixx>
+            <iyy>0.030733333</iyy>
+            <izz>0.041933333</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <collision name="battery_pack_collision">
+          <geometry>
+            <box>
+              <size>0.1 0.23 0.19</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="battery_pack_body">
+          <pose>0.00000 0.00000 0.00000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.1 0.23 0.19</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.075 0.085 0.10 1</diffuse>
+            <ambient>0.075 0.085 0.10 1</ambient>
+          </material>
+        </visual>
+        <visual name="battery_lid">
+          <pose>0.00000 0.00000 0.09800 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.105 0.235 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.045 0.050 0.055 1</diffuse>
+            <ambient>0.045 0.050 0.055 1</ambient>
+          </material>
+        </visual>
+      </link>
+      <joint name="battery_pack_fixed_joint" type="fixed">
+        <parent>base_link</parent>
+        <child>battery_pack</child>
+      </joint>
+      <link name="left_motor">
+        <pose>-0.25 0.19 0.2 0 0 0</pose>
+        <inertial>
+          <mass>2.5</mass>
+          <inertia>
+            <ixx>0.0042083333</ixx>
+            <iyy>0.0072083333</iyy>
+            <izz>0.006375</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <collision name="left_motor_collision">
+          <geometry>
+            <box>
+              <size>0.15 0.09 0.11</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="motor_cylindrical_body">
+          <pose>0.00000 0.00000 0.00000 1.57080 0.00000 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.052</radius>
+              <length>0.105</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.55 0.57 0.58 1</diffuse>
+            <ambient>0.55 0.57 0.58 1</ambient>
+          </material>
+        </visual>
+        <visual name="motor_gearbox">
+          <pose>-0.05800 0.00000 0.00000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.055 0.105 0.105</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.55 0.57 0.58 1</diffuse>
+            <ambient>0.55 0.57 0.58 1</ambient>
+          </material>
+        </visual>
+        <visual name="motor_brake_cap">
+          <pose>0.05800 0.00000 0.00000 1.57080 0.00000 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.049</radius>
+              <length>0.025</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.045 0.050 0.055 1</diffuse>
+            <ambient>0.045 0.050 0.055 1</ambient>
+          </material>
+        </visual>
+      </link>
+      <joint name="left_motor_fixed_joint" type="fixed">
+        <parent>base_link</parent>
+        <child>left_motor</child>
+      </joint>
+      <link name="right_motor">
+        <pose>-0.25 -0.19 0.2 0 0 0</pose>
+        <inertial>
+          <mass>2.5</mass>
+          <inertia>
+            <ixx>0.0042083333</ixx>
+            <iyy>0.0072083333</iyy>
+            <izz>0.006375</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <collision name="right_motor_collision">
+          <geometry>
+            <box>
+              <size>0.15 0.09 0.11</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="motor_cylindrical_body">
+          <pose>0.00000 0.00000 0.00000 1.57080 0.00000 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.052</radius>
+              <length>0.105</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.55 0.57 0.58 1</diffuse>
+            <ambient>0.55 0.57 0.58 1</ambient>
+          </material>
+        </visual>
+        <visual name="motor_gearbox">
+          <pose>-0.05800 0.00000 0.00000 0.00000 0.00000 0.00000</pose>
+          <geometry>
+            <box>
+              <size>0.055 0.105 0.105</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.55 0.57 0.58 1</diffuse>
+            <ambient>0.55 0.57 0.58 1</ambient>
+          </material>
+        </visual>
+        <visual name="motor_brake_cap">
+          <pose>0.05800 0.00000 0.00000 1.57080 0.00000 0.00000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.049</radius>
+              <length>0.025</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.045 0.050 0.055 1</diffuse>
+            <ambient>0.045 0.050 0.055 1</ambient>
+          </material>
+        </visual>
+      </link>
+      <joint name="right_motor_fixed_joint" type="fixed">
+        <parent>base_link</parent>
+        <child>right_motor</child>
+      </joint>
+    </model>
+  </world>
+</sdf>

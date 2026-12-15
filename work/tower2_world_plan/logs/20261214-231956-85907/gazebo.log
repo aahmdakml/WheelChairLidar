@@ -1,0 +1,28 @@
+Wrote /home/akmal/Documents/SKRIPSI/software/src/WheelChair/outputs/tower2_world_v2/world_with_ky123.sdf
+KY123: 33.900 kg; 11 links; 10 joints
+CoG model frame: -0.1342, 0.0000, 0.3155 m
+Gazebo KY123: partition=tower2_ky123, world=tower2_floor2_v2_with_ky123
+libEGL warning: pci id for fd 89: 10de:2f18, driver (null)
+
+libEGL warning: pci id for fd 60: 10de:2f18, driver (null)
+
+pci id for fd 90: 10de:2f18, driver (null)
+pci id for fd 91: 10de:2f18, driver (null)
+libEGL warning: egl: failed to create dri2 screen
+pci id for fd 61: 10de:2f18, driver (null)
+libEGL warning: pci id for fd 89: 10de:2f18, driver (null)
+
+pci id for fd 62: 10de:2f18, driver (null)
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: pci id for fd 60: 10de:2f18, driver (null)
+
+pci id for fd 90: 10de:2f18, driver (null)
+pci id for fd 91: 10de:2f18, driver (null)
+libEGL warning: egl: failed to create dri2 screen
+pci id for fd 61: 10de:2f18, driver (null)
+libEGL warning: pci id for fd 89: 10de:2f18, driver (null)
+
+pci id for fd 62: 10de:2f18, driver (null)
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: pci id for fd 60: 10de:2f18, driver (null)
+

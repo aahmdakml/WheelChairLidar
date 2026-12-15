@@ -1,0 +1,5 @@
+[INFO] [1797265208.833062488] [slam_toolbox]: Configuring
+[INFO] [1797265208.853464102] [slam_toolbox]: Using solver plugin solver_plugins::CeresSolver
+[INFO] [1797265208.853551751] [slam_toolbox]: CeresSolver: Using SCHUR_JACOBI preconditioner.
+[INFO] [1797265208.929415650] [slam_toolbox]: Activating
+[INFO] [1797266285.198949396] [rclcpp]: signal_handler(signum=15)

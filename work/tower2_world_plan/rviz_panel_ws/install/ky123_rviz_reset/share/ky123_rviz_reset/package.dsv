@@ -1,0 +1,11 @@
+source;share/ky123_rviz_reset/hook/cmake_prefix_path.ps1
+source;share/ky123_rviz_reset/hook/cmake_prefix_path.dsv
+source;share/ky123_rviz_reset/hook/cmake_prefix_path.sh
+source;share/ky123_rviz_reset/hook/ld_library_path_lib.ps1
+source;share/ky123_rviz_reset/hook/ld_library_path_lib.dsv
+source;share/ky123_rviz_reset/hook/ld_library_path_lib.sh
+source;share/ky123_rviz_reset/local_setup.bash
+source;share/ky123_rviz_reset/local_setup.dsv
+source;share/ky123_rviz_reset/local_setup.ps1
+source;share/ky123_rviz_reset/local_setup.sh
+source;share/ky123_rviz_reset/local_setup.zsh

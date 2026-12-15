@@ -1,0 +1,11 @@
+[INFO] [launch]: All log files can be found below /home/akmal/Documents/SKRIPSI/software/src/WheelChair/work/tower2_world_plan/logs/20261214-231956-85907/ros/2026-12-14-23-20-08-198264-Akmal-MSI-86991
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [async_slam_toolbox_node-1]: process started with pid [87088]
+[async_slam_toolbox_node-1] [INFO] [1797265208.833062488] [slam_toolbox]: Configuring
+[async_slam_toolbox_node-1] [INFO] [1797265208.853464102] [slam_toolbox]: Using solver plugin solver_plugins::CeresSolver
+[async_slam_toolbox_node-1] [INFO] [1797265208.853551751] [slam_toolbox]: CeresSolver: Using SCHUR_JACOBI preconditioner.
+[INFO] [launch.user]: [LifecycleLaunch] Slamtoolbox node is activating.
+[async_slam_toolbox_node-1] [INFO] [1797265208.929415650] [slam_toolbox]: Activating
+[async_slam_toolbox_node-1] Registering sensor: [Custom Described Lidar : lidar_link]
+[async_slam_toolbox_node-1] WARNING: Logging before InitGoogleLogging() is written to STDERR
+[async_slam_toolbox_node-1] W20261214 23:21:47.909834 87088 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 20.  Bounding to maximum number available.

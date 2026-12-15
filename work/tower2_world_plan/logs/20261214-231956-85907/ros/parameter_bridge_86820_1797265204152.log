@@ -1,0 +1,6 @@
+[INFO] [1797265205.165469842] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[INFO] [1797265205.167497407] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/wheelchair/scan (gz.msgs.LaserScan) -> /scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[INFO] [1797265205.170537845] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/wheelchair/odom (gz.msgs.Odometry) -> /odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[INFO] [1797265205.172009319] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/cmd_vel (geometry_msgs/msg/Twist) -> /wheelchair/cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[WARN] [1797265218.061384082] [ros_gz_bridge]: New subscription discovered on topic '/scan', requesting incompatible QoS. No messages will be sent to it. Last incompatible policy: RELIABILITY_QOS_POLICY
+[INFO] [1797266285.199593603] [rclcpp]: signal_handler(signum=15)

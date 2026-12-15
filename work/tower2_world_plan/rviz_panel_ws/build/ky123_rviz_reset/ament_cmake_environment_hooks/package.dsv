@@ -1,0 +1,5 @@
+source;share/ky123_rviz_reset/local_setup.bash
+source;share/ky123_rviz_reset/local_setup.dsv
+source;share/ky123_rviz_reset/local_setup.fish
+source;share/ky123_rviz_reset/local_setup.sh
+source;share/ky123_rviz_reset/local_setup.zsh

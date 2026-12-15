@@ -1,0 +1,59 @@
+-- Found ament_cmake: 2.8.8 (/opt/ros/lyrical/share/ament_cmake/cmake)
+-- Found rclcpp: 32.0.3 (/opt/ros/lyrical/share/rclcpp/cmake)
+-- Found rosidl_generator_c: 5.2.1 (/opt/ros/lyrical/share/rosidl_generator_c/cmake)
+-- Found rosidl_generator_cpp: 5.2.1 (/opt/ros/lyrical/share/rosidl_generator_cpp/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found rmw_implementation_cmake: 7.10.2 (/opt/ros/lyrical/share/rmw_implementation_cmake/cmake)
+-- Found rmw_fastrtps_cpp: 9.4.10 (/opt/ros/lyrical/share/rmw_fastrtps_cpp/cmake)
+-- Using RMW implementation 'rmw_fastrtps_cpp' as default
+-- Found rviz_common: 15.2.6 (/opt/ros/lyrical/share/rviz_common/cmake)
+-- Setting OGRE_DIR to: '/opt/ros/lyrical/share/rviz_ogre_vendor/cmake/../../../opt/rviz_ogre_vendor/lib/OGRE/cmake'
+-- Found OGRE
+--   static     : OFF
+--   components : MeshLodGenerator;Overlay;Paging;Property;RTShaderSystem;Terrain;Volume
+--   plugins    : Plugin_BSPSceneManager;Plugin_OctreeSceneManager;Plugin_PCZSceneManager;Plugin_ParticleFX;RenderSystem_GL;RenderSystem_GL3Plus;Codec_STBI
+--   media      : /opt/ros/lyrical/opt/rviz_ogre_vendor/share/OGRE/Media
+-- OGRE_LIBRARIES: OgreMeshLodGenerator;OgreOverlay;OgrePaging;OgreProperty;OgreRTShaderSystem;OgreTerrain;OgreVolume;OgreMain
+-- OGRE_LIBRARY_DIRS: /opt/ros/lyrical/opt/rviz_ogre_vendor/lib
+-- OGRE_PLUGINS: Plugin_BSPSceneManager;Plugin_OctreeSceneManager;Plugin_PCZSceneManager;Plugin_ParticleFX;RenderSystem_GL;RenderSystem_GL3Plus;Codec_STBI
+-- OGRE_PLUGIN_DIR: /opt/ros/lyrical/opt/rviz_ogre_vendor/lib/OGRE
+-- rviz_ogre_vendor::OgreOverlay for IMPORTED_LOCATION_RELEASE: /opt/ros/lyrical/opt/rviz_ogre_vendor/lib/libOgreOverlay.so
+-- rviz_ogre_vendor::OgreOverlay for IMPORTED_LOCATION_DEBUG: /opt/ros/lyrical/opt/rviz_ogre_vendor/lib/libOgreOverlay.so
+-- rviz_ogre_vendor::OgreMain for IMPORTED_LOCATION_RELEASE: /opt/ros/lyrical/opt/rviz_ogre_vendor/lib/libOgreMain.so
+-- rviz_ogre_vendor::OgreMain for IMPORTED_LOCATION_DEBUG: /opt/ros/lyrical/opt/rviz_ogre_vendor/lib/libOgreMain.so
+-- Found slam_toolbox: 2.10.0 (/opt/ros/lyrical/share/slam_toolbox/cmake)
+-- Configuring done (0.7s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/akmal/Documents/SKRIPSI/software/src/WheelChair/work/tower2_world_plan/rviz_panel_ws/build/ky123_rviz_reset
+[  0%] Built target ky123_rviz_reset_autogen_timestamp_deps
+[ 20%] Automatic MOC for target ky123_rviz_reset
+[ 20%] Built target ky123_rviz_reset_autogen
+[ 60%] Building CXX object CMakeFiles/ky123_rviz_reset.dir/src/reset_panel.cpp.o
+[ 60%] Building CXX object CMakeFiles/ky123_rviz_reset.dir/ky123_rviz_reset_autogen/mocs_compilation.cpp.o
+[ 80%] Linking CXX shared library libky123_rviz_reset.so
+[100%] Built target ky123_rviz_reset
+-- Install configuration: ""
+-- Installing: /home/akmal/Documents/Codex/2026-11-22/ini-x20/work/tower2_world_plan/rviz_panel_ws/install/ky123_rviz_reset/share/ky123_rviz_reset/plugins.xml
+-- Installing: /home/akmal/Documents/Codex/2026-11-22/ini-x20/work/tower2_world_plan/rviz_panel_ws/install/ky123_rviz_reset/lib/libky123_rviz_reset.so
+-- Set non-toolchain portion of runtime path of "/home/akmal/Documents/Codex/2026-11-22/ini-x20/work/tower2_world_plan/rviz_panel_ws/install/ky123_rviz_reset/lib/libky123_rviz_reset.so" to ""
+-- Installing: /home/akmal/Documents/Codex/2026-11-22/ini-x20/work/tower2_world_plan/rviz_panel_ws/install/ky123_rviz_reset/include
+-- Installing: /home/akmal/Documents/Codex/2026-11-22/ini-x20/work/tower2_world_plan/rviz_panel_ws/install/ky123_rviz_reset/include/ky123_rviz_reset
+-- Installing: /home/akmal/Documents/Codex/2026-11-22/ini-x20/work/tower2_world_plan/rviz_panel_ws/install/ky123_rviz_reset/include/ky123_rviz_reset/reset_panel.hpp
+-- Installing: /home/akmal/Documents/Codex/2026-11-22/ini-x20/work/tower2_world_plan/rviz_panel_ws/install/ky123_rviz_reset/share/ament_index/resource_index/package_run_dependencies/ky123_rviz_reset
+-- Installing: /home/akmal/Documents/Codex/2026-11-22/ini-x20/work/tower2_world_plan/rviz_panel_ws/install/ky123_rviz_reset/share/ament_index/resource_index/parent_prefix_path/ky123_rviz_reset
+-- Installing: /home/akmal/Documents/Codex/2026-11-22/ini-x20/work/tower2_world_plan/rviz_panel_ws/install/ky123_rviz_reset/share/ky123_rviz_reset/environment/ament_prefix_path.sh
+-- Installing: /home/akmal/Documents/Codex/2026-11-22/ini-x20/work/tower2_world_plan/rviz_panel_ws/install/ky123_rviz_reset/share/ky123_rviz_reset/environment/ament_prefix_path.dsv
+-- Installing: /home/akmal/Documents/Codex/2026-11-22/ini-x20/work/tower2_world_plan/rviz_panel_ws/install/ky123_rviz_reset/share/ky123_rviz_reset/environment/path.sh
+-- Installing: /home/akmal/Documents/Codex/2026-11-22/ini-x20/work/tower2_world_plan/rviz_panel_ws/install/ky123_rviz_reset/share/ky123_rviz_reset/environment/path.dsv
+-- Installing: /home/akmal/Documents/Codex/2026-11-22/ini-x20/work/tower2_world_plan/rviz_panel_ws/install/ky123_rviz_reset/share/ky123_rviz_reset/local_setup.bash
+-- Installing: /home/akmal/Documents/Codex/2026-11-22/ini-x20/work/tower2_world_plan/rviz_panel_ws/install/ky123_rviz_reset/share/ky123_rviz_reset/local_setup.fish
+-- Installing: /home/akmal/Documents/Codex/2026-11-22/ini-x20/work/tower2_world_plan/rviz_panel_ws/install/ky123_rviz_reset/share/ky123_rviz_reset/local_setup.sh
+-- Installing: /home/akmal/Documents/Codex/2026-11-22/ini-x20/work/tower2_world_plan/rviz_panel_ws/install/ky123_rviz_reset/share/ky123_rviz_reset/local_setup.zsh
+-- Installing: /home/akmal/Documents/Codex/2026-11-22/ini-x20/work/tower2_world_plan/rviz_panel_ws/install/ky123_rviz_reset/share/ky123_rviz_reset/local_setup.dsv
+-- Installing: /home/akmal/Documents/Codex/2026-11-22/ini-x20/work/tower2_world_plan/rviz_panel_ws/install/ky123_rviz_reset/share/ky123_rviz_reset/package.dsv
+-- Installing: /home/akmal/Documents/Codex/2026-11-22/ini-x20/work/tower2_world_plan/rviz_panel_ws/install/ky123_rviz_reset/share/ament_index/resource_index/packages/ky123_rviz_reset
+-- Installing: /home/akmal/Documents/Codex/2026-11-22/ini-x20/work/tower2_world_plan/rviz_panel_ws/install/ky123_rviz_reset/share/ament_index/resource_index/rviz_common__pluginlib__plugin/ky123_rviz_reset
+-- Installing: /home/akmal/Documents/Codex/2026-11-22/ini-x20/work/tower2_world_plan/rviz_panel_ws/install/ky123_rviz_reset/share/ky123_rviz_reset/cmake/ky123_rviz_resetConfig.cmake
+-- Installing: /home/akmal/Documents/Codex/2026-11-22/ini-x20/work/tower2_world_plan/rviz_panel_ws/install/ky123_rviz_reset/share/ky123_rviz_reset/cmake/ky123_rviz_resetConfig-version.cmake
+-- Installing: /home/akmal/Documents/Codex/2026-11-22/ini-x20/work/tower2_world_plan/rviz_panel_ws/install/ky123_rviz_reset/share/ky123_rviz_reset/package.xml

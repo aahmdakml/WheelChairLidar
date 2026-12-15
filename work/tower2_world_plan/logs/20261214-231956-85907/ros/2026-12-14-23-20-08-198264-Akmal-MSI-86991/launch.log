@@ -1,0 +1,4 @@
+1797265208.1989369 [INFO] [launch]: All log files can be found below /home/akmal/Documents/SKRIPSI/software/src/WheelChair/work/tower2_world_plan/logs/20261214-231956-85907/ros/2026-12-14-23-20-08-198264-Akmal-MSI-86991
+1797265208.1990356 [INFO] [launch]: Default logging verbosity is set to INFO
+1797265208.3326421 [INFO] [async_slam_toolbox_node-1]: process started with pid [87088]
+1797265208.9288340 [INFO] [launch.user]: [LifecycleLaunch] Slamtoolbox node is activating.

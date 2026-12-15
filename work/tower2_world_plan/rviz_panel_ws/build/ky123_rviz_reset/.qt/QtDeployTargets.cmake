@@ -1,0 +1,2 @@
+set(__QT_DEPLOY_TARGET_ky123_rviz_reset_FILE /home/akmal/Documents/SKRIPSI/software/src/WheelChair/work/tower2_world_plan/rviz_panel_ws/build/ky123_rviz_reset/libky123_rviz_reset.so)
+set(__QT_DEPLOY_TARGET_ky123_rviz_reset_TYPE SHARED_LIBRARY)

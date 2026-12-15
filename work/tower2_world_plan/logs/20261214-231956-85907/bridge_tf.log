@@ -1,0 +1,44 @@
+ROS tahap 1 aktif: /clock /scan /odom /cmd_vel dan TF odom -> base_link -> lidar_link
+[INFO] [1797265204.138786144] [static_transform_publisher_qSERscp9m5qFt6Ip]: Spinning until stopped - publishing transform
+translation: ('0.390000', '0.000000', '0.700000')
+rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+from 'base_link' to 'lidar_link'
+[INFO] [1797265205.165469842] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[INFO] [1797265205.167497407] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/wheelchair/scan (gz.msgs.LaserScan) -> /scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[INFO] [1797265205.170537845] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/wheelchair/odom (gz.msgs.Odometry) -> /odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[INFO] [1797265205.172009319] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/cmd_vel (geometry_msgs/msg/Twist) -> /wheelchair/cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[WARN] [1797265218.061384082] [ros_gz_bridge]: New subscription discovered on topic '/scan', requesting incompatible QoS. No messages will be sent to it. Last incompatible policy: RELIABILITY_QOS_POLICY
+[INFO] [1797266285.199052391] [rclcpp]: signal_handler(signum=15)
+[ros2run]: Received signal:  Terminated
+[ros2run]: Received signal:  Terminated
+[ros2run]: Received signal:  Terminated
+[INFO] [1797266285.199593603] [rclcpp]: signal_handler(signum=15)
+[INFO] [1797266285.200133425] [rclcpp]: signal_handler(signum=15)
+Traceback (most recent call last):
+  File "/home/akmal/Documents/SKRIPSI/software/src/WheelChair/work/tower2_world_plan/ros_stage1/odom_tf.py", line 41, in <module>
+    main()
+    ~~~~^^
+  File "/home/akmal/Documents/SKRIPSI/software/src/WheelChair/work/tower2_world_plan/ros_stage1/odom_tf.py", line 32, in main
+    rclpy.spin(node)
+    ~~~~~~~~~~^^^^^^
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/__init__.py", line 324, in spin
+    executor.spin_once()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/executors.py", line 1033, in spin_once
+    self._spin_once_impl(timeout_sec)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/executors.py", line 1013, in _spin_once_impl
+    handler, entity, node = self.wait_for_ready_callbacks(
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        timeout_sec, None, wait_condition)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/executors.py", line 983, in wait_for_ready_callbacks
+    return next(self._cb_iter)
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/executors.py", line 861, in _wait_for_ready_callbacks
+    wait_set = _rclpy.WaitSet(
+        entity_count.num_subscriptions,
+    ...<4 lines>...
+        entity_count.num_events,
+        self._context.handle)
+rclpy._rclpy_pybind11.RCLError: failed to initialize wait set: the given context is not valid, either rcl_init() was not called or rcl_shutdown() was called., at ./src/rcl/wait.c:110
+[ros2run]: Segmentation fault

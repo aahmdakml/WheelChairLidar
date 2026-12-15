@@ -1,0 +1,26 @@
+[INFO] [1797265217.980679192] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1797265217.980893331] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[INFO] [1797265217.994623711] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1797265218.089413434] [SlamToolboxPlugin]: Start the slam_toolbox node state check.
+[INFO] [1797265218.175142423] [rviz2]: Trying to create a map of size 267 x 152 using 1 swatches
+[ERROR] [1797265218.203285011] [rviz2]: rviz/glsl120/indexed_8bit_image.vert
+rviz/glsl120/indexed_8bit_image.frag
+ GLSL link result : 
+active samplers with a different type refer to the same texture image unit
+[INFO] [1797265228.096607082] [rviz]: Message Filter dropping message: frame 'odom' at time 14.246 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1797265228.254236187] [rviz]: Message Filter dropping message: frame 'lidar_link' at time 14.300 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1797265278.986450125] [rviz2]: Trying to create a map of size 267 x 208 using 1 swatches
+[INFO] [1797265280.973873816] [rviz2]: Trying to create a map of size 267 x 290 using 1 swatches
+[INFO] [1797265282.984286292] [rviz2]: Trying to create a map of size 268 x 352 using 1 swatches
+[INFO] [1797265290.978868686] [rviz2]: Trying to create a map of size 268 x 353 using 1 swatches
+[INFO] [1797265298.983531696] [rviz2]: Trying to create a map of size 365 x 353 using 1 swatches
+[INFO] [1797265301.004585501] [rviz2]: Trying to create a map of size 466 x 353 using 1 swatches
+[INFO] [1797265304.989136656] [rviz2]: Trying to create a map of size 469 x 353 using 1 swatches
+[INFO] [1797265306.985327488] [rviz2]: Trying to create a map of size 470 x 353 using 1 swatches
+[INFO] [1797265308.988258749] [rviz2]: Trying to create a map of size 480 x 353 using 1 swatches
+[INFO] [1797265311.019913010] [rviz2]: Trying to create a map of size 496 x 353 using 1 swatches
+[INFO] [1797265313.002470485] [rviz2]: Trying to create a map of size 504 x 353 using 1 swatches
+[INFO] [1797265317.000718049] [rviz2]: Trying to create a map of size 530 x 353 using 1 swatches
+[INFO] [1797265318.973496736] [rviz2]: Trying to create a map of size 532 x 353 using 1 swatches
+[INFO] [1797265320.990498328] [rviz2]: Trying to create a map of size 539 x 353 using 1 swatches
+[INFO] [1797265323.009451268] [rviz2]: Trying to create a map of size 550 x 353 using 1 swatches

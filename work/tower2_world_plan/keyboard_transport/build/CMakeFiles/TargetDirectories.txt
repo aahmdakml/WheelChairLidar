@@ -1,0 +1,3 @@
+/home/akmal/Documents/SKRIPSI/software/src/WheelChair/work/tower2_world_plan/keyboard_transport/build/CMakeFiles/keyboard_transport.dir
+/home/akmal/Documents/SKRIPSI/software/src/WheelChair/work/tower2_world_plan/keyboard_transport/build/CMakeFiles/edit_cache.dir
+/home/akmal/Documents/SKRIPSI/software/src/WheelChair/work/tower2_world_plan/keyboard_transport/build/CMakeFiles/rebuild_cache.dir

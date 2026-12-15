@@ -1,0 +1,61 @@
+[0.010s] Invoking command in '/home/akmal/Documents/Codex/2026-11-22/ini-x20/work/tower2_world_plan/rviz_panel_ws/build/ky123_rviz_reset': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/lyrical DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/akmal/Documents/Codex/2026-11-22/ini-x20/work/tower2_world_plan/rviz_reset_panel -DCMAKE_INSTALL_PREFIX=/home/akmal/Documents/Codex/2026-11-22/ini-x20/work/tower2_world_plan/rviz_panel_ws/install/ky123_rviz_reset
+[0.092s] -- The C compiler identification is GNU 15.2.0
+[0.179s] -- The CXX compiler identification is GNU 15.2.0
+[0.186s] -- Detecting C compiler ABI info
+[0.258s] -- Detecting C compiler ABI info - done
+[0.268s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.268s] -- Detecting C compile features
+[0.268s] -- Detecting C compile features - done
+[0.279s] -- Detecting CXX compiler ABI info
+[0.355s] -- Detecting CXX compiler ABI info - done
+[0.363s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.363s] -- Detecting CXX compile features
+[0.363s] -- Detecting CXX compile features - done
+[0.373s] -- Found ament_cmake: 2.8.8 (/opt/ros/lyrical/share/ament_cmake/cmake)
+[0.640s] -- Found rclcpp: 32.0.3 (/opt/ros/lyrical/share/rclcpp/cmake)
+[0.675s] -- Found rosidl_generator_c: 5.2.1 (/opt/ros/lyrical/share/rosidl_generator_c/cmake)
+[0.683s] -- Found rosidl_generator_cpp: 5.2.1 (/opt/ros/lyrical/share/rosidl_generator_cpp/cmake)
+[0.696s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[0.707s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[0.753s] -- Found rmw_implementation_cmake: 7.10.2 (/opt/ros/lyrical/share/rmw_implementation_cmake/cmake)
+[0.756s] -- Found rmw_fastrtps_cpp: 9.4.10 (/opt/ros/lyrical/share/rmw_fastrtps_cpp/cmake)
+[0.787s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[0.833s] -- Found rviz_common: 15.2.6 (/opt/ros/lyrical/share/rviz_common/cmake)
+[0.952s] -- Performing Test HAVE_STDATOMIC
+[1.088s] -- Performing Test HAVE_STDATOMIC - Success
+[1.123s] -- Found OpenGL: /usr/lib/x86_64-linux-gnu/libOpenGL.so
+[1.216s] -- Setting OGRE_DIR to: '/opt/ros/lyrical/share/rviz_ogre_vendor/cmake/../../../opt/rviz_ogre_vendor/lib/OGRE/cmake'
+[1.217s] -- Found OGRE
+[1.217s] --   static     : OFF
+[1.217s] --   components : MeshLodGenerator;Overlay;Paging;Property;RTShaderSystem;Terrain;Volume
+[1.217s] --   plugins    : Plugin_BSPSceneManager;Plugin_OctreeSceneManager;Plugin_PCZSceneManager;Plugin_ParticleFX;RenderSystem_GL;RenderSystem_GL3Plus;Codec_STBI
+[1.217s] --   media      : /opt/ros/lyrical/opt/rviz_ogre_vendor/share/OGRE/Media
+[1.218s] -- OGRE_LIBRARIES: OgreMeshLodGenerator;OgreOverlay;OgrePaging;OgreProperty;OgreRTShaderSystem;OgreTerrain;OgreVolume;OgreMain
+[1.218s] -- OGRE_LIBRARY_DIRS: /opt/ros/lyrical/opt/rviz_ogre_vendor/lib
+[1.218s] -- OGRE_PLUGINS: Plugin_BSPSceneManager;Plugin_OctreeSceneManager;Plugin_PCZSceneManager;Plugin_ParticleFX;RenderSystem_GL;RenderSystem_GL3Plus;Codec_STBI
+[1.218s] -- OGRE_PLUGIN_DIR: /opt/ros/lyrical/opt/rviz_ogre_vendor/lib/OGRE
+[1.218s] -- rviz_ogre_vendor::OgreOverlay for IMPORTED_LOCATION_RELEASE: /opt/ros/lyrical/opt/rviz_ogre_vendor/lib/libOgreOverlay.so
+[1.218s] -- rviz_ogre_vendor::OgreOverlay for IMPORTED_LOCATION_DEBUG: /opt/ros/lyrical/opt/rviz_ogre_vendor/lib/libOgreOverlay.so
+[1.218s] -- rviz_ogre_vendor::OgreMain for IMPORTED_LOCATION_RELEASE: /opt/ros/lyrical/opt/rviz_ogre_vendor/lib/libOgreMain.so
+[1.218s] -- rviz_ogre_vendor::OgreMain for IMPORTED_LOCATION_DEBUG: /opt/ros/lyrical/opt/rviz_ogre_vendor/lib/libOgreMain.so
+[1.249s] -- Found ZLIB: /usr/lib/x86_64-linux-gnu/libz.so (found version "1.3.1")
+[1.390s] -- Found X11: /usr/include
+[1.390s] -- Looking for XOpenDisplay in /usr/lib/x86_64-linux-gnu/libX11.so;/usr/lib/x86_64-linux-gnu/libXext.so
+[1.461s] -- Looking for XOpenDisplay in /usr/lib/x86_64-linux-gnu/libX11.so;/usr/lib/x86_64-linux-gnu/libXext.so - found
+[1.461s] -- Looking for gethostbyname
+[1.525s] -- Looking for gethostbyname - found
+[1.525s] -- Looking for connect
+[1.593s] -- Looking for connect - found
+[1.593s] -- Looking for remove
+[1.661s] -- Looking for remove - found
+[1.661s] -- Looking for shmat
+[1.725s] -- Looking for shmat - found
+[1.725s] -- Looking for IceConnectionNumber in ICE
+[1.791s] -- Looking for IceConnectionNumber in ICE - found
+[1.943s] -- Found slam_toolbox: 2.10.0 (/opt/ros/lyrical/share/slam_toolbox/cmake)
+[2.164s] CMake Error at CMakeLists.txt:22 (ament_target_dependencies):
+[2.164s]   Unknown CMake command "ament_target_dependencies".
+[2.164s] 
+[2.164s] 
+[2.164s] -- Configuring incomplete, errors occurred!
+[2.180s] Invoked command in '/home/akmal/Documents/Codex/2026-11-22/ini-x20/work/tower2_world_plan/rviz_panel_ws/build/ky123_rviz_reset' returned '1': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/lyrical DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/akmal/Documents/Codex/2026-11-22/ini-x20/work/tower2_world_plan/rviz_reset_panel -DCMAKE_INSTALL_PREFIX=/home/akmal/Documents/Codex/2026-11-22/ini-x20/work/tower2_world_plan/rviz_panel_ws/install/ky123_rviz_reset

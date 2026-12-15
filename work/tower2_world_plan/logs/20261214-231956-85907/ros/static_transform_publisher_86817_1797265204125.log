@@ -1,0 +1,5 @@
+[INFO] [1797265204.138786144] [static_transform_publisher_qSERscp9m5qFt6Ip]: Spinning until stopped - publishing transform
+translation: ('0.390000', '0.000000', '0.700000')
+rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+from 'base_link' to 'lidar_link'
+[INFO] [1797266285.199052391] [rclcpp]: signal_handler(signum=15)

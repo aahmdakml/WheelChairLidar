@@ -1,0 +1,18 @@
+{
+  "started_at": "2026-12-14T23:19:56",
+  "project": "/home/akmal/Documents/SKRIPSI/software/src/WheelChair",
+  "gazebo_partition": "tower2_ky123",
+  "slam_params": "/home/akmal/Documents/SKRIPSI/software/src/WheelChair/work/tower2_world_plan/ros_stage2/slam_params.yaml",
+  "slam_params_sha256": "6dea0664d648bf091d2007a0415c05da1bed3696b1871d4cd1992fa0e18c7edc",
+  "model_sha256": "1766f5b59561ca3a7ea24d0c63486373a127c5309270ecc5af1fc07cd4bd8d84",
+  "options": {
+    "debug": false,
+    "dry_run": false,
+    "no_rviz": false,
+    "headless": false,
+    "no_keyboard": false,
+    "software_rviz": false,
+    "slam_params": "/home/akmal/Documents/SKRIPSI/software/src/WheelChair/work/tower2_world_plan/ros_stage2/slam_params.yaml",
+    "log_root": "/home/akmal/Documents/SKRIPSI/software/src/WheelChair/work/tower2_world_plan/logs"
+  }
+}

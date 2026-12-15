@@ -1,0 +1,10 @@
+/home/akmal/Documents/Codex/2026-11-22/ini-x20/work/tower2_world_plan/rviz_reset_panel/src/reset_panel.cpp: In lambda function:
+/home/akmal/Documents/Codex/2026-11-22/ini-x20/work/tower2_world_plan/rviz_reset_panel/src/reset_panel.cpp:32:24: warning: ‘void rclcpp::spin_some(const Node::SharedPtr&)’ is deprecated: use SingleThreadedExecutor::spin_some instead [-Wdeprecated-declarations]
+   32 |       rclcpp::spin_some(node_);
+      |       ~~~~~~~~~~~~~~~~~^~~~~~~
+In file included from /opt/ros/lyrical/include/rclcpp/rclcpp/rclcpp.hpp:174,
+                 from /home/akmal/Documents/Codex/2026-11-22/ini-x20/work/tower2_world_plan/rviz_reset_panel/include/ky123_rviz_reset/reset_panel.hpp:10,
+                 from /home/akmal/Documents/Codex/2026-11-22/ini-x20/work/tower2_world_plan/rviz_reset_panel/src/reset_panel.cpp:1:
+/opt/ros/lyrical/include/rclcpp/rclcpp/executors.hpp:110:1: note: declared here
+  110 | spin_some(const rclcpp::Node::SharedPtr & node_ptr);
+      | ^~~~~~~~~
