@@ -90,6 +90,12 @@ cd /path/ke/WheelChairLidar
 
 Launcher memakai konfigurasi Fixed Frame `map`, `use_sim_time=true`, dan pengaturan Qt yang mengatasi flickering saat resize pada mesin pengembangan. Pertama kali dijalankan, panel **Mulai Ulang Peta** dibangun dengan `colcon`, jadi tunggu sampai selesai. Bila driver OpenGL bermasalah, coba `./work/tower2_world_plan/run-rviz.sh --software`. Di RViz, peta `/map`, LaserScan `/scan`, panah posisi `/odom`, dan TF dapat dilihat. Model 3D kursi memang hanya ada di Gazebo; panah biru mewakili posenya di RViz.
 
+Jika kanvas RViz kosong tetapi **Global Status: OK**, periksa dahulu tombol **Play**
+di Gazebo. Lalu buka panel **Views** di RViz dan atur TopDownOrtho ke `X=10`,
+`Y=0`, `Scale=18` untuk kembali ke area peta. Konfigurasi bawaan repo sudah
+memakai titik pandang ini. Tutup RViz tanpa menyimpan perubahan konfigurasi
+jika sebelumnya kamera tidak sengaja tergeser jauh.
+
 **Terminal E — kontrol manual sementara**
 
 ```bash
