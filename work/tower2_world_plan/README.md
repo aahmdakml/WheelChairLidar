@@ -1,6 +1,8 @@
 # Tower 2 Floor 2 · Gazebo world v2
 
 Panduan utama yang portabel ada di [`../../docs/getting-started.md`](../../docs/getting-started.md).
+Untuk percobaan tiga IMU dan panel on/off per sensor, lihat
+[`ros_stage3/README.md`](ros_stage3/README.md).
 
 World dinding dan kolom berdasarkan sketsa yang telah disetujui dan koreksi
 inti lift serta ruang pendukung pada denah raster. Versi lama tetap tersedia

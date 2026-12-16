@@ -15,3 +15,4 @@ work/tower2_world_plan/rviz_panel_ws/
 # Experiment outputs. Keep curated previews/SDF under outputs tracked.
 outputs/tower2_world_v2/maps/
 outputs/tower2_world_v2/bags/
+outputs/tower2_world_v2/experiments/

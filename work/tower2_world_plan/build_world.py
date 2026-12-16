@@ -81,6 +81,7 @@ def build():
         ("gz-sim-user-commands-system", "gz::sim::systems::UserCommands"),
         ("gz-sim-scene-broadcaster-system", "gz::sim::systems::SceneBroadcaster"),
         ("gz-sim-sensors-system", "gz::sim::systems::Sensors"),
+        ("gz-sim-imu-system", "gz::sim::systems::Imu"),
     ):
         plugin = sub(world, "plugin", filename=filename, name=name)
         if "Sensors" in name:

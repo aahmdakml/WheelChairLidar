@@ -57,7 +57,20 @@ cd /path/ke/WheelChairLidar
 ./work/tower2_world_plan/ros_stage1/run-ros-stage1.sh
 ```
 
-Tunggu pesan bahwa `/clock /scan /odom /cmd_vel` serta TF aktif. Launcher ini menolak start bila world KY123 belum ada. Variabel `GZ_PARTITION` default sama, yaitu `tower2_ky123`. Jangan mengubahnya pada satu terminal saja.
+Tunggu pesan bahwa `/clock /scan /odom /cmd_vel`, tiga topic IMU mentah, serta TF aktif. Launcher ini menolak start bila world KY123 belum ada. Variabel `GZ_PARTITION` default sama, yaitu `tower2_ky123`. Jangan mengubahnya pada satu terminal saja.
+
+**Terminal tambahan — fusion dan panel tiga IMU**
+
+```bash
+cd /path/ke/WheelChairLidar
+./work/tower2_world_plan/ros_stage3/run-imu-panel.sh
+```
+
+Buka <http://127.0.0.1:8765> untuk mengaktifkan/menonaktifkan setiap IMU dan
+melihat sensor yang dipakai dalam rata-rata. Panel ini dapat dijalankan tanpa
+SLAM dan bisa dihentikan sendiri. Uji data dengan `ros2 topic echo
+/imu/data_fused --once` dan `ros2 topic echo /imu/fusion_status --once`.
+Penjelasan status dan batas keselamatan ada di [tahap 3](../work/tower2_world_plan/ros_stage3/README.md).
 
 **Terminal C — SLAM Toolbox async**
 

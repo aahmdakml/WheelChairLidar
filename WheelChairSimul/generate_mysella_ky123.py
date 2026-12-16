@@ -216,6 +216,26 @@ lidar.find("inertial/inertia/ixx").text = "0.00018"
 lidar.find("inertial/inertia/iyy").text = "0.00018"
 lidar.find("inertial/inertia/izz").text = "0.00020"
 
+# Three MPU-6050 positions are provisional, clustered below the seat.  Each
+# Gazebo sensor has independent noise; the ROS fusion node deliberately ignores
+# Gazebo's ideal orientation and uses gyro / accelerometer measurements only.
+for index, y in enumerate((-.05, 0.0, .05), start=1):
+    sensor = ET.SubElement(base, "sensor", name=f"imu_{index}", type="imu")
+    ET.SubElement(sensor, "pose").text = f"-0.07 {y} 0.34 0 0 0"
+    ET.SubElement(sensor, "topic").text = f"/wheelchair/imu/{index}"
+    ET.SubElement(sensor, "always_on").text = "true"
+    ET.SubElement(sensor, "update_rate").text = "50"
+    imu = ET.SubElement(sensor, "imu")
+    for quantity, stddev, bias in (("angular_velocity", .01, .003),
+                                   ("linear_acceleration", .10, .05)):
+        parent = ET.SubElement(imu, quantity)
+        for axis in ("x", "y", "z"):
+            noise = ET.SubElement(ET.SubElement(parent, axis), "noise", type="gaussian")
+            ET.SubElement(noise, "mean").text = "0"
+            ET.SubElement(noise, "stddev").text = str(stddev)
+            ET.SubElement(noise, "bias_mean").text = str(bias)
+            ET.SubElement(noise, "bias_stddev").text = str(bias / 3)
+
 # Rear centres at X=-0.25, Z=0.16; caster centres at X=+0.25, Z=0.10.
 # Thus the wheel-centre separation is 0.50 m and the height difference 0.06 m.
 for side, sign in (("left", 1), ("right", -1)):

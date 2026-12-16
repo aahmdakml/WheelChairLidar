@@ -26,4 +26,6 @@ fi
 echo "Merekam input sensor dan TF ke $bag_dir/$bag_name"
 echo "Mulai sebelum kursi bergerak; tekan Ctrl+C setelah kembali ke titik awal."
 exec ros2 bag record --use-sim-time -o "$bag_dir/$bag_name" \
-  --topics /clock /scan /odom /tf /tf_static /cmd_vel
+  --topics /clock /scan /odom /tf /tf_static /cmd_vel \
+  /imu_1/raw /imu_2/raw /imu_3/raw /imu/data_fused \
+  /imu/fusion_status /imu/safe_action_required

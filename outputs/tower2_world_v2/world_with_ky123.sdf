@@ -12,6 +12,7 @@
     <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
       <render_engine>ogre2</render_engine>
     </plugin>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu" />
     <gui fullscreen="false">
       <plugin name="3D View" filename="GzScene3D">
         <gz-gui>
@@ -2959,6 +2960,186 @@
             <ambient>0.045 0.050 0.055 1</ambient>
           </material>
         </visual>
+        <sensor name="imu_1" type="imu">
+          <pose>-0.07 -0.05 0.34 0 0 0</pose>
+          <topic>/wheelchair/imu/1</topic>
+          <always_on>true</always_on>
+          <update_rate>50</update_rate>
+          <imu>
+            <angular_velocity>
+              <x>
+                <noise type="gaussian">
+                  <mean>0</mean>
+                  <stddev>0.01</stddev>
+                  <bias_mean>0.003</bias_mean>
+                  <bias_stddev>0.001</bias_stddev>
+                </noise>
+              </x>
+              <y>
+                <noise type="gaussian">
+                  <mean>0</mean>
+                  <stddev>0.01</stddev>
+                  <bias_mean>0.003</bias_mean>
+                  <bias_stddev>0.001</bias_stddev>
+                </noise>
+              </y>
+              <z>
+                <noise type="gaussian">
+                  <mean>0</mean>
+                  <stddev>0.01</stddev>
+                  <bias_mean>0.003</bias_mean>
+                  <bias_stddev>0.001</bias_stddev>
+                </noise>
+              </z>
+            </angular_velocity>
+            <linear_acceleration>
+              <x>
+                <noise type="gaussian">
+                  <mean>0</mean>
+                  <stddev>0.1</stddev>
+                  <bias_mean>0.05</bias_mean>
+                  <bias_stddev>0.016666666666666666</bias_stddev>
+                </noise>
+              </x>
+              <y>
+                <noise type="gaussian">
+                  <mean>0</mean>
+                  <stddev>0.1</stddev>
+                  <bias_mean>0.05</bias_mean>
+                  <bias_stddev>0.016666666666666666</bias_stddev>
+                </noise>
+              </y>
+              <z>
+                <noise type="gaussian">
+                  <mean>0</mean>
+                  <stddev>0.1</stddev>
+                  <bias_mean>0.05</bias_mean>
+                  <bias_stddev>0.016666666666666666</bias_stddev>
+                </noise>
+              </z>
+            </linear_acceleration>
+          </imu>
+        </sensor>
+        <sensor name="imu_2" type="imu">
+          <pose>-0.07 0.0 0.34 0 0 0</pose>
+          <topic>/wheelchair/imu/2</topic>
+          <always_on>true</always_on>
+          <update_rate>50</update_rate>
+          <imu>
+            <angular_velocity>
+              <x>
+                <noise type="gaussian">
+                  <mean>0</mean>
+                  <stddev>0.01</stddev>
+                  <bias_mean>0.003</bias_mean>
+                  <bias_stddev>0.001</bias_stddev>
+                </noise>
+              </x>
+              <y>
+                <noise type="gaussian">
+                  <mean>0</mean>
+                  <stddev>0.01</stddev>
+                  <bias_mean>0.003</bias_mean>
+                  <bias_stddev>0.001</bias_stddev>
+                </noise>
+              </y>
+              <z>
+                <noise type="gaussian">
+                  <mean>0</mean>
+                  <stddev>0.01</stddev>
+                  <bias_mean>0.003</bias_mean>
+                  <bias_stddev>0.001</bias_stddev>
+                </noise>
+              </z>
+            </angular_velocity>
+            <linear_acceleration>
+              <x>
+                <noise type="gaussian">
+                  <mean>0</mean>
+                  <stddev>0.1</stddev>
+                  <bias_mean>0.05</bias_mean>
+                  <bias_stddev>0.016666666666666666</bias_stddev>
+                </noise>
+              </x>
+              <y>
+                <noise type="gaussian">
+                  <mean>0</mean>
+                  <stddev>0.1</stddev>
+                  <bias_mean>0.05</bias_mean>
+                  <bias_stddev>0.016666666666666666</bias_stddev>
+                </noise>
+              </y>
+              <z>
+                <noise type="gaussian">
+                  <mean>0</mean>
+                  <stddev>0.1</stddev>
+                  <bias_mean>0.05</bias_mean>
+                  <bias_stddev>0.016666666666666666</bias_stddev>
+                </noise>
+              </z>
+            </linear_acceleration>
+          </imu>
+        </sensor>
+        <sensor name="imu_3" type="imu">
+          <pose>-0.07 0.05 0.34 0 0 0</pose>
+          <topic>/wheelchair/imu/3</topic>
+          <always_on>true</always_on>
+          <update_rate>50</update_rate>
+          <imu>
+            <angular_velocity>
+              <x>
+                <noise type="gaussian">
+                  <mean>0</mean>
+                  <stddev>0.01</stddev>
+                  <bias_mean>0.003</bias_mean>
+                  <bias_stddev>0.001</bias_stddev>
+                </noise>
+              </x>
+              <y>
+                <noise type="gaussian">
+                  <mean>0</mean>
+                  <stddev>0.01</stddev>
+                  <bias_mean>0.003</bias_mean>
+                  <bias_stddev>0.001</bias_stddev>
+                </noise>
+              </y>
+              <z>
+                <noise type="gaussian">
+                  <mean>0</mean>
+                  <stddev>0.01</stddev>
+                  <bias_mean>0.003</bias_mean>
+                  <bias_stddev>0.001</bias_stddev>
+                </noise>
+              </z>
+            </angular_velocity>
+            <linear_acceleration>
+              <x>
+                <noise type="gaussian">
+                  <mean>0</mean>
+                  <stddev>0.1</stddev>
+                  <bias_mean>0.05</bias_mean>
+                  <bias_stddev>0.016666666666666666</bias_stddev>
+                </noise>
+              </x>
+              <y>
+                <noise type="gaussian">
+                  <mean>0</mean>
+                  <stddev>0.1</stddev>
+                  <bias_mean>0.05</bias_mean>
+                  <bias_stddev>0.016666666666666666</bias_stddev>
+                </noise>
+              </y>
+              <z>
+                <noise type="gaussian">
+                  <mean>0</mean>
+                  <stddev>0.1</stddev>
+                  <bias_mean>0.05</bias_mean>
+                  <bias_stddev>0.016666666666666666</bias_stddev>
+                </noise>
+              </z>
+            </linear_acceleration>
+          </imu>
+        </sensor>
         <visual name="inspection_total_cog">
           <pose>-0.13421829 0.00000000 0.31545723 0.00000000 0.00000000 0.00000000</pose>
           <cast_shadows>false</cast_shadows>
@@ -3043,20 +3224,20 @@
         <sensor name="front_lidar" type="gpu_lidar">
           <pose>0 0 0 0 0 0</pose>
           <topic>/wheelchair/scan</topic>
-          <update_rate>5.5</update_rate>
+          <update_rate>10</update_rate>
           <always_on>true</always_on>
           <visualize>true</visualize>
           <ray>
             <scan>
               <horizontal>
-                <samples>1440</samples>
+                <samples>720</samples>
                 <resolution>1</resolution>
-                <min_angle>-3.141592653589793</min_angle>
-                <max_angle>3.141592653589793</max_angle>
+                <min_angle>-2.35619</min_angle>
+                <max_angle>2.35619</max_angle>
               </horizontal>
             </scan>
             <range>
-              <min>0.15</min>
+              <min>0.12</min>
               <max>12.0</max>
               <resolution>0.01</resolution>
             </range>
