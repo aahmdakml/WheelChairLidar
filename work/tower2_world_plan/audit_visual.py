@@ -13,7 +13,7 @@ from matplotlib.patches import Circle, Patch, Rectangle
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parents[1] / "outputs" / "tower2_world_v2"
-PLAN = Path("/home/akmal/Documents/SKRIPSI/software/src/WheelChair/references/Denah lt2 bersih.png")
+PLAN = Path(__file__).resolve().parents[2] / "references/Denah lt2 bersih.png"
 manifest = json.loads((OUT / "layout.json").read_text())
 root = ET.parse(OUT / "world.sdf").getroot()
 structure = root.find(".//model[@name='tower2_walls_and_columns']")

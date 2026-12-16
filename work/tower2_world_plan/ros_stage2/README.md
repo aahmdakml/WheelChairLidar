@@ -21,6 +21,8 @@ putaran, kualitas pantulan permukaan, atau galat jarak yang bergantung pada
 jarak. Cocok sebagai profil geometri dan timing awal, bukan emulasi penuh
 sensor fisik.
 
+Jalankan dari akar repo. Panduan lengkap ada di [`../../../docs/getting-started.md`](../../../docs/getting-started.md).
+
 ## Jalankan
 
 Dari direktori proyek, pada terminal terpisah:
@@ -129,3 +131,30 @@ Toolbox. Rekaman sensor ada di `outputs/tower2_world_v2/bags/` setelah skrip
 `record-inputs.sh` dihentikan. Parameter SLAM ada di `slam_params.yaml`;
 nilai jarak dan sudut pergerakan di sana merupakan titik awal simulasi yang
 perlu dievaluasi dari kualitas peta, bukan ukuran akurasi sensor fisik.
+
+## Localization dengan peta trial Encoder ON
+
+Tutup sesi replay dan hentikan SLAM mapping yang masih berjalan. Mulai simulasi
+baru agar KY123 kembali ke pose awal. Pada tiap terminal, masuk ke akar repo
+`WheelChairLidar` dan jalankan satu langkah berikut.
+
+1. Gazebo: `./work/tower2_world_plan/run-with-ky123.sh`, lalu klik **Play**.
+2. Bridge dan odometri: `./work/tower2_world_plan/ros_stage1/run-ros-stage1.sh`.
+3. Localization: `./work/tower2_world_plan/ros_stage2/run-localization.sh`.
+4. RViz: `./work/tower2_world_plan/run-rviz.sh --localization`.
+5. Setelah peta dan pose muncul, jalankan `./work/tower2_world_plan/drive-keyboard.sh`.
+
+Launcher memakai pasangan `.posegraph` dan `.data` dari trial
+`20261216_141104_241199_encoder_on`. Mode encoder dinyalakan lewat service
+odometri sebelum SLAM Toolbox mulai. Pose awal default `(0, 0, 0)` adalah
+pose awal trial dalam frame `map`. Jika mulai dari pose lain, beri argumen
+`NAMA_TRIAL X Y YAW_RAD` atau gunakan **2D Pose Estimate** di RViz untuk
+menunjuk posisi dan arah yang diketahui.
+
+Di RViz, pastikan **Fixed Frame** adalah `map` dan periksa **Map /map**,
+**LaserScan /scan**, serta **Pose SLAM /pose**. Saat diam, scan harus sejajar
+dengan dinding dekat. Lalu maju perlahan dari awal, belok di persimpangan, dan
+kembali. Pantau apakah scan tetap menempel pada dinding, posisi mengikuti
+kursi, serta panah kembali dekat pose awal. Jika panah melompat atau scan
+bergeser permanen, catat lokasi dan koreksi pose awal sebelum mengulang.
+Gunakan percobaan ini untuk uji posisi sebelum menjalankan navigasi.

@@ -1,0 +1,5 @@
+Target map   x=1.500 y=0.000 m | yaw=0.0°
+SLAM /pose   x=1.439 y=0.001 m | dx=-0.061 dy=+0.001 m | jarak=0.061 m | yaw=-0.6°
+Gazebo       x=1.187 y=-0.006 m | dx=-0.313 dy=-0.006 m | jarak=0.313 m | yaw=-0.8°
+Pesan /pose terakhir: -0.13 s dari status Succeeded.
+Konversi world → map menggunakan spawn simulasi pada peta baseline KY123.

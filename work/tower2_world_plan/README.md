@@ -1,5 +1,9 @@
 # Tower 2 Floor 2 · Gazebo world v2
 
+Panduan utama yang portabel ada di [`../../docs/getting-started.md`](../../docs/getting-started.md).
+Untuk percobaan tiga IMU dan panel on/off per sensor, lihat
+[`ros_stage3/README.md`](ros_stage3/README.md).
+
 World dinding dan kolom berdasarkan sketsa yang telah disetujui dan koreksi
 inti lift serta ruang pendukung pada denah raster. Versi lama tetap tersedia
 di `outputs/tower2_world_v1/` untuk perbandingan.
@@ -9,7 +13,7 @@ di `outputs/tower2_world_v1/` untuk perbandingan.
 ### Satu perintah untuk Gazebo + ROS + SLAM + RViz + keyboard
 
 ```bash
-cd /home/akmal/Documents/SKRIPSI/software/src/WheelChair
+cd /path/ke/WheelChairLidar
 ./work/tower2_world_plan/run-stack.sh
 ```
 
@@ -69,7 +73,7 @@ Cartographer nanti. Rute dan pemeriksaan kelengkapan peta ada di
 ### Menjalankan komponen secara manual
 
 ```bash
-cd /home/akmal/Documents/SKRIPSI/software/src/WheelChair
+cd /path/ke/WheelChairLidar
 ./work/tower2_world_plan/run-world.sh
 ```
 
@@ -81,7 +85,7 @@ Untuk membuka world **bersama KY123**, termasuk links, joints, LiDAR, motor,
 aki, dan penanda CoG visual:
 
 ```bash
-cd /home/akmal/Documents/SKRIPSI/software/src/WheelChair
+cd /path/ke/WheelChairLidar
 ./work/tower2_world_plan/run-with-ky123.sh
 ```
 
@@ -112,7 +116,7 @@ Untuk membuka tanpa skrip:
 
 ```bash
 source /opt/ros/lyrical/setup.bash
-gz sim /home/akmal/Documents/SKRIPSI/software/src/WheelChair/outputs/tower2_world_v2/world.sdf
+gz sim outputs/tower2_world_v2/world.sdf
 ```
 
 File review: `outputs/tower2_world_v2/preview_top.png`. Data geometri:

@@ -216,6 +216,37 @@ lidar.find("inertial/inertia/ixx").text = "0.00018"
 lidar.find("inertial/inertia/iyy").text = "0.00018"
 lidar.find("inertial/inertia/izz").text = "0.00020"
 
+# RPLIDAR A1M8-R5 simulation profile. Set these on the KY123, not its donor model.
+scanner = lidar.find("sensor[@name='front_lidar']")
+scanner.find("update_rate").text = "5.5"
+horizontal = scanner.find("ray/scan/horizontal")
+horizontal.find("samples").text = "1440"
+horizontal.find("min_angle").text = str(-math.pi)
+horizontal.find("max_angle").text = str(math.pi)
+scanner.find("ray/range/min").text = "0.15"
+scanner.find("ray/range/max").text = "12.0"
+
+
+# Three MPU-6050 positions are provisional, clustered below the seat.  Each
+# Gazebo sensor has independent noise; the ROS fusion node deliberately ignores
+# Gazebo's ideal orientation and uses gyro / accelerometer measurements only.
+for index, y in enumerate((-.05, 0.0, .05), start=1):
+    sensor = ET.SubElement(base, "sensor", name=f"imu_{index}", type="imu")
+    ET.SubElement(sensor, "pose").text = f"-0.07 {y} 0.34 0 0 0"
+    ET.SubElement(sensor, "topic").text = f"/wheelchair/imu/{index}"
+    ET.SubElement(sensor, "always_on").text = "true"
+    ET.SubElement(sensor, "update_rate").text = "50"
+    imu = ET.SubElement(sensor, "imu")
+    for quantity, stddev, bias in (("angular_velocity", .01, .003),
+                                   ("linear_acceleration", .10, .05)):
+        parent = ET.SubElement(imu, quantity)
+        for axis in ("x", "y", "z"):
+            noise = ET.SubElement(ET.SubElement(parent, axis), "noise", type="gaussian")
+            ET.SubElement(noise, "mean").text = "0"
+            ET.SubElement(noise, "stddev").text = str(stddev)
+            ET.SubElement(noise, "bias_mean").text = str(bias)
+            ET.SubElement(noise, "bias_stddev").text = str(bias / 3)
+
 # Rear centres at X=-0.25, Z=0.16; caster centres at X=+0.25, Z=0.10.
 # Thus the wheel-centre separation is 0.50 m and the height difference 0.06 m.
 for side, sign in (("left", 1), ("right", -1)):
@@ -273,6 +304,29 @@ for side, sign in (("left", 1), ("right", -1)):
 
 model.find("plugin[@name='gz::sim::systems::DiffDrive']/wheel_radius").text = "0.16"
 model.find("plugin[@name='gz::sim::systems::DiffDrive']/wheel_separation").text = "0.59"
+
+wheel_states = ET.SubElement(model, "plugin", {
+    "filename": "gz-sim-joint-state-publisher-system",
+    "name": "gz::sim::systems::JointStatePublisher",
+})
+ET.SubElement(wheel_states, "topic").text = "/wheelchair/wheel_states"
+ET.SubElement(wheel_states, "update_rate").text = "20"
+for side in ("left", "right"):
+    ET.SubElement(wheel_states, "joint_name").text = f"{side}_drive_joint"
+
+
+# Simulator pose for evaluating navigation independently of wheel odometry.
+pose_publisher = ET.SubElement(model, "plugin", {
+    "filename": "gz-sim-pose-publisher-system",
+    "name": "gz::sim::systems::PosePublisher",
+})
+for key, value in {
+    "publish_model_pose": "true",
+    "publish_link_pose": "false",
+    "use_pose_vector_msg": "true",
+    "update_frequency": "20",
+}.items():
+    ET.SubElement(pose_publisher, key).text = value
 
 TARGET.parent.mkdir(parents=True, exist_ok=True)
 ET.indent(tree, space="  ")

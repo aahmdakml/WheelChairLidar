@@ -1,0 +1,17 @@
+# Local playback can offer reliable scans to both RViz and CLI subscribers.
+/scan:
+  history: keep_last
+  depth: 10
+  reliability: reliable
+  durability: volatile
+/map:
+  history: keep_last
+  depth: 1
+  reliability: reliable
+  durability: transient_local
+# The bag can contain static transforms from several original publishers.
+/tf_static:
+  history: keep_last
+  depth: 100
+  reliability: reliable
+  durability: transient_local

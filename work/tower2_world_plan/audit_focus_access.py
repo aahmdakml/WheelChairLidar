@@ -12,7 +12,7 @@ from matplotlib.patches import Rectangle
 
 
 out = Path(__file__).resolve().parents[2] / "outputs/tower2_world_v2"
-plan = plt.imread("/home/akmal/Documents/SKRIPSI/software/src/WheelChair/references/Denah lt2 bersih.png")
+plan = plt.imread(Path(__file__).resolve().parents[2] / "references/Denah lt2 bersih.png")
 height, width = plan.shape[:2]
 manifest = json.loads((out / "layout.json").read_text())
 root = ET.parse(out / "world.sdf").getroot()

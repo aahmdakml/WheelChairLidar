@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KY123 · Monitor sensor</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #101820; color: #eef5fa; font: 16px system-ui, sans-serif; }
+  main { max-width: 1160px; margin: auto; padding: 24px; }
+  h1, h2, p { margin: 0 0 12px; }
+  h2 { font-size: 1.16rem; }
+  p, small { color: #afc0cc; }
+  .layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 16px; }
+  section { background: #1a2935; border: 1px solid #344652; border-radius: 12px; padding: 16px; }
+  canvas { width: 100%; display: block; background: #101820; border-radius: 6px; margin: 12px 0; }
+  .sensor { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 0; }
+  button { background: #335467; color: #fff; border: 0; border-radius: 6px; padding: 8px 16px; cursor: pointer; }
+  button[aria-pressed="true"] { background: #246745; }
+  .replay-table { width: 100%; border-collapse: collapse; font-size: .88rem; font-variant-numeric: tabular-nums; }
+  .replay-table th, .replay-table td { padding: 8px 4px; text-align: left; border-bottom: 1px solid #344652; }
+  .healthy { color: #6de2a5; }
+  .degraded { color: #ffcf75; }
+  .fault { color: #ffa097; }
+</style>
+<main>
+  <h1>KY123 · Monitor sensor</h1>
+  <p id="connection" role="status">Menghubungkan ke ROS…</p>
+  <section id="trial-panel" style="margin-bottom:16px">
+    <h2>Trial odometri dan mapping</h2>
+    <div class="sensor">
+      <div id="encoder-mode">Menunggu ROS</div>
+      <button id="encoder-toggle" disabled>Encoder</button>
+    </div>
+    <div class="sensor">
+      <button id="trial-start" disabled>Mulai rekam</button>
+      <button id="trial-finish" disabled>Stop &amp; simpan bag</button>
+      <button id="trial-map" disabled>Simpan peta</button>
+    </div>
+    <p id="trial-status" role="status"></p>
+    <p id="trial-error" role="alert"></p>
+    <details id="trial-report" hidden>
+      <summary>Isi rosbag</summary>
+      <pre id="trial-topics" style="white-space:pre-wrap"></pre>
+    </details>
+    <small>Mulai dari pose yang sama dengan peta SLAM baru untuk tiap trial. Tunggu status merekam sebelum bergerak.</small>
+  </section>
+  <details id="bag-inventory" hidden style="margin-bottom:16px">
+    <summary id="bag-title">Topik dalam rosbag</summary>
+    <pre id="bag-topics" style="white-space:pre-wrap"></pre>
+  </details>
+  <div class="layout">
+    <section id="replay-map-panel" hidden>
+      <h2>Peta SLAM · /map</h2>
+      <p id="map-status">Menunggu peta dari playback…</p>
+      <canvas id="map-image" width="600" height="410" aria-label="Peta SLAM dengan posisi kursi"></canvas>
+      <small>Putih: ruang bebas. Gelap: terisi. Biru abu-abu: belum diketahui. Panah biru: pose SLAM.</small>
+    </section>
+    <section>
+      <h2>LiDAR · /scan</h2>
+      <p id="scan-status"></p>
+      <canvas id="scan" width="600" height="410" aria-label="Tampilan LiDAR dari atas"></canvas>
+      <small>Hijau: pantulan terukur. Jingga pada lingkar luar: arah tanpa pantulan valid. Depan kursi menghadap ke atas.</small>
+    </section>
+    <section>
+      <h2>Encoder simulasi · /wheel_states</h2>
+      <p id="wheels-status"></p>
+      <canvas id="wheels" width="600" height="240" aria-label="Grafik kecepatan roda kiri dan kanan"></canvas>
+      <small><span style="color:#62d9ef">Kiri</span> · <span style="color:#ffbb66">Kanan</span> · rad/s. Data dibaca dari joint roda Gazebo.</small>
+    </section>
+    <section>
+      <h2>Odometri · /odom</h2>
+      <p id="odom-status"></p>
+      <canvas id="odom" width="600" height="240" aria-label="Grafik kecepatan maju dari odometri"></canvas>
+      <small>Kecepatan maju atau mundur (m/s). Posisi dalam frame odom.</small>
+      <div id="replay-motion" hidden>
+        <table class="replay-table">
+          <thead><tr><th>Sumber</th><th>Posisi x, y (m)</th><th>v (m/s)</th><th>ω (rad/s)</th></tr></thead>
+          <tbody id="motion-values"></tbody>
+        </table>
+      </div>
+    </section>
+    <section>
+      <h2>IMU dan fusion</h2>
+      <p id="fusion"></p>
+      <div id="sensors"></div>
+      <table id="replay-imu" class="replay-table" hidden>
+        <thead><tr><th>Sensor</th><th>Gyro XYZ (rad/s)</th><th>Akselerasi XYZ (m/s²)</th></tr></thead>
+        <tbody id="imu-values"></tbody>
+      </table>
+      <canvas id="gyro" width="600" height="240" aria-label="Grafik gyro Z IMU mentah dan fusion"></canvas>
+      <small><span style="color:#62d9ef">IMU 1</span> · <span style="color:#ffbb66">IMU 2</span> ·
+        <span style="color:#c7acff">IMU 3</span> · <span style="color:#73efa5">Fusion</span> · rad/s.
+        Tombol mengatur pemakaian data dalam fusion. Safe action merupakan status diagnostik.</small>
+    </section>
+  </div>
+</main>
+<script>
+  const element = (id) => document.getElementById(id);
+  const number = (value, digits = 2) => Number.isFinite(value) ? value.toFixed(digits) : '—';
+  const colors = ['#62d9ef', '#ffbb66', '#c7acff', '#73efa5'];
+  const span = 30;
+  const history = { wheels: [], odom: [], gyro: [] };
+  const controls = [1, 2, 3].map((id) => {
+    const row = document.createElement('div');
+    row.className = 'sensor';
+    const label = document.createElement('span');
+    const button = document.createElement('button');
+    button.textContent = 'IMU ' + id;
+    button.disabled = true;
+    button.onclick = async () => {
+      button.disabled = true;
+      try {
+        const enabled = button.getAttribute('aria-pressed') !== 'true';
+        const response = await fetch('/api/imu/' + id, {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({enabled})
+        });
+        if (!response.ok) throw new Error('IMU toggle');
+        button.setAttribute('aria-pressed', String(enabled));
+        button.textContent = enabled ? 'ON' : 'OFF';
+      } catch {
+        element('connection').textContent = 'Gagal mengubah status IMU ' + id;
+      } finally {
+        button.disabled = false;
+      }
+    };
+    row.append(label, button);
+    element('sensors').append(row);
+    return {label, button};
+  });
+
+  function source(reading) {
+    if (!reading) return 'Menunggu data ROS';
+    return reading.age_s < 1 ? 'Live' : 'Data lama (' + number(reading.age_s, 1) + ' s)';
+  }
+
+  function scanPlot(scan, replay) {
+    const canvas = element('scan');
+    const ctx = canvas.getContext('2d');
+    const cx = canvas.width / 2, cy = canvas.height / 2, radius = cy - 27;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.font = '14px system-ui';
+    ctx.fillStyle = '#afc0cc';
+    ctx.fillText('↑ Depan · 0°', cx - 40, 17);
+    for (const fraction of [0.25, 0.5, 0.75, 1]) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius * fraction, 0, 2 * Math.PI);
+      ctx.strokeStyle = '#344652';
+      ctx.stroke();
+      if (scan) ctx.fillText(number(scan.range_max * fraction, 1) + ' m', cx + radius * fraction + 5, cy);
+    }
+    if (!scan || (!replay && scan.age_s >= 1)) return;
+    scan.ranges.forEach((range, i) => {
+      const angle = scan.angle_min + i * scan.angle_increment;
+      const r = range === null ? radius : radius * range / scan.range_max;
+      ctx.fillStyle = range === null ? colors[1] : colors[3];
+      ctx.fillRect(cx - Math.sin(angle) * r, cy - Math.cos(angle) * r, 2, 2);
+    });
+    ctx.fillStyle = colors[0];
+    ctx.fillRect(cx - 2, cy - 2, 5, 5);
+  }
+
+  function chart(id, now, values, seriesColors = colors) {
+    const points = history[id];
+    if (points.length && points.at(-1).time > now) points.length = 0;
+    if (points.at(-1)?.time !== now) points.push({time: now, values});
+    while (points.length && points[0].time < now - span) points.shift();
+    const canvas = element(id), ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const left = 52, top = 14, width = canvas.width - left - 12, height = canvas.height - top - 30;
+    const max = Math.max(0.05, ...points.flatMap((p) => p.values.filter(Number.isFinite).map(Math.abs)));
+    ctx.font = '14px system-ui';
+    ctx.fillStyle = '#afc0cc';
+    for (const value of [-max, 0, max]) {
+      const y = top + height * (max - value) / (2 * max);
+      ctx.fillText(number(value), 3, y + 5);
+      ctx.strokeStyle = '#344652';
+      ctx.beginPath();
+      ctx.moveTo(left, y);
+      ctx.lineTo(left + width, y);
+      ctx.stroke();
+    }
+    ctx.fillText('−30 s', left, canvas.height - 5);
+    ctx.fillText('Sekarang', canvas.width - 75, canvas.height - 5);
+    values.forEach((_, i) => {
+      ctx.beginPath();
+      ctx.strokeStyle = seriesColors[i];
+      ctx.lineWidth = 2;
+      let connected = false;
+      for (const sample of points) {
+        const value = sample.values[i];
+        if (!Number.isFinite(value)) { connected = false; continue; }
+        const x = left + width * (1 - (now - sample.time) / span);
+        const y = top + height * (max - value) / (2 * max);
+        if (connected) ctx.lineTo(x, y);
+        else ctx.moveTo(x, y);
+        connected = true;
+      }
+      ctx.stroke();
+    });
+  }
+
+  let busy = false;
+  let selectedMode = null;
+  const trialControls = ['encoder-toggle', 'trial-start', 'trial-finish', 'trial-map'];
+  async function trialAction(path, payload = {}) {
+    busy = true;
+    trialControls.forEach((id) => { element(id).disabled = true; });
+    element('trial-error').textContent = '';
+    try {
+      const response = await fetch(path, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(payload)
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error);
+    } catch (error) {
+      element('trial-error').textContent = error.message;
+    } finally {
+      busy = false;
+    }
+  }
+  element('encoder-toggle').onclick = () => trialAction('/api/encoder', {enabled: !selectedMode});
+  element('trial-start').onclick = () => trialAction('/api/trial/start');
+  element('trial-finish').onclick = () => trialAction('/api/trial/stop');
+  element('trial-map').onclick = () => trialAction('/api/trial/save-map');
+
+  function renderTrial(state) {
+    element('trial-panel').hidden = state.replay;
+    const trial = state.trial;
+    const active = trial && trial.state !== 'finished';
+    selectedMode = state.encoder_enabled;
+    element('encoder-mode').textContent = selectedMode === null ? 'Menunggu ROS' :
+      selectedMode ? 'Encoder ON · odometri joint roda' : 'Encoder OFF · estimasi dari perintah gerak';
+    element('encoder-toggle').textContent = selectedMode ? 'Matikan encoder' : 'Nyalakan encoder';
+    element('encoder-toggle').disabled = busy || active || selectedMode === null;
+    element('trial-start').disabled = busy || active || selectedMode === null;
+    element('trial-finish').disabled = busy || !active || trial.state === 'saving';
+    element('trial-map').disabled = busy || trial?.state !== 'finished' ||
+      !trial.bag_saved || trial.map_saved === true;
+    const labels = {
+      starting: 'Menunggu langganan sensor, TF, dan peta',
+      recording: 'Merekam',
+      saving: 'Menyimpan hasil trial',
+      failed: 'Recorder berhenti. Cek log, lalu akhiri trial.',
+      finished: 'Selesai'
+    };
+    let status = trial ? trial.name + ' · ' + labels[trial.state] : 'Belum ada trial.';
+    if (trial?.pending_topics?.length) status += ' · ' + trial.pending_topics.join(', ');
+    if (trial?.state === 'finished') {
+      status += (trial.bag_saved ? ' · Bag tersimpan' : ' · Bag gagal');
+      if (trial.map_saved !== undefined) status += trial.map_saved ? ' · Peta tersimpan' : ' · Peta gagal';
+      if (!trial.bag_saved || trial.map_saved === false) status += ' · Log: ' + trial.log;
+    }
+    const report = element('trial-report');
+    report.hidden = !trial?.topic_counts;
+    if (trial?.topic_counts) {
+      const counts = Object.entries(trial.topic_counts).sort(([a], [b]) => a.localeCompare(b));
+      element('trial-topics').textContent = [
+        'Bag: ' + trial.bag_path,
+        'Laporan: ' + trial.report,
+        ...counts.map(([topic, count]) => topic + ' · ' + count + ' pesan'),
+        trial.missing_topics.length ? 'Belum terekam: ' + trial.missing_topics.join(', ') : ''
+      ].filter(Boolean).join('\n');
+    }
+    element('trial-status').textContent = status;
+  }
+
+  const gridImage = document.createElement('canvas');
+  let grid = null;
+  let inventoryName = null;
+
+  function tableRows(id, rows) {
+    const fragment = document.createDocumentFragment();
+    for (const values of rows) {
+      const row = document.createElement('tr');
+      for (const value of values) {
+        const cell = document.createElement('td');
+        cell.textContent = value;
+        row.append(cell);
+      }
+      fragment.append(row);
+    }
+    element(id).replaceChildren(fragment);
+  }
+
+  async function drawMap(map, pose) {
+    if (!map) return;
+    if (grid?.revision !== map.revision) {
+      try {
+        const response = await fetch('/api/replay/map');
+        if (!response.ok) return;
+        const next = await response.json();
+        if (!next || !next.width || !next.height) return;
+        const cells = atob(next.cells);
+        if (cells.length !== next.width * next.height) return;
+        gridImage.width = next.width;
+        gridImage.height = next.height;
+        const imageContext = gridImage.getContext('2d');
+        const image = imageContext.createImageData(next.width, next.height);
+        for (let y = 0; y < next.height; y++) {
+          for (let x = 0; x < next.width; x++) {
+            const occupied = cells.charCodeAt(y * next.width + x);
+            const dest = ((next.height - 1 - y) * next.width + x) * 4;
+            if (occupied === 255) {
+              image.data[dest] = 96;
+              image.data[dest + 1] = 124;
+              image.data[dest + 2] = 140;
+            } else {
+              const gray = 247 - Math.round(225 * Math.min(occupied, 100) / 100);
+              image.data[dest] = image.data[dest + 1] = image.data[dest + 2] = gray;
+            }
+            image.data[dest + 3] = 255;
+          }
+        }
+        imageContext.putImageData(image, 0, 0);
+        grid = next;
+      } catch {
+        return;
+      }
+    }
+    const canvas = element('map-image');
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const scale = Math.min((canvas.width - 20) / grid.width, (canvas.height - 20) / grid.height);
+    const dx = (canvas.width - grid.width * scale) / 2;
+    const dy = (canvas.height - grid.height * scale) / 2;
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(gridImage, dx, dy, grid.width * scale, grid.height * scale);
+    element('map-status').textContent = grid.width + ' × ' + grid.height + ' sel · ' +
+      number(grid.resolution, 3) + ' m/sel' + (pose ? ' · x ' + number(pose.x) + ', y ' + number(pose.y) + ' m' : '');
+    if (!pose || pose.frame !== grid.frame || !(grid.resolution > 0) ||
+        ![pose.x, pose.y, pose.yaw, grid.x, grid.y, grid.yaw].every(Number.isFinite)) return;
+    const x = pose.x - grid.x, y = pose.y - grid.y;
+    const localX = (Math.cos(grid.yaw) * x + Math.sin(grid.yaw) * y) / grid.resolution;
+    const localY = (-Math.sin(grid.yaw) * x + Math.cos(grid.yaw) * y) / grid.resolution;
+    if (localX < 0 || localX >= grid.width || localY < 0 || localY >= grid.height) return;
+    ctx.save();
+    ctx.translate(dx + localX * scale, dy + (grid.height - localY) * scale);
+    ctx.rotate(grid.yaw - pose.yaw);
+    ctx.beginPath();
+    ctx.moveTo(10, 0);
+    ctx.lineTo(-5, -6);
+    ctx.lineTo(-5, 6);
+    ctx.closePath();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#102939';
+    ctx.stroke();
+    ctx.fillStyle = colors[0];
+    ctx.fill();
+    ctx.restore();
+  }
+
+  async function renderReplay(state) {
+    for (const id of ['bag-inventory', 'replay-map-panel', 'replay-imu', 'replay-motion']) {
+      element(id).hidden = !state.replay;
+    }
+    if (!state.replay) return;
+    const bag = state.bag;
+    if (bag && inventoryName !== bag.name) {
+      inventoryName = bag.name;
+      element('bag-title').textContent = bag.name + ' · ' + bag.topics.length + ' topik · ' +
+        number(bag.duration_s, 1) + ' s';
+      element('bag-topics').textContent = bag.topics.map(({name, count}) =>
+        name + ' · ' + count.toLocaleString('id-ID') + ' pesan').join('\n');
+    }
+    const {map, slam_pose: pose, odom, reference_odom: reference, command, fused_imu: fused} = state.telemetry;
+    const xyz = (values) => values ? values.map((value) => number(value, 3)).join(' / ') : '—';
+    const imuRows = [1, 2, 3].map((id) => {
+      const imu = state.raw_imu?.[id];
+      return ['IMU ' + id, xyz(imu?.gyro), xyz(imu?.accel)];
+    });
+    imuRows.push(['Fusion', xyz(fused?.gyro), xyz(fused?.accel)]);
+    tableRows('imu-values', imuRows);
+    const xy = (reading) => reading ? number(reading.x) + ', ' + number(reading.y) : '—';
+    tableRows('motion-values', [
+      ['Odometri aktif', xy(odom), number(odom?.linear), number(odom?.angular)],
+      ['Odometri Gazebo', xy(reference), number(reference?.linear), number(reference?.angular)],
+      ['Perintah gerak', '—', number(command?.linear), number(command?.angular)],
+      ['Pose SLAM', xy(pose), '—', '—'],
+    ]);
+    await drawMap(map, pose);
+  }
+
+  async function refresh() {
+    try {
+      const response = await fetch('/api/state');
+      if (!response.ok) throw new Error('telemetry');
+      const state = await response.json();
+      const {scan, wheels, odom} = state.telemetry;
+      const labelSource = state.replay ? (reading) => reading ? 'Dari rekaman' : 'Menunggu playback' : source;
+      renderTrial(state);
+      const left = wheels?.left_drive_joint, right = wheels?.right_drive_joint;
+      const map = state.telemetry.map;
+      const mode = state.encoder_enabled === null ? '—' : state.encoder_enabled ? 'ON' : 'OFF';
+      const elapsed = state.bag && state.replay_time_s > 0 ?
+        ' · ' + number(Math.max(0, state.replay_time_s - state.bag.start_s), 1) + ' s' : '';
+      const mapInfo = map ? ' · Peta ' + map.width + ' × ' + map.height + ' sel' : '';
+      element('connection').textContent = (state.replay ? 'Replay rosbag · Encoder ' + mode + elapsed :
+        'Panel terhubung · Grafik menampilkan 30 detik terakhir') + mapInfo;
+      const coverage = scan ? Math.round((scan.angle_max - scan.angle_min) * 180 / Math.PI) + '°' : '—';
+      const forward = scan?.forward == null ? 'tanpa pantulan valid' : number(scan.forward) + ' m';
+      element('scan-status').textContent = labelSource(scan) + (scan ? ' · ' + coverage + ' · Depan: ' + forward +
+        ' · ±5°: ' + scan.front_hits + '/' + scan.front_samples + ' pantulan, terdekat ' +
+        number(scan.front_nearest) + ' m' : '');
+      element('wheels-status').textContent = labelSource(wheels) + ' · Sudut kiri ' + number(left?.position) +
+        ' rad · kanan ' + number(right?.position) + ' rad';
+      element('odom-status').textContent = labelSource(odom) + ' · x ' + number(odom?.x) + ' m · y ' +
+        number(odom?.y) + ' m · yaw rate ' + number(odom?.angular) + ' rad/s';
+      element('fusion').className = state.state;
+      element('fusion').textContent = state.state + ' · IMU terpakai ' + (state.accepted.join(', ') || '—') +
+        ' · Safe action ' + (state.safe_action_required ? 'diminta' : 'tidak') +
+        ' · aZ ' + number(state.accel?.[2]) + ' m/s²';
+      Object.values(state.sensors).forEach((sensor, i) => {
+        const {label, button} = controls[i];
+        label.textContent = 'IMU ' + (i + 1) + ' · ' + sensor.status + ' · ' + number(sensor.gyro_z, 3) + ' rad/s';
+        button.setAttribute('aria-pressed', String(sensor.enabled));
+        button.textContent = sensor.enabled ? 'ON' : 'OFF';
+        button.disabled = state.replay;
+        controls[i].label.parentElement.hidden = state.replay;
+        controls[i].label.parentElement.style.display = state.replay ? 'none' : '';
+      });
+      const now = state.replay ? state.replay_time_s : performance.now() / 1000;
+      scanPlot(scan, state.replay);
+      chart('wheels', now, wheels && (state.replay || wheels.age_s < 1) ?
+        [left?.velocity, right?.velocity] : [null, null]);
+      chart('odom', now, [odom && (state.replay || odom.age_s < 1) ? odom.linear : null]);
+      const gyro = state.replay ? [1, 2, 3].map((id) => state.raw_imu?.[id]?.gyro[2]) :
+        Object.values(state.sensors).map((s) => s.age_s !== null && s.age_s < 0.5 ? s.gyro_z : null);
+      chart('gyro', now, [...gyro, state.replay ? state.telemetry.fused_imu?.gyro[2] : state.gyro?.[2]]);
+      await renderReplay(state);
+    } catch {
+      element('connection').textContent = 'Koneksi ke panel terputus';
+      trialControls.forEach((id) => { element(id).disabled = true; });
+      controls.forEach(({button}) => { button.disabled = true; });
+    } finally {
+      setTimeout(refresh, 200);
+    }
+  }
+
+  refresh();
+</script>
+</html>

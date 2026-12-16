@@ -1,0 +1,4 @@
+trial_id,mode,peran,durasi_odom_s,panjang_lintasan_slam_m,total_scan,scan_dengan_transform,hit_dalam_peta_dekat_dinding_15cm_pct,scan_segmen_sebanding,hit_segmen_sebanding_dekat_dinding_15cm_pct,rmse_yaw_rate_odom_terhadap_imu_rad_s
+20261216_155755_942946_encoder_on,ON,diagnostik_salah_lokasi,168.60,37.865,932,931,70.24,,,0.03444
+20261216_160703_530158_encoder_off,OFF,pembanding,205.80,45.892,1137,1136,98.90,913,99.723,0.04891
+20261216_161925_003936_encoder_on,ON,pembanding_ulang,220.95,47.349,1221,1220,99.58,880,99.811,0.03731

@@ -109,7 +109,7 @@ def main():
 
     report = {
         "world": world.get("name"),
-        "source_model": str(SOURCE_MODEL),
+        "source_model": str(SOURCE_MODEL.relative_to(Path(__file__).resolve().parents[2])),
         "model_name": model.get("name"),
         "spawn_pose_xyz_rpy_m_rad": SPAWN,
         "model_mass_kg": mass,

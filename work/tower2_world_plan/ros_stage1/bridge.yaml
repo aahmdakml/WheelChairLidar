@@ -14,7 +14,7 @@
   qos_profile: SENSOR_DATA
   frame_id: lidar_link
 
-- ros_topic_name: /odom
+- ros_topic_name: /odom_gazebo
   gz_topic_name: /wheelchair/odom
   ros_type_name: nav_msgs/msg/Odometry
   gz_type_name: gz.msgs.Odometry
@@ -25,3 +25,49 @@
   ros_type_name: geometry_msgs/msg/Twist
   gz_type_name: gz.msgs.Twist
   direction: ROS_TO_GZ
+
+- ros_topic_name: /imu_1/raw
+  gz_topic_name: /wheelchair/imu/1
+  ros_type_name: sensor_msgs/msg/Imu
+  gz_type_name: gz.msgs.IMU
+  direction: GZ_TO_ROS
+  qos_profile: SENSOR_DATA
+  frame_id: imu_1_link
+
+- ros_topic_name: /imu_2/raw
+  gz_topic_name: /wheelchair/imu/2
+  ros_type_name: sensor_msgs/msg/Imu
+  gz_type_name: gz.msgs.IMU
+  direction: GZ_TO_ROS
+  qos_profile: SENSOR_DATA
+  frame_id: imu_2_link
+
+- ros_topic_name: /imu_3/raw
+  gz_topic_name: /wheelchair/imu/3
+  ros_type_name: sensor_msgs/msg/Imu
+  gz_type_name: gz.msgs.IMU
+  direction: GZ_TO_ROS
+  qos_profile: SENSOR_DATA
+  frame_id: imu_3_link
+
+- ros_topic_name: /wheel_states
+  gz_topic_name: /wheelchair/wheel_states
+  ros_type_name: sensor_msgs/msg/JointState
+  gz_type_name: gz.msgs.Model
+  direction: GZ_TO_ROS
+  qos_profile: SENSOR_DATA
+
+# Observe the commands actually delivered to Gazebo, including keyboard input.
+- ros_topic_name: /cmd_vel_observed
+  gz_topic_name: /wheelchair/cmd_vel
+  ros_type_name: geometry_msgs/msg/Twist
+  gz_type_name: gz.msgs.Twist
+  direction: GZ_TO_ROS
+
+# Simulation reference kept separate from the navigation TF tree.
+- ros_topic_name: /gazebo/ky123_pose
+  gz_topic_name: /model/mysella_ky123/pose
+  ros_type_name: tf2_msgs/msg/TFMessage
+  gz_type_name: gz.msgs.Pose_V
+  direction: GZ_TO_ROS
+  qos_profile: SENSOR_DATA

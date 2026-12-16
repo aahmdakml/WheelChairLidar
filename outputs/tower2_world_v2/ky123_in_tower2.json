@@ -1,6 +1,6 @@
 {
   "world": "tower2_floor2_v2_with_ky123",
-  "source_model": "/home/akmal/Documents/SKRIPSI/software/src/WheelChair/WheelChairSimul/wheelchair_simul/models/mysella_ky123/model.sdf",
+  "source_model": "WheelChairSimul/wheelchair_simul/models/mysella_ky123/model.sdf",
   "model_name": "mysella_ky123",
   "spawn_pose_xyz_rpy_m_rad": [
     19.8,

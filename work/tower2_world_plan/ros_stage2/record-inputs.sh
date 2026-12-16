@@ -18,12 +18,17 @@ mkdir -p "$ROS_LOG_DIR" "$bag_dir"
 set +u
 source /opt/ros/lyrical/setup.bash
 
-if ! ros2 topic list | grep -Fxq /scan; then
+if ! ros2 topic list --no-daemon --spin-time 2 | grep -Fxq /scan; then
   echo "Topic /scan belum ada. Jalankan Gazebo dan bridge ROS lebih dahulu." >&2
   exit 1
 fi
 
 echo "Merekam input sensor dan TF ke $bag_dir/$bag_name"
 echo "Mulai sebelum kursi bergerak; tekan Ctrl+C setelah kembali ke titik awal."
-exec ros2 bag record --use-sim-time -o "$bag_dir/$bag_name" \
-  --topics /clock /scan /odom /tf /tf_static /cmd_vel
+exec ros2 bag record --use-sim-time --include-hidden-topics -o "$bag_dir/$bag_name" \
+  --actions /navigate_to_pose \
+  --topics /clock /scan /odom /tf /tf_static /cmd_vel /cmd_vel_observed /wheel_states /odom_gazebo /odom/encoder_enabled /map \
+  /imu_1/raw /imu_2/raw /imu_3/raw /imu/data_fused \
+  /imu/fusion_status /imu/safe_action_required \
+  /pose /map_metadata /map_updates /slam_toolbox/graph_visualization /diagnostics \
+  /gazebo/ky123_pose /plan

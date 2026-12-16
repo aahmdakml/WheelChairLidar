@@ -10,7 +10,7 @@ from matplotlib.patches import Rectangle
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parents[1] / "outputs" / "tower2_world_v2"
-plan = plt.imread("/home/akmal/Documents/SKRIPSI/software/src/WheelChair/references/Denah lt2 bersih.png")
+plan = plt.imread(Path(__file__).resolve().parents[2] / "references/Denah lt2 bersih.png")
 height, width = plan.shape[:2]
 extent = ((0 - 260) / 17.30, (width - 260) / 17.30,
           (549 - height) / 17.30, 549 / 17.30)

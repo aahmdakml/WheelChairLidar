@@ -10,7 +10,7 @@ from matplotlib.patches import Rectangle, Patch
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parents[1] / "outputs" / "tower2_world_v2"
-DENAH = Path("/home/akmal/Documents/SKRIPSI/software/src/WheelChair/references/Denah lt2 bersih.png")
+DENAH = Path(__file__).resolve().parents[2] / "references/Denah lt2 bersih.png"
 world = ET.parse(OUT / "world.sdf").getroot().find("world")
 structure = world.find("model[@name='tower2_walls_and_columns']")
 image = plt.imread(DENAH)
