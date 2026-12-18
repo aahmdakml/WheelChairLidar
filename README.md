@@ -40,9 +40,15 @@ lintasan selesai. Gunakan **Simpan peta** untuk mengekspor hasil SLAM.
 Putar ulang bag dengan `./work/tower2_world_plan/ros_stage2/replay-trial.sh NAMA_TRIAL --rviz`.
 Lihat [panduan trial dan replay](work/tower2_world_plan/ros_stage3/README.md).
 
+## Replay RF2O standalone
+
+Uji odometri LiDAR dengan rosbag Encoder ON ulang pada domain ROS terpisah. [Panduan build, replay, dan pemeriksaan](work/tower2_world_plan/ros_rf2o/README.md). [Trial Gazebo dan perbandingan pose di web dan RViz](work/tower2_world_plan/ros_rf2o/TRIAL.md).
+
 ## Nav2 di Gazebo
 
 Lihat [urutan terminal dan uji satu goal dengan peta baseline](work/tower2_world_plan/ros_nav2/README.md).
+
+[Laporan debug RF2O–Nav2, grafik A/B, CSV, dan cara reproduksi](docs/rf2o-nav2-debug.md).
 
 ## Baca dokumentasi
 

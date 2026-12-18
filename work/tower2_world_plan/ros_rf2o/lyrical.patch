@@ -1,0 +1,136 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index d3d37fd..201ee43 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -3,7 +3,7 @@ project(rf2o_laser_odometry)
+ 
+ 
+ if(NOT CMAKE_CXX_STANDARD)
+-  set(CMAKE_CXX_STANDARD 14)
++  set(CMAKE_CXX_STANDARD 20)
+ endif()
+ 
+ if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+@@ -43,27 +43,17 @@ include_directories(
+   ##${EIGEN3_INCLUDE_DIRS}
+ )
+ 
+-set(DEPENDENCIES
+-  "rclcpp"           
+-  "std_msgs"         
+-  "geometry_msgs" 
+-  "tf2_geometry_msgs"
+-  "tf2"
+-  "tf2_ros"
+-  "sensor_msgs"
+-  "nav_msgs"
+-  "eigen3_cmake_module"
++target_link_libraries(${EXECUTABLE_NAME} PRIVATE
++  rclcpp::rclcpp
++  tf2::tf2
++  tf2_ros::tf2_ros
++  tf2_geometry_msgs::tf2_geometry_msgs
++  geometry_msgs::geometry_msgs
++  sensor_msgs::sensor_msgs
++  nav_msgs::nav_msgs
++  Eigen3::Eigen
+ )
+ 
+-##target_include_directories(${PROJECT_NAME} PUBLIC ${Eigen3_INCLUDE_DIRS})
+-ament_target_dependencies(${EXECUTABLE_NAME} ${DEPENDENCIES})
+-
+-## Declare a cpp library
+-add_library(${PROJECT_NAME} src/CLaserOdometry2D.cpp)
+-
+-## Declare a cpp executable
+-ament_target_dependencies(${PROJECT_NAME} ${DEPENDENCIES})
+-
+ install(TARGETS ${EXECUTABLE_NAME}
+   DESTINATION lib/${PROJECT_NAME})
+ 
+diff --git a/include/rf2o_laser_odometry/CLaserOdometry2DNode.hpp b/include/rf2o_laser_odometry/CLaserOdometry2DNode.hpp
+index 8a1e170..7541e3f 100644
+--- a/include/rf2o_laser_odometry/CLaserOdometry2DNode.hpp
++++ b/include/rf2o_laser_odometry/CLaserOdometry2DNode.hpp
+@@ -1,13 +1,13 @@
+ #include "rf2o_laser_odometry/CLaserOdometry2D.hpp"
+ 
+-#include <tf2/convert.h>
+-#include <tf2/exceptions.h>
+-#include <tf2_ros/transform_broadcaster.h>
+-#include <tf2_ros/transform_listener.h>
+-#include <tf2_ros/buffer.h>
+-#include <tf2/impl/utils.h>
++#include <tf2/convert.hpp>
++#include <tf2/exceptions.hpp>
++#include <tf2_ros/transform_broadcaster.hpp>
++#include <tf2_ros/transform_listener.hpp>
++#include <tf2_ros/buffer.hpp>
++#include <tf2/impl/utils.hpp>
+ #include <tf2_geometry_msgs/tf2_geometry_msgs.hpp>
+-#include <tf2/utils.h>
++#include <tf2/utils.hpp>
+ 
+ namespace rf2o {
+ 
+diff --git a/src/CLaserOdometry2D.cpp b/src/CLaserOdometry2D.cpp
+index 210bc04..9f858ff 100644
+--- a/src/CLaserOdometry2D.cpp
++++ b/src/CLaserOdometry2D.cpp
+@@ -700,7 +700,9 @@ void CLaserOdometry2D::solveSystemNonLinear()
+   //    printf("\n Aver dt = %f, aver res = %f", aver_dt, aver_res);
+ 
+ 
+-  const float k = 10.f/aver_dt; //200
++  // Identical scans have no temporal gradient. Keep uniform IRLS weights
++  // in that case instead of evaluating an infinite scale times zero.
++  const float k = aver_dt > 1e-6f ? 10.f / aver_dt : 0.f;
+   //float energy = 0.f;
+   //for (unsigned int i=0; i<res.rows(); i++)
+   //	energy += log(1.f + mrpt::math::square(k*res(i)));
+diff --git a/src/CLaserOdometry2DNode.cpp b/src/CLaserOdometry2DNode.cpp
+index 2206777..620887d 100644
+--- a/src/CLaserOdometry2DNode.cpp
++++ b/src/CLaserOdometry2DNode.cpp
+@@ -63,7 +63,7 @@ CLaserOdometry2DNode::CLaserOdometry2DNode(): Node("CLaserOdometry2DNode")
+     initial_robot_pose.pose.pose.position.x = 0;
+     initial_robot_pose.pose.pose.position.y = 0;
+     initial_robot_pose.pose.pose.position.z = 0;
+-    initial_robot_pose.pose.pose.orientation.w = 0;
++    initial_robot_pose.pose.pose.orientation.w = 1;
+     initial_robot_pose.pose.pose.orientation.x = 0;
+     initial_robot_pose.pose.pose.orientation.y = 0;
+     initial_robot_pose.pose.pose.orientation.z = 0;
+@@ -98,7 +98,8 @@ void CLaserOdometry2DNode::LaserCallBack(const sensor_msgs::msg::LaserScan::Shar
+     else
+     {
+       // Initialize module on first scan (from laser params)
+-      setLaserPoseFromTf();
++      if (!setLaserPoseFromTf())
++        return;
+       rf2o_ref.init(last_scan, initial_robot_pose.pose.pose);
+       rf2o_ref.first_laser_scan = false;
+     }
+@@ -122,8 +123,8 @@ bool CLaserOdometry2DNode::setLaserPoseFromTf()
+   }
+   catch (tf2::TransformException &ex)
+   {
+-    RCLCPP_ERROR(get_logger(), "%s",ex.what());
+-    retrieved = false;
++    RCLCPP_WARN(get_logger(), "Waiting for LiDAR transform: %s", ex.what());
++    return false;
+   }
+ 
+   // Keep this transform as Eigen Matrix3d
+@@ -173,11 +174,6 @@ void CLaserOdometry2DNode::process()
+     // Do not run on the same data!
+     new_scan_available = false;
+   }
+-  else
+-  {
+-    // This is a warning. We depend on laser scans, so no meaning running faster than scan freq.
+-    RCLCPP_WARN(get_logger(), "Waiting for laser_scans....");
+-  }
+ }
+ 
+ 

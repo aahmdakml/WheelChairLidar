@@ -1,0 +1,38 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid (1 m)
+      Enabled: true
+      Cell Size: 1
+      Plane Cell Count: 42
+      Reference Frame: <Fixed Frame>
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Gazebo dan empat varian
+      Enabled: true
+      Topic:
+        Value: /rf2o_benchmark/tracks
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+  Enabled: true
+  Global Options:
+    Background Color: 32; 38; 45
+    Fixed Frame: rf2o_trial_start
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+  Transformation:
+    Current:
+      Class: rviz_default_plugins/TF
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Scale: 37
+      Target Frame: <Fixed Frame>
+      X: -7.8
+      Y: -2.8

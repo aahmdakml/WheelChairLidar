@@ -1,6 +1,7 @@
 """Pure decision logic for the three independent IMU streams."""
 
 from dataclasses import dataclass
+from itertools import combinations
 from math import isfinite, sqrt
 
 
@@ -51,7 +52,7 @@ def fuse(
     """
     status: dict[int, str] = {}
     valid: list[int] = []
-    for sensor_id in (1, 2, 3):
+    for sensor_id in sorted(enabled):
         if not enabled.get(sensor_id, False):
             status[sensor_id] = "disabled"
             continue
@@ -84,22 +85,18 @@ def fuse(
         )
 
     accepted: tuple[int, ...] = ()
-    if len(valid) == 3 and all(agrees(i, j) for i, j in ((1, 2), (1, 3), (2, 3))):
-        accepted = (1, 2, 3)
-    elif len(valid) >= 2:
-        pairs = [(i, j) for i in valid for j in valid if i < j and agrees(i, j)]
-        if len(pairs) == 1:
-            accepted = pairs[0]
-        elif len(pairs) > 1:
-            # A chain of agreements without a unanimous clique is ambiguous.
-            # The closest pair gives the most conservative supported estimate.
-            accepted = min(
-                pairs,
-                key=lambda p: _distance(samples[p[0]].gyro, samples[p[1]].gyro)
-                + _distance(samples[p[0]].accel, samples[p[1]].accel),
-            )
-    elif len(valid) == 1:
+    if len(valid) == 1:
         accepted = (valid[0],)
+    for size in range(len(valid), 1, -1):
+        cliques = [group for group in combinations(valid, size)
+                   if all(agrees(i, j) for i, j in combinations(group, 2))]
+        if cliques:
+            accepted = min(cliques, key=lambda group: sum(
+                _distance(samples[i].gyro, samples[j].gyro) +
+                _distance(samples[i].accel, samples[j].accel)
+                for i, j in combinations(group, 2)
+            ))
+            break
 
     for sensor_id in valid:
         status[sensor_id] = "accepted" if sensor_id in accepted else "outlier_or_disagreement"

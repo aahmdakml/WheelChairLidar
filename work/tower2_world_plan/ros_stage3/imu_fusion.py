@@ -19,6 +19,7 @@ from geometry_msgs.msg import PoseWithCovarianceStamped, Twist
 from nav_msgs.msg import OccupancyGrid, Odometry
 from rclpy.clock import Clock
 from rclpy.clock_type import ClockType
+from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, QoSProfile, qos_profile_sensor_data
 from sensor_msgs.msg import Imu, JointState, LaserScan
@@ -40,32 +41,51 @@ REQUIRED_TOPICS = (
 
 
 class ImuFusion(Node):
-    def __init__(self, replay=False):
+    def __init__(self, replay=False, rf2o=False, rf2o_trial=False):
         super().__init__("ky123_sensor_replay" if replay else "ky123_imu_fusion")
         self.replay = replay
+        self.rf2o = rf2o
+        self.rf2o_trial = rf2o_trial
         self.recorded_fusion = None
         self.map_cells = None
         self.map_revision = 0
         self.bag_info = None
         self.lock = threading.Lock()
         self.samples: dict[int, ImuSample] = {}
-        self.enabled = {1: True, 2: True, 3: True}
+        imu_count = int(os.environ.get("KY123_IMU_COUNT", "3"))
+        if imu_count not in (1, 2, 3, 4):
+            raise ValueError("KY123_IMU_COUNT must be 1–4")
+        self.enabled = {i: i <= imu_count for i in range(1, max(imu_count, 3) + 1)}
         self.last_fused_stamp: int | None = None
         self.telemetry = {}
         self.encoder_enabled = None
         self.trial_lock = threading.Lock()
         self.trial = None
         self.recorder = None
+        self.create_subscription(LaserScan, "/scan", self.receive_scan, qos_profile_sensor_data)
+        if rf2o:
+            self.bag_info = read_bag_info(os.environ.get("KY123_REPLAY_BAG"))
+            self.create_subscription(Odometry, "/odom_rf2o", self.receive_rf2o, qos_profile_sensor_data)
+            if rf2o_trial:
+                qos = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
+                self.create_subscription(String, "/rf2o_trial/status", self.receive_rf2o_trial, qos)
+                self.create_subscription(JointState, "/wheel_states", self.receive_wheels, qos_profile_sensor_data)
+                self.create_subscription(Imu, "/imu/data_fused", self.receive_replayed_imu, qos_profile_sensor_data)
+                for sensor_id in (1, 2, 3):
+                    self.create_subscription(
+                        Imu, f"/imu_{sensor_id}/raw",
+                        lambda msg, sid=sensor_id: self.receive(sid, msg), qos_profile_sensor_data,
+                    )
+            return
         qos = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
         self.create_subscription(Bool, "/odom/encoder_enabled", self.receive_mode, qos)
         self.create_subscription(OccupancyGrid, "/map", self.receive_map, qos)
         for message_type, topic, callback in (
-            (LaserScan, "/scan", self.receive_scan),
             (JointState, "/wheel_states", self.receive_wheels),
             (Odometry, "/odom", self.receive_odom),
         ):
             self.create_subscription(message_type, topic, callback, qos_profile_sensor_data)
-        for sensor_id in (1, 2, 3):
+        for sensor_id in self.enabled:
             self.create_subscription(
                 Imu, f"/imu_{sensor_id}/raw",
                 lambda msg, sid=sensor_id: self.receive(sid, msg),
@@ -84,7 +104,7 @@ class ImuFusion(Node):
         self.pub_status = self.create_publisher(String, "/imu/fusion_status", 10)
         self.pub_safety = self.create_publisher(Bool, "/imu/safe_action_required", 10)
         self.create_timer(0.05, self.tick, clock=Clock(clock_type=ClockType.STEADY_TIME))
-        self.get_logger().info("Three-IMU fusion started; /imu/safe_action_required is advisory only")
+        self.get_logger().info("IMU fusion started; /imu/safe_action_required is advisory only")
 
     def receive(self, sensor_id: int, msg: Imu):
         sample = ImuSample(
@@ -318,6 +338,16 @@ class ImuFusion(Node):
     def receive_odom(self, msg):
         self.store_reading("odom", odom_fields(msg))
 
+    def receive_rf2o(self, msg):
+        self.store_reading("rf2o", {
+            **odom_fields(msg),
+            "frame": msg.header.frame_id,
+            "child_frame": msg.child_frame_id,
+        })
+
+    def receive_rf2o_trial(self, msg):
+        self.store_reading("rf2o_trial", json.loads(msg.data))
+
     def panel_state(self):
         payload = (dict(self.recorded_fusion)
                    if self.replay and self.recorded_fusion else self.snapshot()[1])
@@ -335,6 +365,8 @@ class ImuFusion(Node):
                     } for i, sample in self.samples.items()
                 }
         payload["replay"] = self.replay
+        payload["rf2o"] = self.rf2o
+        payload["rf2o_trial"] = self.rf2o_trial
         if self.replay:
             payload["bag"] = self.bag_info
             payload["replay_time_s"] = self.get_clock().now().nanoseconds * 1e-9
@@ -366,7 +398,7 @@ class ImuFusion(Node):
                     "status": result.status[i],
                     "age_s": round(now - self.samples[i].received_at, 3) if i in self.samples else None,
                     "gyro_z": finite(self.samples[i].gyro[2]) if i in self.samples else None,
-                } for i in (1, 2, 3)
+                } for i in self.enabled
             }
         return result, {
             "state": result.state,
@@ -440,6 +472,10 @@ def read_bag_info(path):
 
 def make_handler(node: ImuFusion):
     page = (HERE / "sensor_panel.html").read_text(encoding="utf-8")
+    batch_dir = os.environ.get("KY123_NAV_BATCH_DIR")
+    batch_file = Path(batch_dir) / "batch.json" if batch_dir else None
+    if batch_file:
+        page = page.replace("<main>", '<main data-nav-batch="true">', 1)
 
     class Handler(BaseHTTPRequestHandler):
         def respond(self, code, content, content_type):
@@ -454,6 +490,13 @@ def make_handler(node: ImuFusion):
         def do_GET(self):
             if self.path == "/":
                 self.respond(200, page, "text/html; charset=utf-8")
+            elif self.path == "/api/batch" and batch_file:
+                try:
+                    content = batch_file.read_text(encoding="utf-8")
+                except FileNotFoundError:
+                    self.respond(503, "Batch belum siap.", "text/plain")
+                else:
+                    self.respond(200, content, "application/json")
             elif self.path == "/api/state":
                 self.respond(200, json.dumps(node.panel_state(), allow_nan=False), "application/json")
             elif self.path == "/api/replay/map" and node.replay:
@@ -517,19 +560,25 @@ def make_handler(node: ImuFusion):
 
 def main():
     rclpy.init()
-    node = ImuFusion(replay=os.environ.get("KY123_PANEL_REPLAY") == "1")
-    port = int(os.environ.get("KY123_IMU_PANEL_PORT", "8765"))
-    server = ThreadingHTTPServer(("127.0.0.1", port), make_handler(node))
-    thread = threading.Thread(target=server.serve_forever, daemon=True)
-    thread.start()
-    print(f"IMU panel: http://127.0.0.1:{port}", flush=True)
+    rf2o_trial = os.environ.get("KY123_PANEL_RF2O_TRIAL") == "1"
+    rf2o = rf2o_trial or os.environ.get("KY123_PANEL_RF2O") == "1"
+    node = ImuFusion(replay=rf2o or os.environ.get("KY123_PANEL_REPLAY") == "1",
+                     rf2o=rf2o, rf2o_trial=rf2o_trial)
+    server = None
+    if os.environ.get("KY123_IMU_FUSION_ONLY") != "1":
+        port = int(os.environ.get("KY123_IMU_PANEL_PORT", "8765"))
+        server = ThreadingHTTPServer(("127.0.0.1", port), make_handler(node))
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        print(f"Panel {'RF2O' if rf2o else 'sensor'}: http://127.0.0.1:{port}", flush=True)
     try:
         rclpy.spin(node)
-    except KeyboardInterrupt:
+    except (KeyboardInterrupt, ExternalShutdownException):
         pass
     finally:
-        server.shutdown()
-        server.server_close()
+        if server is not None:
+            server.shutdown()
+            server.server_close()
         with node.trial_lock:
             try:
                 node.stop_recorder()

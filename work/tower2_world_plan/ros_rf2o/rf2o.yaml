@@ -1,0 +1,10 @@
+/ky123_rf2o:
+  ros__parameters:
+    use_sim_time: true
+    laser_scan_topic: /scan
+    odom_topic: /odom_rf2o
+    base_frame_id: base_link
+    odom_frame_id: odom
+    publish_tf: false
+    init_pose_from_topic: ''
+    freq: 20.0

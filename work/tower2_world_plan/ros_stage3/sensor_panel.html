@@ -25,6 +25,27 @@
 <main>
   <h1>KY123 · Monitor sensor</h1>
   <p id="connection" role="status">Menghubungkan ke ROS…</p>
+  <section id="nav-batch-panel" hidden>
+    <h2>Batch navigasi KY123</h2>
+    <p id="nav-batch-goal"></p>
+    <div style="overflow:auto">
+      <table class="replay-table">
+        <thead><tr><th>Varian</th><th>Status</th><th>Waktu sim (s)</th><th>Galat XY (m)</th>
+          <th>RMSE XY (m)</th><th>RMSE yaw (°)</th><th>Galat goal aktual (m)</th><th>Bag</th></tr></thead>
+        <tbody id="nav-batch-runs"></tbody>
+      </table>
+    </div>
+    <p><label for="nav-batch-selected">Lihat run </label><select id="nav-batch-selected"></select></p>
+    <pre id="nav-batch-detail" style="white-space:pre-wrap"></pre>
+    <section id="nav-batch-motion" hidden>
+      <h3>Perpindahan sepanjang lorong</h3>
+      <p><span style="color:#ffb556">Gazebo aktual</span> · <span style="color:#38d7f2">RF2O mentah</span> ·
+        <span style="color:#99e586">Pose Nav2</span></p>
+      <canvas id="nav-batch-trajectory" width="640" height="245" aria-label="Posisi X dalam meter terhadap waktu simulasi"></canvas>
+    </section>
+    <canvas id="nav-batch-scan" width="600" height="325" style="max-width:600px" aria-label="LiDAR run terpilih"></canvas>
+    <small id="nav-batch-pending"></small>
+  </section>
   <section id="trial-panel" style="margin-bottom:16px">
     <h2>Trial odometri dan mapping</h2>
     <div class="sensor">
@@ -61,13 +82,13 @@
       <canvas id="scan" width="600" height="410" aria-label="Tampilan LiDAR dari atas"></canvas>
       <small>Hijau: pantulan terukur. Jingga pada lingkar luar: arah tanpa pantulan valid. Depan kursi menghadap ke atas.</small>
     </section>
-    <section>
+    <section id="wheels-panel">
       <h2>Encoder simulasi · /wheel_states</h2>
       <p id="wheels-status"></p>
       <canvas id="wheels" width="600" height="240" aria-label="Grafik kecepatan roda kiri dan kanan"></canvas>
       <small><span style="color:#62d9ef">Kiri</span> · <span style="color:#ffbb66">Kanan</span> · rad/s. Data dibaca dari joint roda Gazebo.</small>
     </section>
-    <section>
+    <section id="odom-panel">
       <h2>Odometri · /odom</h2>
       <p id="odom-status"></p>
       <canvas id="odom" width="600" height="240" aria-label="Grafik kecepatan maju dari odometri"></canvas>
@@ -79,7 +100,37 @@
         </table>
       </div>
     </section>
-    <section>
+    <section id="rf2o-panel" hidden>
+      <h2>Odometri LiDAR · /odom_rf2o</h2>
+      <p id="rf2o-status" role="status">Menunggu odometri RF2O…</p>
+      <canvas id="rf2o" width="600" height="240" aria-label="Grafik posisi RF2O pada sumbu X dan Y"></canvas>
+      <small><span style="color:#62d9ef">X maju</span> · <span style="color:#ffbb66">Y kiri</span> terhadap pose awal · meter · 30 detik terakhir.</small>
+    </section>
+    <section id="rf2o-trial-panel" hidden>
+      <h2 id="rf2o-trial-title">RF2O dan pose aktual Gazebo</h2>
+      <p id="rf2o-trial-status" role="status">Menunggu trial dimulai…</p>
+      <table class="replay-table">
+        <thead><tr><th>Sumber</th><th>X (m)</th><th>Y (m)</th><th>Yaw (°)</th><th id="bench-xy" hidden>Galat XY (m)</th><th id="bench-yaw" hidden>Galat yaw (°)</th><th id="bench-rmse" hidden>RMSE XY (m)</th></tr></thead>
+        <tbody id="rf2o-trial-values"></tbody>
+      </table>
+      <p id="rf2o-ekf-status" hidden></p>
+      <p id="trial-motion-live" hidden></p>
+      <canvas id="rf2o-error" width="600" height="240" aria-label="Grafik selisih posisi RF2O dan Gazebo dalam meter"></canvas>
+      <small id="rf2o-normal-legend"><span style="color:#62d9ef">RF2O</span><span id="rf2o-ekf-legend" hidden>
+        · <span style="color:#73efa5">EKF</span></span> · Galat XY terhadap Gazebo · meter · 30 detik terakhir.</small>
+      <div id="benchmark-yaw-panel" hidden>
+        <small>Grafik atas · galat posisi XY (m). Grafik bawah · galat yaw (°). Warna sesuai tabel.</small>
+        <canvas id="benchmark-yaw" width="600" height="240" aria-label="Galat yaw empat varian"></canvas>
+      </div>
+    </section>
+    <section id="motion-chart-panel" hidden>
+      <h2>Profil perintah gerak</h2>
+      <small>Kecepatan maju (m/s)</small>
+      <canvas id="motion-linear" width="600" height="160" aria-label="Kecepatan maju perintah"></canvas>
+      <small>Laju putar (rad/s)</small>
+      <canvas id="motion-angular" width="600" height="160" aria-label="Laju putar perintah"></canvas>
+    </section>
+    <section id="imu-panel">
       <h2>IMU dan fusion</h2>
       <p id="fusion"></p>
       <div id="sensors"></div>
@@ -99,7 +150,7 @@
   const number = (value, digits = 2) => Number.isFinite(value) ? value.toFixed(digits) : '—';
   const colors = ['#62d9ef', '#ffbb66', '#c7acff', '#73efa5'];
   const span = 30;
-  const history = { wheels: [], odom: [], gyro: [] };
+  const history = { wheels: [], odom: [], rf2o: [], 'rf2o-error': [], 'benchmark-yaw': [], 'motion-linear': [], 'motion-angular': [], gyro: [] };
   const controls = [1, 2, 3].map((id) => {
     const row = document.createElement('div');
     row.className = 'sensor';
@@ -135,8 +186,8 @@
     return reading.age_s < 1 ? 'Live' : 'Data lama (' + number(reading.age_s, 1) + ' s)';
   }
 
-  function scanPlot(scan, replay) {
-    const canvas = element('scan');
+  function scanPlot(scan, replay, canvasId = 'scan') {
+    const canvas = element(canvasId);
     const ctx = canvas.getContext('2d');
     const cx = canvas.width / 2, cy = canvas.height / 2, radius = cy - 27;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -355,7 +406,7 @@
 
   async function renderReplay(state) {
     for (const id of ['bag-inventory', 'replay-map-panel', 'replay-imu', 'replay-motion']) {
-      element(id).hidden = !state.replay;
+      element(id).hidden = !state.replay || state.rf2o;
     }
     if (!state.replay) return;
     const bag = state.bag;
@@ -384,6 +435,84 @@
     await drawMap(map, pose);
   }
 
+  function renderRf2o(state, elapsed) {
+    const {rf2o, scan} = state.telemetry;
+    element('connection').textContent = 'Replay RF2O · ' + (state.bag?.name ?? 'rosbag') + elapsed;
+    element('rf2o-status').textContent = rf2o ?
+      'X ' + number(rf2o.x, 3) + ' m · Y ' + number(rf2o.y, 3) + ' m · yaw ' +
+      number(rf2o.yaw == null ? null : rf2o.yaw * 180 / Math.PI, 1) + '° · ' + rf2o.frame + ' → ' + rf2o.child_frame :
+      'Menunggu /odom_rf2o. Jalankan node RF2O dan mulai playback.';
+    scanPlot(scan, true);
+    chart('rf2o', state.replay_time_s, [rf2o?.x, rf2o?.y]);
+    if (!state.rf2o_trial) return;
+    element('connection').textContent = 'Trial odometri · Gazebo';
+    const comparison = state.telemetry.rf2o_trial;
+    if (!comparison) return;
+    const {phase, elapsed_s: seconds, error_xy_m: xy, error_yaw_deg: heading} = comparison;
+    const variants = comparison.variants;
+    const motion = comparison.motion;
+    const live = element('trial-motion-live');
+    live.hidden = !motion;
+    element('motion-chart-panel').hidden = !motion;
+    if (motion) {
+      const {wheels, fused_imu: imu} = state.telemetry;
+      live.textContent = 'tanh · ' + (motion.seed == null ? 'Nominal' : 'Seed ' + motion.seed) +
+        ' · perintah v ' + number(motion.linear_m_s, 3) + ' m/s · ω ' +
+        number(motion.angular_rad_s, 3) + ' rad/s · a ' + number(motion.linear_accel_m_s2, 3) +
+        ' m/s² · roda kiri/kanan ' + number(wheels?.left_drive_joint?.velocity) + '/' +
+        number(wheels?.right_drive_joint?.velocity) + ' rad/s · gyro Z ' +
+        number(imu?.gyro?.[2], 3) + ' rad/s · IMU 1/2/3 ' +
+        [1, 2, 3].map((id) => number(state.raw_imu?.[id]?.gyro?.[2], 3)).join('/') + ' rad/s';
+      chart('motion-linear', seconds ?? 0, [motion.linear_m_s]);
+      chart('motion-angular', seconds ?? 0, [motion.angular_rad_s], [colors[1]]);
+    }
+    for (const id of ['bench-xy', 'bench-yaw', 'bench-rmse', 'benchmark-yaw-panel']) element(id).hidden = !variants;
+    element('rf2o-normal-legend').hidden = Boolean(variants);
+    if (variants) {
+      element('rf2o-trial-title').textContent = 'Empat varian odometri dan pose aktual';
+      element('rf2o-trial-status').textContent = phase + ' · ' + number(seconds, 1) + ' s';
+      element('rf2o-ekf-status').hidden = true;
+      const position = (pose) => [number(pose.x, 3), number(pose.y, 3),
+        number(pose.yaw * 180 / Math.PI, 2)];
+      tableRows('rf2o-trial-values', [
+        ...variants.map((v) => [v.label, ...position(v), number(v.error_xy_m, 3), number(v.error_yaw_deg, 2), number(v.rmse_xy_m, 3)]),
+        ['Gazebo aktual', ...position(comparison.actual), '—', '—', '—']
+      ]);
+      const palette = variants.map((v) => v.color);
+      palette.forEach((color, i) => { element('rf2o-trial-values').rows[i].cells[0].style.color = color; });
+      chart('rf2o-error', seconds, variants.map((v) => v.error_xy_m), palette);
+      chart('benchmark-yaw', seconds, variants.map((v) => v.error_yaw_deg), palette);
+      return;
+    }
+    const summary = Number.isFinite(seconds) ?
+      ' · ' + number(seconds, 1) + ' s · selisih XY ' + number(xy, 3) + ' m · selisih yaw ' +
+      number(heading, 1) + '°' : '';
+    element('rf2o-trial-status').textContent = phase + summary +
+      (comparison.rf2o_rmse_m == null ? '' : ' · RMSE RF2O ' + number(comparison.rf2o_rmse_m, 3) + ' m') +
+      (comparison.reason ? ' · ' + comparison.reason : '');
+    const row = (label, pose) => [label, number(pose?.x, 3), number(pose?.y, 3),
+      number(Number.isFinite(pose?.yaw) ? pose.yaw * 180 / Math.PI : null, 1)];
+    const ekf = comparison.ekf;
+    const rows = [row('RF2O', comparison.rf2o)];
+    if (ekf) rows.push(row('RF2O + multi-IMU + EKF', ekf));
+    rows.push(row('Gazebo aktual', comparison.actual));
+    tableRows('rf2o-trial-values', rows);
+    element('rf2o-trial-title').textContent = ekf ? 'RF2O, EKF, dan pose aktual Gazebo' :
+      'RF2O dan pose aktual Gazebo';
+    element('rf2o-ekf-legend').hidden = !ekf;
+    element('rf2o-ekf-status').hidden = !ekf;
+    if (ekf) {
+      element('rf2o-ekf-status').textContent = 'EKF · selisih XY ' +
+        number(comparison.ekf_error_xy_m, 3) + ' m · selisih yaw ' +
+        number(comparison.ekf_error_yaw_deg, 2) + '°' +
+        (comparison.ekf_rmse_m == null ? '' : ' · RMSE EKF ' + number(comparison.ekf_rmse_m, 3) + ' m') +
+        ' · IMU aktif dalam fusion: ' +
+        (comparison.accepted_imus?.join(', ') || '—');
+    }
+    chart('rf2o-error', seconds ?? 0, ekf ? [xy, comparison.ekf_error_xy_m] : [xy],
+      [colors[0], colors[3]]);
+  }
+
   async function refresh() {
     try {
       const response = await fetch('/api/state');
@@ -392,6 +521,11 @@
       const {scan, wheels, odom} = state.telemetry;
       const labelSource = state.replay ? (reading) => reading ? 'Dari rekaman' : 'Menunggu playback' : source;
       renderTrial(state);
+      element('rf2o-panel').hidden = !state.rf2o;
+      element('rf2o-trial-panel').hidden = !state.rf2o_trial;
+      for (const id of ['wheels-panel', 'odom-panel', 'imu-panel']) {
+        element(id).hidden = state.rf2o;
+      }
       const left = wheels?.left_drive_joint, right = wheels?.right_drive_joint;
       const map = state.telemetry.map;
       const mode = state.encoder_enabled === null ? '—' : state.encoder_enabled ? 'ON' : 'OFF';
@@ -405,6 +539,10 @@
       element('scan-status').textContent = labelSource(scan) + (scan ? ' · ' + coverage + ' · Depan: ' + forward +
         ' · ±5°: ' + scan.front_hits + '/' + scan.front_samples + ' pantulan, terdekat ' +
         number(scan.front_nearest) + ' m' : '');
+      if (state.rf2o) {
+        renderRf2o(state, elapsed);
+        return;
+      }
       element('wheels-status').textContent = labelSource(wheels) + ' · Sudut kiri ' + number(left?.position) +
         ' rad · kanan ' + number(right?.position) + ' rad';
       element('odom-status').textContent = labelSource(odom) + ' · x ' + number(odom?.x) + ' m · y ' +
@@ -440,6 +578,103 @@
     }
   }
 
-  refresh();
+  function renderBatchMotion(trajectory) {
+    element('nav-batch-motion').hidden = !trajectory?.length;
+    if (!trajectory?.length) return;
+    const canvas = element('nav-batch-trajectory');
+    const ctx = canvas.getContext('2d');
+    const data = trajectory.flatMap((row) => row.slice(1));
+    const left = 52, top = 16, width = canvas.width - 70, height = canvas.height - 55;
+    const maxTime = Math.max(1, trajectory.at(-1)[0]);
+    const minX = Math.min(0, ...data);
+    const maxX = Math.max(minX + 0.25, ...data);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#c6d3dd';
+    ctx.strokeStyle = '#344652';
+    ctx.font = '12px sans-serif';
+    for (let i = 0; i <= 4; i++) {
+      const y = top + height * (1 - i / 4);
+      ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(left + width, y); ctx.stroke();
+      ctx.fillText((minX + (maxX - minX) * i / 4).toFixed(2), 8, y + 4);
+    }
+    ctx.fillText('Posisi X (m)', left, 13);
+    ctx.fillText('0 s', left, top + height + 19);
+    ctx.fillText(maxTime.toFixed(1) + ' s', left + width - 37, top + height + 19);
+    ['#ffb556', '#38d7f2', '#99e586'].forEach((color, index) => {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2;
+      ctx.setLineDash(index === 2 ? [5, 3] : []);
+      ctx.beginPath();
+      trajectory.forEach((row, i) => {
+        const x = left + width * row[0] / maxTime;
+        const y = top + height * (maxX - row[index + 1]) / (maxX - minX);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+    });
+    ctx.setLineDash([]);
+    ctx.lineWidth = 1;
+  }
+
+  async function refreshBatch() {
+    try {
+      const response = await fetch('/api/batch');
+      if (!response.ok) throw new Error('batch unavailable');
+      const batch = await response.json();
+      const done = batch.runs.filter((r) => !['queued','startup','observing','navigating'].includes(r.phase)).length;
+      element('connection').textContent = 'Batch ' + batch.id + ' · ' + done + '/' + batch.runs.length + ' selesai';
+      element('nav-batch-goal').textContent = 'Goal di map · X ' + number(batch.goal[0]) + ' m · Y ' +
+        number(batch.goal[1]) + ' m · yaw ' + number(batch.goal[2] * 180 / Math.PI, 1) +
+        '° · seed ' + (batch.seed ?? '—') + ' · slot aktif ' + (batch.jobs ?? '—');
+      const statuses = {queued:'Antre',startup:'Menyiapkan',observing:'Menunggu goal',navigating:'Navigasi',succeeded:'Nav2 berhasil',
+        goal_failed:'Nav2 gagal',failed:'Gagal',timeout:'Habis waktu'};
+      tableRows('nav-batch-runs', batch.runs.map((r) => [
+        r.variant, statuses[r.phase] ?? r.phase, number(r.sim_elapsed_s, 1), number(r.xy_error_m, 3),
+        number(r.rmse_xy_m, 3), number(r.rmse_yaw_deg, 2), number(r.actual_goal_error_m, 3),
+        r.bag_complete === true ? 'Lengkap' : r.bag_complete === false ? 'Belum lengkap' : '—',
+      ]));
+      const select = element('nav-batch-selected');
+      if (!select.options.length) {
+        for (const r of batch.runs) select.add(new Option(r.variant, r.variant));
+      }
+      const run = batch.runs.find((r) => r.variant === select.value);
+      if (run) {
+        scanPlot(run.scan, true, 'nav-batch-scan');
+        renderBatchMotion(run.trajectory);
+        const pose = (p) => p?.map((v) => number(v, 3)).join(', ') ?? '—';
+        element('nav-batch-detail').textContent = [
+          'ROS domain ' + run.ros_domain + ' · partisi Gazebo ' + run.gz_partition,
+          'Aktual (X, Y, yaw rad) ' + pose(run.actual) + ' · estimasi ' + pose(run.estimate),
+          run.rf2o_pose ? 'RF2O mentah ' + pose(run.rf2o_pose) +
+            ' · galat XY ' + number(run.rf2o_xy_error_m, 3) + ' m' : '',
+          'Pasangan pose ' + run.paired + ' · gyro fusion dari IMU ' + (run.accepted_imus?.join(', ') || '—'),
+          'Pantulan LiDAR ' + (run.scan_hits ?? '—') + ' · roda vx ' + number(run.wheel_vx_m_s, 3) + ' m/s',
+          'Perintah v ' + number(run.command_v_m_s, 3) + ' m/s · ω ' +
+            number(run.command_omega_rad_s, 3) + ' rad/s',
+          'Sisa goal menurut Nav2 ' + number(run.remaining_m, 2) + ' m · real-time factor ' + number(run.rtf_mean),
+          run.attempt > 1 ? 'Ulangan ' + run.attempt + ' · ' + run.parallel_slots +
+            ' slot · status awal ' + run.original_phase : '',
+          run.bag || '', run.error || ''
+        ].filter(Boolean).join('\n');
+      }
+      element('nav-batch-pending').textContent = Object.entries(batch.pending)
+        .map(([id, reason]) => id + ' · ' + reason).join(' | ');
+    } catch {
+      element('connection').textContent = 'Menunggu pembaruan batch…';
+    } finally {
+      setTimeout(refreshBatch, 500);
+    }
+  }
+
+  if (document.querySelector('main').dataset.navBatch) {
+    element('nav-batch-panel').hidden = false;
+    element('trial-panel').hidden = true;
+    document.querySelector('.layout').hidden = true;
+    document.querySelector('.layout').style.display = 'none';
+    refreshBatch();
+  } else {
+    refresh();
+  }
 </script>
 </html>

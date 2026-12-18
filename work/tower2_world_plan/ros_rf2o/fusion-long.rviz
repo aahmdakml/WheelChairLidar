@@ -1,0 +1,101 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid (1 m)
+      Enabled: true
+      Cell Size: 1
+      Plane Cell Count: 42
+      Reference Frame: <Fixed Frame>
+    - Class: rviz_default_plugins/Marker
+      Name: Scan LiDAR pada pose aktual
+      Enabled: true
+      Topic:
+        Value: /rf2o_trial/live_scan
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+    - Class: rviz_default_plugins/Path
+      Name: Lintasan RF2O
+      Enabled: true
+      Color: 98; 217; 239
+      Line Style: Billboards
+      Line Width: 0.025
+      Topic:
+        Value: /rf2o_trial/rf2o_path
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/Path
+      Name: Lintasan aktual Gazebo
+      Enabled: true
+      Color: 255; 187; 102
+      Line Style: Billboards
+      Line Width: 0.025
+      Topic:
+        Value: /rf2o_trial/actual_path
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/Pose
+      Name: Arah RF2O
+      Enabled: true
+      Color: 98; 217; 239
+      Shape: Arrow
+      Shaft Length: 0.24
+      Head Length: 0.10
+      Topic:
+        Value: /rf2o_trial/rf2o_pose
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/Pose
+      Name: Arah aktual Gazebo
+      Enabled: true
+      Color: 255; 187; 102
+      Shape: Arrow
+      Shaft Length: 0.24
+      Head Length: 0.10
+      Topic:
+        Value: /rf2o_trial/actual_pose
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/Path
+      Name: Lintasan EKF
+      Enabled: true
+      Color: 115; 239; 165
+      Line Style: Billboards
+      Line Width: 0.025
+      Topic:
+        Value: /rf2o_trial/ekf_path
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/Pose
+      Name: Arah EKF
+      Enabled: true
+      Color: 115; 239; 165
+      Shape: Arrow
+      Shaft Length: 0.24
+      Head Length: 0.10
+      Topic:
+        Value: /rf2o_trial/ekf_pose
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+  Enabled: true
+  Global Options:
+    Background Color: 32; 38; 45
+    Fixed Frame: rf2o_trial_start
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+  Transformation:
+    Current:
+      Class: rviz_default_plugins/TF
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Scale: 37
+      Target Frame: <Fixed Frame>
+      X: -7.8
+      Y: -2.8
