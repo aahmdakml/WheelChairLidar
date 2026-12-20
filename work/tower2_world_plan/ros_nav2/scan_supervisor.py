@@ -5,7 +5,7 @@ import math
 from collections import deque
 
 import rclpy
-from geometry_msgs.msg import Twist
+from geometry_msgs.msg import PoseStamped, Twist
 from nav_msgs.msg import Odometry
 from tf2_msgs.msg import TFMessage
 
@@ -16,6 +16,7 @@ from rclpy.parameter import Parameter
 from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import LaserScan
 from std_msgs.msg import Bool, String
+from std_srvs.srv import Trigger
 
 
 class ScanSupervisor(Node):
@@ -50,6 +51,12 @@ class ScanSupervisor(Node):
         self.latched = False
         self.last_status = None
         self.scan = self.create_publisher(LaserScan, "/scan", qos_profile_sensor_data)
+        self.previous_terminal = False
+        if self.declare_parameter("rearm_trial", False).value:
+            if self.mode != "F2" or self.fault != "dropout" or self.monitor_imu or self.monitor_navigation:
+                raise ValueError("Rearm ini tersedia untuk F2 dengan pengawasan scan atau estimator.")
+            self.create_subscription(Bool, "/batch/previous_goal_terminal", self.mark_terminal, 10)
+            self.create_service(Trigger, "/batch/rearm_scan_guard", self.rearm)
         self.create_subscription(LaserScan, "/batch/raw_scan", self.on_scan, qos_profile_sensor_data)
         self.create_subscription(Bool, "/batch/inject_scan_dropout", self.on_fault, 10)
         if self.mode != "F0":
@@ -60,11 +67,30 @@ class ScanSupervisor(Node):
             if self.estimator:
                 self.create_subscription(Odometry, "/odom", self.on_odom, qos_profile_sensor_data)
                 self.create_subscription(TFMessage, "/tf", self.on_tf, 100)
+                self.create_subscription(PoseStamped, "/batch/goal",
+                                         lambda _: self.estimator.arm_jump_check(), 10)
             if self.monitor_imu:
                 self.create_subscription(String, "/imu/fusion_status", self.on_fusion, 10)
         if self.mode == "F2":
             self.output = self.create_publisher(Twist, "/cmd_vel", 10)
             self.create_subscription(Twist, "/batch/nav_cmd_vel", self.on_command, 10)
+
+    def mark_terminal(self, msg):
+        self.previous_terminal = msg.data
+
+    def rearm(self, request, response):
+        now = self.get_clock().now().nanoseconds
+        fresh = self.latest is not None and 0 <= (now-self.latest)/1e9 < self.warn_s
+        estimator = self.estimator.status(now) if self.estimator else None
+        estimator_ready = estimator is None or (estimator["level"] == "normal"
+                            and estimator["odom_age_s"] is not None and estimator["tf_age_s"] is not None)
+        if self.latched and fresh and estimator_ready and self.fault_start is None and self.previous_terminal:
+            self.latched, self.previous_terminal = False, False
+            self.command, self.command_time = Twist(), None
+            response.success, response.message = True, "Izin dipulihkan; menunggu goal baru."
+        else:
+            response.success, response.message = False, "Butuh latch, masukan navigasi pulih, dan goal lama terminal."
+        return response
 
     def on_scan(self, msg):
         stamp = msg.header.stamp.sec * 10**9 + msg.header.stamp.nanosec

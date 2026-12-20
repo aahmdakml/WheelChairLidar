@@ -17,7 +17,40 @@ case "${1:-}" in
     rate=.5
     extra=(/batch/scan_supervisor /batch/inject_scan_dropout /batch/raw_scan /batch/nav_cmd_vel)
     ;;
-  F[012]-nominal|F[012]-dropout|F[012]-delay-jitter|F[012]-quality|F[012]-imu-loss|F[012]-imu-bias|F[012]-odom-stop|F[012]-odom-freeze|F[012]-tf-loss|F[012]-planner-error|F[012]-controller-error|F[012]-no-progress|F[012]-node-hang|F[012]-command-stale)
+  R1-31[1-9]|R9-31[1-9]|R1-320|R9-320|R1-301|R9-301)
+    seed="${1#*-}"
+    domain_base=36
+    slot=$((70 + (seed-301)%10))
+    rate="${KY123_RCL_REPLAY_RATE:-4}"
+    variant=ekf-rf2o-imu3-wheel-off
+    condition=nominal
+    if [[ "$1" == R9-* ]]; then condition=A10; slot=$((slot+10)); fi
+    suite="${KY123_RCL_SUITE:-}"
+    if [[ -z "$suite" ]]; then suite=$(cat "$root/M6-R1-R9/latest.txt"); fi
+    batch=$(cat "$suite/$condition-$seed/batch.txt")
+    export KY123_NAV_TRIAL_METRICS="$suite/$condition-$seed/metrics.json"
+    extra=(/batch/raw_scan /batch/scan_supervisor /batch/nav_cmd_vel /batch/route_events)
+    ;;
+  M6-dropout-20[123]|M6-tf-loss-20[123])
+    trial="${1#M6-}"
+    seed="${trial##*-}"
+    domain_base=90
+    slot=$((60 + seed - 201))
+    rate=1
+    variant=ekf-rf2o-imu3-wheel-off
+    suite="${KY123_M6_SUITE:-}"
+    if [[ -z "$suite" ]]; then suite=$(cat "$root/M6-R7-R8/latest.txt"); fi
+    batch=$(cat "$suite/$trial/batch.txt")
+    export KY123_NAV_TRIAL_METRICS="$suite/$trial/metrics.json"
+    extra=(/batch/raw_scan /batch/scan_supervisor /batch/nav_cmd_vel /batch/recovery_events /batch/previous_goal_terminal)
+    if [[ "$trial" == tf-loss-* ]]; then
+      slot=$((slot+3))
+      extra+=(/batch/inject_estimator_fault /batch/tf_pristine)
+    else
+      extra+=(/batch/inject_scan_dropout)
+    fi
+    ;;
+  F[012]-nominal|F[012]-dropout|F[012]-delay-jitter|F[012]-quality|F[012]-imu-loss|F[012]-imu-bias|F[012]-odom-stop|F[012]-odom-freeze|F[012]-tf-loss|F[012]-planner-error|F[012]-controller-error|F[012]-no-progress|F[012]-node-hang|F[012]-command-stale|F[012]-controller-crash)
     mode="${1:1:1}"
     index=latest
     slot=$((4 + 2*mode))
@@ -61,18 +94,23 @@ case "${1:-}" in
           *-no-progress) slot=$((slot+2)) ;;
         esac
         ;;
-      *-node-hang|*-command-stale)
+      *-node-hang|*-command-stale|*-controller-crash)
         index=latest-watchdog
         domain_base=110
         slot=$((40 + 2*mode))
         rate=.5
         variant=ekf-rf2o-imu3-wheel-off
         if [[ "$1" == *-command-stale ]]; then slot=$((slot+1)); fi
+        if [[ "$1" == *-controller-crash ]]; then index=latest-crash; domain_base=100; fi
         ;;
     esac
     suite="${KY123_M5_SUITE:-}"
     if [[ -z "$suite" ]]; then suite=$(cat "$root/M5-full/$index.txt"); fi
-    batch=$(cat "$suite/$1/batch.txt")
+    if [[ -s "$suite/$1/batch.txt" ]]; then
+      batch=$(cat "$suite/$1/batch.txt")
+    else
+      batch=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["batch"])' "$suite/$1/result.json")
+    fi
     export KY123_NAV_TRIAL_METRICS="$suite/$1/metrics.json"
     extra=(/batch/raw_scan)
     if [[ "$index" == latest-imu ]]; then
@@ -83,19 +121,20 @@ case "${1:-}" in
     elif [[ "$index" == latest-navigation ]]; then
       extra+=(/batch/nav_fault_result)
       if [[ "$1" == *-no-progress ]]; then extra+=(/batch/inject_motion_stall /batch/bridge_cmd_vel); fi
-    elif [[ "$index" == latest-watchdog ]]; then
+    elif [[ "$index" == latest-watchdog || "$index" == latest-crash ]]; then
       extra+=(/batch/inject_command_fault /batch/drive_trial_active /batch/controller_cmd /batch/stamped_cmd /batch/nav_fault_result)
       if [[ "$mode" != 0 ]]; then extra+=(/batch/command_guard); fi
+      if [[ "$index" == latest-crash ]]; then extra+=(/batch/controller_process_event); fi
     else
       extra+=(/batch/inject_scan_dropout)
     fi
-    if [[ "$index" != latest-watchdog ]]; then
+    if [[ "$index" != latest-watchdog && "$index" != latest-crash ]]; then
       if [[ "$mode" != 0 ]]; then extra+=(/batch/scan_supervisor); fi
       if [[ "$mode" == 2 ]]; then extra+=(/batch/nav_cmd_vel); fi
     fi
     ;;
   *)
-    echo "Penggunaan: $0 A8|D1|D2|D3|F{0,1,2}-{nominal,dropout,delay-jitter,quality,imu-loss,imu-bias,odom-stop,odom-freeze,tf-loss,planner-error,controller-error,no-progress,node-hang,command-stale} panel|gazebo|rviz|play" >&2
+    echo "Penggunaan: $0 A8|D1|D2|D3|R{1,9}-{311..320}|M6-{dropout,tf-loss}-{201,202,203}|F{0,1,2}-{nominal,dropout,delay-jitter,quality,imu-loss,imu-bias,odom-stop,odom-freeze,tf-loss,planner-error,controller-error,no-progress,node-hang,command-stale,controller-crash} panel|gazebo|rviz|play" >&2
     exit 2
     ;;
 esac
@@ -136,8 +175,14 @@ case "${2:-}" in
     exec rviz2 -d "$batch/rf2o-nav.rviz" --ros-args -p use_sim_time:=true
     ;;
   play)
-    echo "Replay $1 · domain $ROS_DOMAIN_ID · ${rate}x. Tekan Spasi untuk mulai atau jeda."
-    exec ros2 bag play "$bag" --rate "$rate" --clock 30 --start-paused \
+    if [[ "${KY123_REPLAY_AUTOPLAY:-0}" == 1 ]]; then
+      start=(--disable-keyboard-controls)
+    else
+      start=(--start-paused)
+      echo "Tekan Spasi untuk mulai atau jeda."
+    fi
+    echo "Replay $1 · domain $ROS_DOMAIN_ID · ${rate}x."
+    exec ros2 bag play "$bag" --rate "$rate" --clock 30 "${start[@]}" \
       --qos-profile-overrides-path "$here/../ros_stage2/replay-qos.yaml" \
       --topics /tf /tf_static /scan /gazebo/ky123_pose /nav2/baseline_map /plan /local_costmap/costmap \
         /global_costmap/costmap /batch/goal /batch/actual_path /batch/localized_path /pose /odom /odom_rf2o \
@@ -147,7 +192,7 @@ case "${2:-}" in
         /batch/controller_cmd:=/replay/controller_cmd /batch/stamped_cmd:=/replay/stamped_cmd
     ;;
   *)
-    echo "Penggunaan: $0 A8|D1|D2|D3|F{0,1,2}-{nominal,dropout,delay-jitter,quality,imu-loss,imu-bias,odom-stop,odom-freeze,tf-loss,planner-error,controller-error,no-progress,node-hang,command-stale} panel|gazebo|rviz|play" >&2
+    echo "Penggunaan: $0 A8|D1|D2|D3|R{1,9}-{311..320}|M6-{dropout,tf-loss}-{201,202,203}|F{0,1,2}-{nominal,dropout,delay-jitter,quality,imu-loss,imu-bias,odom-stop,odom-freeze,tf-loss,planner-error,controller-error,no-progress,node-hang,command-stale,controller-crash} panel|gazebo|rviz|play" >&2
     exit 2
     ;;
 esac

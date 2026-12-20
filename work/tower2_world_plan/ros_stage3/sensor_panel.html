@@ -40,6 +40,14 @@
         <p id="nav-monitor-error"></p>
         <p id="nav-monitor-fault"></p>
         <p id="nav-monitor-trial-metrics" hidden></p>
+        <section id="nav-monitor-route" hidden>
+          <h3>Pos pemeriksaan R-CL</h3>
+          <ol id="nav-monitor-route-events"></ol>
+        </section>
+        <section id="nav-monitor-recovery" hidden>
+          <h3>Urutan pemulihan misi</h3>
+          <ol id="nav-monitor-recovery-events"></ol>
+        </section>
         <p id="nav-monitor-estimator" hidden></p>
         <p id="nav-monitor-native-fault" hidden></p>
         <p id="nav-monitor-watchdog" hidden></p>
@@ -681,13 +689,15 @@
     ctx.lineWidth = 1;
   }
 
-  function renderBatchTrack(samples = [], goal, plan = []) {
+  function renderBatchTrack(samples = [], goal, plan = [], obstacles = [], checkpoints = []) {
     if (!Array.isArray(samples)) samples = [];
     element('nav-batch-xy').hidden = !samples.length && !plan.length;
     if (element('nav-batch-xy').hidden) return;
     const ctx = element('nav-batch-track').getContext('2d');
     const points = [goal.slice(0, 2), ...plan, ...samples.map((row) => row.slice(0, 2)),
-                    ...samples.map((row) => row.slice(2, 4))];
+                    ...samples.map((row) => row.slice(2, 4)),
+                    ...checkpoints.map(({pose}) => [pose.x, pose.y]),
+                    ...obstacles.map(({pose}) => [pose.x, pose.y])];
     const xs = points.map((p) => p[0]), ys = points.map((p) => p[1]);
     const minX = Math.min(...xs), maxX = Math.max(...xs);
     const minY = Math.min(...ys), maxY = Math.max(...ys);
@@ -708,6 +718,14 @@
       ctx.beginPath(); ctx.moveTo(30, y(gridY)); ctx.lineTo(610, y(gridY)); ctx.stroke();
       ctx.fillText(gridY.toFixed(0), 20, y(gridY) - 3);
     }
+    ctx.fillStyle = '#ef875c';
+    obstacles.forEach(({pose,width,depth}) => {
+      ctx.save();
+      ctx.translate(x(pose.x), y(pose.y));
+      ctx.rotate(-pose.yaw);
+      ctx.fillRect(-width*scale/2, -depth*scale/2, width*scale, depth*scale);
+      ctx.restore();
+    });
     [0, 2].forEach((offset) => {
       ctx.strokeStyle = offset === 0 ? '#ffb556' : '#99e586';
       ctx.lineWidth = 2;
@@ -730,7 +748,16 @@
     ctx.stroke();
     ctx.setLineDash([]);
     ctx.fillStyle = '#dde3e8';
-    ctx.fillText('× Goal', x(goal[0]), y(goal[1]) + 4);
+    if (checkpoints.length) {
+      checkpoints.forEach(({name,pose}) => {
+        ctx.beginPath();
+        ctx.arc(x(pose.x), y(pose.y), 2.5, 0, 2*Math.PI);
+        ctx.fill();
+        ctx.fillText(name, x(pose.x)+4, y(pose.y)+(name === 'W7' || name === 'W6' ? 15 : -8));
+      });
+    } else {
+      ctx.fillText('× Goal', x(goal[0]), y(goal[1]) + 4);
+    }
   }
 
   const poseRow = (label, frame, pose) => [label, frame, number(pose?.x, 3), number(pose?.y, 3),
@@ -801,7 +828,58 @@
       element('nav-monitor-native-fault').textContent = result ?
         'Nav2 ' + result.error_code + ' · ' + result.error_msg : 'Menunggu hasil action Nav2.';
     }
-    if (metrics && watchdogFault) {
+    const route = data.milestone === 'M6-R1-R9';
+    element('nav-monitor-route').hidden = !route;
+    if (route) {
+      const labels = {requested:'goal diminta', accepted:'goal diterima', terminal:'hasil Nav2'};
+      const states = {4:'tercapai', 5:'dibatalkan', 6:'abort'};
+      element('nav-monitor-route-events').replaceChildren(...(data.route_events ?? []).map(event => {
+        const item = document.createElement('li');
+        item.textContent = event.name + ' · ' + labels[event.event] +
+          (event.nav_status == null ? '' : ' · ' + (states[event.nav_status] ?? event.nav_status));
+        return item;
+      }));
+    }
+    const recovery = data.milestone === 'M6-R7-R8';
+    element('nav-monitor-recovery').hidden = !recovery;
+    if (recovery) {
+      const labels = {
+        first_goal: 'Goal awal diminta', first_accepted: 'Goal awal diterima',
+        first_terminal: 'Goal awal berakhir', early_rearm_result: 'Rearm saat fault',
+        fault_released: 'Injeksi dilepas', rearm_requested: 'Rearm diminta',
+        rearm_result: 'Hasil rearm', second_goal: 'Goal baru diminta',
+        second_accepted: 'Goal baru diterima', second_terminal: 'Goal baru berakhir',
+      };
+      const states = {4: 'tercapai', 5: 'dibatalkan', 6: 'abort'};
+      const events = data.recovery_events ?? [];
+      const origin = events[0]?.stamp_ns ?? 0;
+      element('nav-monitor-recovery-events').replaceChildren(...events.map((event) => {
+        const item = document.createElement('li');
+        const outcome = event.nav_status == null ?
+          (event.success == null ? '' : (event.success ? ' · diterima' : ' · ditolak')) :
+          ' · ' + (states[event.nav_status] ?? event.nav_status);
+        item.textContent = '+' + number((event.stamp_ns - origin) / 1e9, 2) + ' s · ' +
+          (labels[event.event] ?? event.event) + outcome;
+        return item;
+      }));
+    }
+    if (metrics && route) {
+      element('nav-monitor-trial-metrics').textContent = [
+        'Gate arsip ' + metrics.gate_result,
+        'jarak aktual ' + number(metrics.distance_m, 2) + ' m',
+        'clearance min. ' + number(100 * metrics.min_clearance_m, 1) + ' cm',
+        'galat akhir ' + number(100 * metrics.endpoint_xy_m, 1) + ' cm',
+        'pos tercapai ' + metrics.segments_done + '/6',
+      ].join(' · ');
+    } else if (metrics && recovery) {
+      element('nav-monitor-trial-metrics').textContent = [
+        'Gate arsip ' + metrics.gate_result,
+        'berhenti ' + number(metrics.stop_latency_s, 2) + ' s',
+        'diam sejak data pulih ' + number(metrics.recovered_to_new_goal_s, 2) + ' s',
+        'gerak sebelum goal baru ' + number(1000 * metrics.distance_before_new_goal_m, 1) + ' mm',
+        'galat goal baru ' + number(100 * metrics.goal_error_m, 1) + ' cm',
+      ].join(' · ');
+    } else if (metrics && watchdogFault) {
       element('nav-monitor-trial-metrics').textContent = [
         'Gate arsip ' + metrics.gate_result,
         'diagnosis ' + (metrics.reason ?? '—'),
@@ -886,9 +964,13 @@
       poseRow('Pose /odom', data.odom?.frame ?? '—', data.odom),
       ...(data.odom_pristine ? [poseRow('/odom sebelum injeksi', data.odom_pristine.frame, data.odom_pristine)] : []),
       poseRow('Pose /odom_rf2o', data.rf2o?.frame ?? '—', data.rf2o),
-      poseRow('Target akhir konfigurasi', 'map', goal),
-      poseRow('Target akhir absolut', 'Gazebo world', data.goal_world),
-      poseRow('Target akhir relatif', 'Pose awal terekam', data.goal_relative),
+      poseRow(recovery ? 'Goal awal konfigurasi' : 'Target akhir konfigurasi', 'map', goal),
+      poseRow(recovery ? 'Goal awal absolut' : 'Target akhir absolut', 'Gazebo world', data.goal_world),
+      poseRow(recovery ? 'Goal awal relatif' : 'Target akhir relatif', 'Pose awal terekam', data.goal_relative),
+      ...(recovery ? [
+        poseRow('Goal baru konfigurasi', 'map', data.recovery_goal),
+        poseRow('Goal baru absolut', 'Gazebo world', data.recovery_goal_world),
+      ] : []),
       poseRow('Target aktif /batch/goal', data.recorded_goal?.frame ?? '—', data.recorded_goal),
       poseRow('Ujung /plan', data.plan?.frame ?? '—', data.plan?.end),
     ]);
@@ -982,7 +1064,8 @@
         scanPlot(run.scan, true, 'nav-batch-scan');
         renderBatchMotion(run.trajectory);
         const plan = batch.monitor?.plan;
-        renderBatchTrack(run.trajectory_xy, batch.goal, plan?.frame === 'map' ? plan.xy : []);
+        renderBatchTrack(run.trajectory_xy, batch.goal, plan?.frame === 'map' ? plan.xy : [],
+                         batch.monitor?.route_obstacles, batch.monitor?.route_checkpoints);
         if (batch.monitor) renderNavMonitor(batch, run);
         const pose = (p) => p?.map((v) => number(v, 3)).join(', ') ?? '—';
         element('nav-batch-detail').textContent = [

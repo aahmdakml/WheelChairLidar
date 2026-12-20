@@ -150,6 +150,21 @@ Visualization Manager:
       Reliability Policy: Reliable
       Durability Policy: Volatile
     Value: true
+  - Class: rviz_default_plugins/Pose
+    Name: Goal aktif /batch/goal
+    Enabled: true
+    Color: 255; 94; 158
+    Alpha: 1.0
+    Shape: Arrow
+    Shaft Length: 0.24
+    Shaft Radius: 0.035
+    Head Length: 0.12
+    Head Radius: 0.06
+    Topic:
+      Value: /batch/goal
+      Reliability Policy: Reliable
+      Durability Policy: Volatile
+    Value: true
   Enabled: true
   Global Options:
     Background Color: 48; 48; 48

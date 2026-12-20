@@ -15,6 +15,13 @@ class EstimatorHealth:
     def __init__(self):
         self.odom_seen = self.map_tf_seen = self.pose_since = None
         self.pose = self.local_tf = self.reference_tf = None
+        self.map_pose = None
+        self.jump_at = None
+        self.jump_armed = False
+
+    def arm_jump_check(self):
+        self.jump_at = None
+        self.jump_armed = True
 
     def receive_odom(self, now, pose):
         self.odom_seen = now
@@ -28,6 +35,13 @@ class EstimatorHealth:
             key = item.header.frame_id, item.child_frame_id
             if key == ("map", "odom"):
                 self.map_tf_seen = now
+                tf = item.transform
+                pose = planar_pose(tf.translation, tf.rotation)
+                if self.jump_armed and self.map_pose is not None:
+                    dx, yaw = movement(pose, self.map_pose)
+                    if dx >= .35 or yaw >= .35:
+                        self.jump_at = now
+                self.map_pose = pose
             if key == ("odom", "base_link"):
                 tf = item.transform
                 self.local_tf = planar_pose(tf.translation, tf.rotation)
@@ -43,6 +57,9 @@ class EstimatorHealth:
                 stale_pose = still
         # Freshness uses receipt time because SLAM future-dates map->odom.
         scores = {"odom_stop": odom_age or 0.0, "tf_loss": tf_age or 0.0, "odom_freeze": stale_pose}
+        if self.jump_at is not None and now-self.jump_at <= 300_000_000:
+            return {"level": "critical", "reason": "pose_jump", "odom_age_s": odom_age,
+                    "tf_age_s": tf_age, "pose_unchanged_s": still, "freeze_s": stale_pose}
         reason = max(scores, key=scores.get)
         age = scores[reason]
         level = "critical" if age >= .65 else "warning" if age >= .35 else "normal"

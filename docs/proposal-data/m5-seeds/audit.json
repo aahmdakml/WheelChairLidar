@@ -1,0 +1,13 @@
+{
+  "planned": 129,
+  "recorded_results": 129,
+  "valid_unique_bags": 129,
+  "outcomes": {
+    "baseline": 23,
+    "PASS": 106
+  },
+  "max_injection_jitter_s": 0.04800000000000004,
+  "max_observation_shortfall_s": 0.04400000000000048,
+  "missing": [],
+  "gate_failures": []
+}

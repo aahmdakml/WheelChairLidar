@@ -1,0 +1,100 @@
+{
+  "seeds": {
+    "nominal": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110
+    ],
+    "dropout": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110
+    ],
+    "odom-freeze": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110
+    ],
+    "no-progress": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110
+    ],
+    "controller-crash": [
+      101,
+      102,
+      103
+    ]
+  },
+  "nominal_observation_s": 60,
+  "scan_gate": {
+    "detect_s": 1.0,
+    "zero_after_revoke_s": 0.15,
+    "stop_s": 1.35,
+    "distance_m": 0.25
+  },
+  "nominal_gate": {
+    "xy_m": 0.1,
+    "yaw_deg": 11.459155902616466
+  },
+  "analysis": "Paired by condition and seed. F1 diagnoses, F2 diagnoses and acts. One nominal window per run.",
+  "seed_variation": "Gazebo seed plus seed-based initial x/y/yaw offsets. Target fixed.",
+  "max_initial_offsets": {
+    "x_m": 0.025,
+    "y_m": 0.035,
+    "yaw_rad": 0.02
+  },
+  "resource_scope": "Per-process CPU seconds per sampled wall second and peak sampled RSS, measured across the launcher lifetime.",
+  "source_sha256": {
+    "work/tower2_world_plan/ros_nav2/benchmark-m5.py": "30618efbc6ea8d60fe4fa621373b51e98bfa5040819a626b0dc9d1d533e4343e",
+    "work/tower2_world_plan/ros_nav2/bounded_recovery.xml": "bde92dc562a33e510500f8985a69af7f78c861a7006e009a4fd952e1cdc4aee5",
+    "work/tower2_world_plan/ros_nav2/compare-goal.py": "0d98814f666c12d9b048efced3d99d1b51d36e4ba9a790dd113c560a6d79a20c",
+    "work/tower2_world_plan/ros_nav2/estimator_fault_injector.py": "0deadfa8eabff6c014ba0fdc1e193c19a5934dbdaabb38d2b8b0917508eb72a4",
+    "work/tower2_world_plan/ros_nav2/estimator_health.py": "b7b7878a7a965b58860fcfe8b214db6bed61d4b04d01c31179ac003d7f2bb433",
+    "work/tower2_world_plan/ros_nav2/evaluate-m5.py": "a45cc35a019b516a889c2bcb284f2526cda10d8a03af1fdd8beb5f8d50ac92a8",
+    "work/tower2_world_plan/ros_nav2/first_goal.xml": "9b2c1b820dbe26249f7ecacd9560403b420c9769f16ffba89bf6828c9ca528df",
+    "work/tower2_world_plan/ros_nav2/imu_fault_injector.py": "d940a54ecb99eb657c38bd1fc8d54020b70d8e2dae8ee85270df60abaa8a84c0",
+    "work/tower2_world_plan/ros_nav2/ky123_nav2.launch.py": "4812bbe7373e901a86b4725ee162553cafba3ad2498416645caf6a82a3d17982",
+    "work/tower2_world_plan/ros_nav2/motion_stall.py": "c77309fb9295a0f03335de771d3d77342a487038631b88bad74009e728cccae6",
+    "work/tower2_world_plan/ros_nav2/motion_watchdog.py": "a2ba4fbb8da29c4dadc6e40899df7f44f1e38734f7078a79383a57a0082ea8ae",
+    "work/tower2_world_plan/ros_nav2/nav2_params.yaml": "3b0ef817c5531b783c70876df53da46296af4375095dec2618ee1650cf8d7426",
+    "work/tower2_world_plan/ros_nav2/nav_batch.py": "f5e946ec3656c4925af05b3d5392bf5a0c84c3efe1eaef5f6a1f29d299bcbe74",
+    "work/tower2_world_plan/ros_nav2/replay-nav.sh": "bb75fe9b531d4690fb03ff26ce85ba5e843cd42804459d4b95447ed0b444bd51",
+    "work/tower2_world_plan/ros_nav2/replay_gazebo_pose.py": "017fa38789a34144ef926b46e938b2c016913177bb041ebb2483ba1be5493474",
+    "work/tower2_world_plan/ros_nav2/run-batch.sh": "e4b774955130f668733e03e9a38d1a47a1c025c52f3c8f897a121436bc1e3ab2",
+    "work/tower2_world_plan/ros_nav2/run-m5.sh": "b3ae7a751bd58fa3285ab62738edc078481421cea56c7950660052841600dcee",
+    "work/tower2_world_plan/ros_nav2/run-nav2.sh": "2e3b118333fab75d694ea8d960e907032ea9da8549c862d5883cf1bfdbe4c1eb",
+    "work/tower2_world_plan/ros_nav2/scan_supervisor.py": "8a3d12b1db02497c91989e8a3137c325da5b3afcce30ed5a582f2ba154c0fdfc",
+    "work/tower2_world_plan/ros_stage3/imu_fusion.py": "52fd6affa7d50a3b64d9dd19801fc50c015e949e6aecb89ea83efeb61c49dc00",
+    "work/tower2_world_plan/ros_stage3/imu_fusion_core.py": "7c08cbc7df89b2866fd9d5a9e9ef7ad8f0c8469a543cbdffe46c6a0c6db872d4",
+    "work/tower2_world_plan/ros_stage3/test_imu_fusion_core.py": "b5ce0fc22b7e5df54898a564707cb725ec71822d11600ddecd5c6148df21746d"
+  }
+}

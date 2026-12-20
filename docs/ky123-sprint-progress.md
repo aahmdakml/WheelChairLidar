@@ -3,7 +3,7 @@
 P0–M4 **lulus gate operasional** dalam simulasi. Uji A8 menunjukkan
 replanning dan pose akhir dalam toleransi. M5-lite lulus demonstrasi
 scan dropout dengan **3 episode sah** dan satu baseline nominal.
-Pilot M5 penuh mencakup 42 trial. Benchmark final dan endurance M6 tetap terbuka.
+Benchmark M5 mencakup 129/129 trial sah. Endurance M6 tetap terbuka.
 [Audit, metrik, dan paket bukti proposal M5](m5-evidence.md).
 
 Pilot memakai Tower 2 lantai 2 dan model KY123 kosong. Kandidat integrasi
@@ -524,12 +524,10 @@ Matriks bisa direkam ulang dengan `run-m5.sh watchdog`.
 
 ## Pekerjaan tersisa
 
-1. **M5 penuh · screening fault.** Uji kehilangan kuorum IMU, pose jump, dan misi baru setelah pemulihan.
-2. **M5 penuh · benchmark berpasangan.** Bekukan kondisi dan seed evaluasi.
-   Ukur deteksi, false alarm, cabut izin, waktu/jarak berhenti, serta overhead.
-   Simpan bag, log, konfigurasi, metrik, dan gate report.
-3. **M6 · reliabilitas.** Uji rute panjang, misi baru setelah pemulihan,
-   misi berulang, dan endurance.
+1. **M5 penuh · screening fault.** Kuorum IMU, pose jump, misi baru setelah pemulihan, dan crash proses controller sudah diuji. [Hasil numerik crash](m5-evidence.md#crash-proses-controller)
+2. **M5 penuh · benchmark berpasangan.** Lulus gate benchmark simulator. [Hasil lintas seed](m5-evidence.md#benchmark-m5-lintas-seed).
+3. **M6 · reliabilitas.** R7–R8 lulus dalam enam trial.
+   [Hasil dan replay R7–R8](m6-r7-r8.md). Rute panjang, misi berulang, dan endurance masih terbuka.
 
 ## Replay A8 dan M5-lite per terminal
 

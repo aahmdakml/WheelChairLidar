@@ -3,6 +3,7 @@ set -eo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 experiment="$here/../../../outputs/tower2_world_v2/experiments/ky123_m1_m6/M5-full"
 experiment="$(realpath -m "$experiment")"
+modes=(F0 F1 F2)
 case "${1:-}" in
   "") conditions=(nominal dropout); index=latest; variant=ekf-rf2o-imu1-wheel-off ;;
   degradation) conditions=(delay-jitter quality); index=latest-degradation; variant=ekf-rf2o-imu1-wheel-off ;;
@@ -10,7 +11,10 @@ case "${1:-}" in
   estimator) conditions=(odom-stop odom-freeze tf-loss); index=latest-estimator; variant=ekf-rf2o-imu3-wheel-off ;;
   navigation) conditions=(planner-error controller-error no-progress); index=latest-navigation; variant=ekf-rf2o-imu3-wheel-off ;;
   watchdog) conditions=(node-hang command-stale); index=latest-watchdog; variant=ekf-rf2o-imu3-wheel-off ;;
-  *) echo "Penggunaan: $0 [degradation|imu|estimator|navigation|watchdog]" >&2; exit 2 ;;
+  crash) conditions=(controller-crash); index=latest-crash; variant=ekf-rf2o-imu3-wheel-off ;;
+  gaps) conditions=(imu-quorum pose-jump); index=latest-gaps; variant=ekf-rf2o-imu3-wheel-off ;;
+  recovery) conditions=(recovery-goal); modes=(F2); index=latest-recovery; variant=ekf-rf2o-imu3-wheel-off ;;
+  *) echo "Penggunaan: $0 [degradation|imu|estimator|navigation|watchdog|crash|gaps|recovery]" >&2; exit 2 ;;
 esac
 suite="$experiment/$(date -u +%Y%m%dT%H%M%S)_$$"
 mkdir -p "$suite"
@@ -18,7 +22,7 @@ source /opt/ros/lyrical/setup.bash
 export PYTHONDONTWRITEBYTECODE=1
 echo "M5 full: $suite"
 
-for mode in F0 F1 F2; do
+for mode in "${modes[@]}"; do
   for condition in "${conditions[@]}"; do
     case_id="$mode-$condition"
     folder="$suite/$case_id"

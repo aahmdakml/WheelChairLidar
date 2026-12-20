@@ -15,7 +15,8 @@ class EstimatorFaultInjector(Node):
         self.fault = self.declare_parameter("fault", "odom-stop").value
         self.active = False
         self.pose = None
-        if self.fault == "tf-loss":
+        self.jump_m = float(self.declare_parameter("jump_m", 0.0).value)
+        if self.fault in ("tf-loss", "pose-jump"):
             self.output = self.create_publisher(TFMessage, "/tf", 100)
             self.create_subscription(TFMessage, "/batch/tf_pristine", self.forward_tf, 100)
         elif self.fault in ("odom-stop", "odom-freeze"):
@@ -39,8 +40,13 @@ class EstimatorFaultInjector(Node):
 
     def forward_tf(self, msg):
         if self.active:
-            msg.transforms = [t for t in msg.transforms if not
-                              (t.header.frame_id == "map" and t.child_frame_id == "odom")]
+            if self.fault == "tf-loss":
+                msg.transforms = [t for t in msg.transforms if not
+                                  (t.header.frame_id == "map" and t.child_frame_id == "odom")]
+            else:
+                for tf in msg.transforms:
+                    if (tf.header.frame_id, tf.child_frame_id) == ("map", "odom"):
+                        tf.transform.translation.x += self.jump_m
         if msg.transforms:
             self.output.publish(msg)
 

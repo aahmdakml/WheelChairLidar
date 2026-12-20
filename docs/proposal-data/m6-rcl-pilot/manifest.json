@@ -1,0 +1,396 @@
+{
+  "schema": 1,
+  "scope": "Pilot R-CL; dua hasil lulus A10 dan dua pilot gagal. Benchmark final dibekukan.",
+  "trial_count": 4,
+  "raw_payload_bytes": 2589006117,
+  "gate_counts": {
+    "FAIL": 2,
+    "PASS": 2
+  },
+  "evidence_archive": {
+    "path": "docs/proposal-data/m6-rcl-pilot/evidence.zip",
+    "bytes": 498605,
+    "sha256": "e7e20cfcacd5d9ef20a81ff949c1d6518e183449b1324a6942a9584ae7cb6617"
+  },
+  "notes": "Hash dan metadata berasal dari payload rosbag lokal. ZIP memuat bukti olahan dan konfigurasi; arsip mentah tidak disertakan.",
+  "trials": [
+    {
+      "trial": "smoke-20261220T142505_920379/A10-301",
+      "report": "outputs/tower2_world_v2/experiments/ky123_m1_m6/M6-R1-R9/smoke-20261220T142505_920379/A10-301/metrics.json",
+      "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261220_142506_114545_355121/ekf-rf2o-imu3-wheel-off/bag",
+      "status": "FAIL",
+      "metadata": {
+        "path": "outputs/tower2_world_v2/experiments/nav_batch_20261220_142506_114545_355121/ekf-rf2o-imu3-wheel-off/bag/metadata.yaml",
+        "bytes": 20050,
+        "sha256": "0b9293f3ca942a7bbc74fd62b08a265547114ecf515510c8a03f218b52901b1b"
+      },
+      "payload": [
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261220_142506_114545_355121/ekf-rf2o-imu3-wheel-off/bag/0_bag_2026_12_20-21_25_13.mcap",
+          "bytes": 139569341,
+          "sha256": "de64743bce195af98e13ac7a5bce2fde59241880bc87529cace7c140ac61d1b4"
+        }
+      ],
+      "duration_s": 162.183,
+      "message_count": 246700,
+      "topic_counts": {
+        "/navigate_to_pose/_action/cancel_goal/_service_event": 0,
+        "/navigate_to_pose/_action/get_result/_service_event": 5,
+        "/batch/raw_scan": 896,
+        "/imu/fusion_status": 3255,
+        "/pose": 112,
+        "/global_costmap/costmap": 166,
+        "/clock": 162184,
+        "/navigate_to_pose/_action/send_goal/_service_event": 4,
+        "/gazebo/ky123_pose": 3244,
+        "/tf": 6654,
+        "/batch/scan_supervisor": 3244,
+        "/imu/data_fused": 3253,
+        "/batch/localized_path": 271,
+        "/batch/nav_cmd_vel": 2396,
+        "/local_costmap/costmap": 435,
+        "/batch/route_events": 9,
+        "/wheel_states": 3244,
+        "/imu_2/raw": 8104,
+        "/scan": 896,
+        "/map": 82,
+        "/plan": 158,
+        "/odom_rf2o": 896,
+        "/imu_4/raw": 8104,
+        "/cmd_vel": 3244,
+        "/nav2/baseline_map": 1,
+        "/imu_3/raw": 8104,
+        "/batch/goal": 3,
+        "/imu_1/raw": 8104,
+        "/odom": 3386,
+        "/batch/actual_path": 271,
+        "/navigate_to_pose/_action/feedback": 15967,
+        "/tf_static": 2,
+        "/navigate_to_pose/_action/status": 6
+      },
+      "metrics_in_archive": "smoke-20261220T142505_920379/A10-301/metrics.json",
+      "runtime": {
+        "profile.json": {
+          "source": "outputs/tower2_world_v2/experiments/nav_batch_20261220_142506_114545_355121/profile.json",
+          "file_in_archive": "smoke-20261220T142505_920379/A10-301/runtime/profile.json"
+        },
+        "world.sdf": {
+          "source": "outputs/tower2_world_v2/experiments/nav_batch_20261220_142506_114545_355121/world.sdf",
+          "file_in_archive": "smoke-20261220T142505_920379/A10-301/runtime/world.sdf"
+        },
+        "nav.yaml": {
+          "source": "outputs/tower2_world_v2/experiments/nav_batch_20261220_142506_114545_355121/nav.yaml",
+          "file_in_archive": "smoke-20261220T142505_920379/A10-301/runtime/nav.yaml"
+        },
+        "slam.yaml": {
+          "source": "outputs/tower2_world_v2/experiments/nav_batch_20261220_142506_114545_355121/slam.yaml",
+          "file_in_archive": "smoke-20261220T142505_920379/A10-301/runtime/slam.yaml"
+        },
+        "bridge.yaml": {
+          "source": "outputs/tower2_world_v2/experiments/nav_batch_20261220_142506_114545_355121/bridge.yaml",
+          "file_in_archive": "smoke-20261220T142505_920379/A10-301/runtime/bridge.yaml"
+        },
+        "rf2o-nav.rviz": {
+          "source": "outputs/tower2_world_v2/experiments/nav_batch_20261220_142506_114545_355121/rf2o-nav.rviz",
+          "file_in_archive": "smoke-20261220T142505_920379/A10-301/runtime/rf2o-nav.rviz"
+        },
+        "bounded_recovery.xml": {
+          "source": "outputs/tower2_world_v2/experiments/nav_batch_20261220_142506_114545_355121/bounded_recovery.xml",
+          "file_in_archive": "smoke-20261220T142505_920379/A10-301/runtime/bounded_recovery.xml"
+        },
+        "record-topics.yaml": {
+          "source": "outputs/tower2_world_v2/experiments/nav_batch_20261220_142506_114545_355121/ekf-rf2o-imu3-wheel-off/record-topics.yaml",
+          "file_in_archive": "smoke-20261220T142505_920379/A10-301/runtime/record-topics.yaml"
+        },
+        "record-qos.yaml": {
+          "source": "outputs/tower2_world_v2/experiments/nav_batch_20261220_142506_114545_355121/ekf-rf2o-imu3-wheel-off/record-qos.yaml",
+          "file_in_archive": "smoke-20261220T142505_920379/A10-301/runtime/record-qos.yaml"
+        }
+      }
+    },
+    {
+      "trial": "smoke-20261220T142505_920379/nominal-301",
+      "report": "outputs/tower2_world_v2/experiments/ky123_m1_m6/M6-R1-R9/smoke-20261220T142505_920379/nominal-301/metrics.json",
+      "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261220_142506_114970_355122/ekf-rf2o-imu3-wheel-off/bag",
+      "status": "FAIL",
+      "metadata": {
+        "path": "outputs/tower2_world_v2/experiments/nav_batch_20261220_142506_114970_355122/ekf-rf2o-imu3-wheel-off/bag/metadata.yaml",
+        "bytes": 28827,
+        "sha256": "4846b2a3c8d6474c2a320b28803307cdc952d91e9a800e5cddb990c117dd274a"
+      },
+      "payload": [
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261220_142506_114970_355122/ekf-rf2o-imu3-wheel-off/bag/0_bag_2026_12_20-21_25_13.mcap",
+          "bytes": 219714771,
+          "sha256": "69d6a7a824ebce50e7ca8a3603722343a5d89bd3d86cf107be7dee295640728d"
+        }
+      ],
+      "duration_s": 250.4,
+      "message_count": 380769,
+      "topic_counts": {
+        "/tf_static": 3,
+        "/navigate_to_pose/_action/status": 12,
+        "/navigate_to_pose/_action/feedback": 24694,
+        "/tf": 10237,
+        "/batch/scan_supervisor": 5008,
+        "/imu/data_fused": 5019,
+        "/batch/localized_path": 418,
+        "/global_costmap/costmap": 259,
+        "/imu/fusion_status": 5037,
+        "/batch/raw_scan": 1384,
+        "/pose": 167,
+        "/odom_rf2o": 1384,
+        "/navigate_to_pose/_action/cancel_goal/_service_event": 0,
+        "/gazebo/ky123_pose": 5007,
+        "/navigate_to_pose/_action/send_goal/_service_event": 12,
+        "/navigate_to_pose/_action/get_result/_service_event": 12,
+        "/map": 127,
+        "/plan": 245,
+        "/scan": 1384,
+        "/batch/nav_cmd_vel": 3696,
+        "/local_costmap/costmap": 672,
+        "/batch/route_events": 18,
+        "/clock": 250251,
+        "/wheel_states": 5008,
+        "/batch/goal": 6,
+        "/batch/actual_path": 418,
+        "/imu_1/raw": 12519,
+        "/odom": 5206,
+        "/imu_2/raw": 12519,
+        "/imu_3/raw": 12519,
+        "/imu_4/raw": 12519,
+        "/cmd_vel": 5008,
+        "/nav2/baseline_map": 1
+      },
+      "metrics_in_archive": "smoke-20261220T142505_920379/nominal-301/metrics.json",
+      "runtime": {
+        "profile.json": {
+          "source": "outputs/tower2_world_v2/experiments/nav_batch_20261220_142506_114970_355122/profile.json",
+          "file_in_archive": "smoke-20261220T142505_920379/nominal-301/runtime/profile.json"
+        },
+        "world.sdf": {
+          "source": "outputs/tower2_world_v2/experiments/nav_batch_20261220_142506_114970_355122/world.sdf",
+          "file_in_archive": "smoke-20261220T142505_920379/nominal-301/runtime/world.sdf"
+        },
+        "nav.yaml": {
+          "source": "outputs/tower2_world_v2/experiments/nav_batch_20261220_142506_114970_355122/nav.yaml",
+          "file_in_archive": "smoke-20261220T142505_920379/nominal-301/runtime/nav.yaml"
+        },
+        "slam.yaml": {
+          "source": "outputs/tower2_world_v2/experiments/nav_batch_20261220_142506_114970_355122/slam.yaml",
+          "file_in_archive": "smoke-20261220T142505_920379/nominal-301/runtime/slam.yaml"
+        },
+        "bridge.yaml": {
+          "source": "outputs/tower2_world_v2/experiments/nav_batch_20261220_142506_114970_355122/bridge.yaml",
+          "file_in_archive": "smoke-20261220T142505_920379/nominal-301/runtime/bridge.yaml"
+        },
+        "rf2o-nav.rviz": {
+          "source": "outputs/tower2_world_v2/experiments/nav_batch_20261220_142506_114970_355122/rf2o-nav.rviz",
+          "file_in_archive": "smoke-20261220T142505_920379/nominal-301/runtime/rf2o-nav.rviz"
+        },
+        "bounded_recovery.xml": {
+          "source": "outputs/tower2_world_v2/experiments/nav_batch_20261220_142506_114970_355122/bounded_recovery.xml",
+          "file_in_archive": "smoke-20261220T142505_920379/nominal-301/runtime/bounded_recovery.xml"
+        },
+        "record-topics.yaml": {
+          "source": "outputs/tower2_world_v2/experiments/nav_batch_20261220_142506_114970_355122/ekf-rf2o-imu3-wheel-off/record-topics.yaml",
+          "file_in_archive": "smoke-20261220T142505_920379/nominal-301/runtime/record-topics.yaml"
+        },
+        "record-qos.yaml": {
+          "source": "outputs/tower2_world_v2/experiments/nav_batch_20261220_142506_114970_355122/ekf-rf2o-imu3-wheel-off/record-qos.yaml",
+          "file_in_archive": "smoke-20261220T142505_920379/nominal-301/runtime/record-qos.yaml"
+        }
+      }
+    },
+    {
+      "trial": "smoke-20261220T142923_157964/A10-301",
+      "report": "outputs/tower2_world_v2/experiments/ky123_m1_m6/M6-R1-R9/smoke-20261220T142923_157964/A10-301/metrics.json",
+      "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261220_142923_367826_359294/ekf-rf2o-imu3-wheel-off/bag",
+      "status": "PASS",
+      "metadata": {
+        "path": "outputs/tower2_world_v2/experiments/nav_batch_20261220_142923_367826_359294/ekf-rf2o-imu3-wheel-off/bag/metadata.yaml",
+        "bytes": 19304,
+        "sha256": "9be186da17f36ac1d93569e7a9c7c3f46f1be7ccce960968bbc960533fcb041f"
+      },
+      "payload": [
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261220_142923_367826_359294/ekf-rf2o-imu3-wheel-off/bag/0_bag_2026_12_20-21_29_30.mcap",
+          "bytes": 1117991525,
+          "sha256": "d7e0b704856f5e99a8b25b3c2cd2ebb9dfe8a2928aafafa7115f3d93a00fa9f9"
+        }
+      ],
+      "duration_s": 332.239,
+      "message_count": 1833045,
+      "topic_counts": {
+        "/navigate_to_pose/_action/cancel_goal/_service_event": 0,
+        "/navigate_to_pose/_action/feedback": 32968,
+        "/imu/fusion_status": 6685,
+        "/batch/raw_scan": 1835,
+        "/pose": 230,
+        "/global_costmap/costmap": 343,
+        "/clock": 332237,
+        "/navigate_to_pose/_action/send_goal/_service_event": 12,
+        "/gazebo/ky123_pose": 6645,
+        "/tf": 13923,
+        "/batch/scan_supervisor": 6636,
+        "/imu/data_fused": 6678,
+        "/batch/localized_path": 553,
+        "/batch/nav_cmd_vel": 4906,
+        "/local_costmap/costmap": 889,
+        "/batch/route_events": 18,
+        "/wheel_states": 6645,
+        "/navigate_to_pose/_action/get_result/_service_event": 12,
+        "/batch/physical_contacts": 1326781,
+        "/imu_2/raw": 16612,
+        "/scan": 1830,
+        "/map": 168,
+        "/plan": 323,
+        "/odom_rf2o": 1836,
+        "/imu_4/raw": 16612,
+        "/cmd_vel": 6636,
+        "/nav2/baseline_map": 1,
+        "/imu_3/raw": 16612,
+        "/batch/goal": 6,
+        "/imu_1/raw": 16612,
+        "/odom": 7234,
+        "/batch/actual_path": 553,
+        "/tf_static": 2,
+        "/navigate_to_pose/_action/status": 12
+      },
+      "metrics_in_archive": "smoke-20261220T142923_157964/A10-301/metrics.json",
+      "runtime": {
+        "profile.json": {
+          "source": "outputs/tower2_world_v2/experiments/nav_batch_20261220_142923_367826_359294/profile.json",
+          "file_in_archive": "smoke-20261220T142923_157964/A10-301/runtime/profile.json"
+        },
+        "world.sdf": {
+          "source": "outputs/tower2_world_v2/experiments/nav_batch_20261220_142923_367826_359294/world.sdf",
+          "file_in_archive": "smoke-20261220T142923_157964/A10-301/runtime/world.sdf"
+        },
+        "nav.yaml": {
+          "source": "outputs/tower2_world_v2/experiments/nav_batch_20261220_142923_367826_359294/nav.yaml",
+          "file_in_archive": "smoke-20261220T142923_157964/A10-301/runtime/nav.yaml"
+        },
+        "slam.yaml": {
+          "source": "outputs/tower2_world_v2/experiments/nav_batch_20261220_142923_367826_359294/slam.yaml",
+          "file_in_archive": "smoke-20261220T142923_157964/A10-301/runtime/slam.yaml"
+        },
+        "bridge.yaml": {
+          "source": "outputs/tower2_world_v2/experiments/nav_batch_20261220_142923_367826_359294/bridge.yaml",
+          "file_in_archive": "smoke-20261220T142923_157964/A10-301/runtime/bridge.yaml"
+        },
+        "rf2o-nav.rviz": {
+          "source": "outputs/tower2_world_v2/experiments/nav_batch_20261220_142923_367826_359294/rf2o-nav.rviz",
+          "file_in_archive": "smoke-20261220T142923_157964/A10-301/runtime/rf2o-nav.rviz"
+        },
+        "bounded_recovery.xml": {
+          "source": "outputs/tower2_world_v2/experiments/nav_batch_20261220_142923_367826_359294/bounded_recovery.xml",
+          "file_in_archive": "smoke-20261220T142923_157964/A10-301/runtime/bounded_recovery.xml"
+        },
+        "record-topics.yaml": {
+          "source": "outputs/tower2_world_v2/experiments/nav_batch_20261220_142923_367826_359294/ekf-rf2o-imu3-wheel-off/record-topics.yaml",
+          "file_in_archive": "smoke-20261220T142923_157964/A10-301/runtime/record-topics.yaml"
+        },
+        "record-qos.yaml": {
+          "source": "outputs/tower2_world_v2/experiments/nav_batch_20261220_142923_367826_359294/ekf-rf2o-imu3-wheel-off/record-qos.yaml",
+          "file_in_archive": "smoke-20261220T142923_157964/A10-301/runtime/record-qos.yaml"
+        }
+      }
+    },
+    {
+      "trial": "smoke-20261220T143107_273898/A10-301",
+      "report": "outputs/tower2_world_v2/experiments/ky123_m1_m6/M6-R1-R9/smoke-20261220T143107_273898/A10-301/metrics.json",
+      "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261220_143107_478046_362108/ekf-rf2o-imu3-wheel-off/bag",
+      "status": "PASS",
+      "metadata": {
+        "path": "outputs/tower2_world_v2/experiments/nav_batch_20261220_143107_478046_362108/ekf-rf2o-imu3-wheel-off/bag/metadata.yaml",
+        "bytes": 28545,
+        "sha256": "de2503f15862545ab60e5f61abc4da163b7569cf067170e1915553c49189ca21"
+      },
+      "payload": [
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261220_143107_478046_362108/ekf-rf2o-imu3-wheel-off/bag/0_bag_2026_12_20-21_31_14.mcap",
+          "bytes": 1111730480,
+          "sha256": "9af871c67e927449a21fd49b5187c723d22c3dc3d4e18df45a7065b1de431474"
+        }
+      ],
+      "duration_s": 330.351,
+      "message_count": 1822454,
+      "topic_counts": {
+        "/navigate_to_pose/_action/cancel_goal/_service_event": 0,
+        "/navigate_to_pose/_action/feedback": 32720,
+        "/navigate_to_pose/_action/get_result/_service_event": 11,
+        "/batch/raw_scan": 1825,
+        "/imu/fusion_status": 6629,
+        "/pose": 232,
+        "/global_costmap/costmap": 341,
+        "/clock": 330352,
+        "/navigate_to_pose/_action/send_goal/_service_event": 10,
+        "/gazebo/ky123_pose": 6607,
+        "/tf": 13457,
+        "/batch/scan_supervisor": 6607,
+        "/imu/data_fused": 6629,
+        "/batch/localized_path": 551,
+        "/batch/nav_cmd_vel": 4890,
+        "/local_costmap/costmap": 886,
+        "/batch/route_events": 18,
+        "/wheel_states": 6607,
+        "/navigate_to_pose/_action/status": 12,
+        "/tf_static": 2,
+        "/batch/physical_contacts": 1319870,
+        "/imu_2/raw": 16517,
+        "/scan": 1825,
+        "/odom_rf2o": 1825,
+        "/imu_4/raw": 16517,
+        "/cmd_vel": 6607,
+        "/nav2/baseline_map": 1,
+        "/imu_3/raw": 16517,
+        "/batch/goal": 6,
+        "/imu_1/raw": 16517,
+        "/odom": 6827,
+        "/batch/actual_path": 551,
+        "/plan": 321,
+        "/map": 167
+      },
+      "metrics_in_archive": "smoke-20261220T143107_273898/A10-301/metrics.json",
+      "runtime": {
+        "profile.json": {
+          "source": "outputs/tower2_world_v2/experiments/nav_batch_20261220_143107_478046_362108/profile.json",
+          "file_in_archive": "smoke-20261220T143107_273898/A10-301/runtime/profile.json"
+        },
+        "world.sdf": {
+          "source": "outputs/tower2_world_v2/experiments/nav_batch_20261220_143107_478046_362108/world.sdf",
+          "file_in_archive": "smoke-20261220T143107_273898/A10-301/runtime/world.sdf"
+        },
+        "nav.yaml": {
+          "source": "outputs/tower2_world_v2/experiments/nav_batch_20261220_143107_478046_362108/nav.yaml",
+          "file_in_archive": "smoke-20261220T143107_273898/A10-301/runtime/nav.yaml"
+        },
+        "slam.yaml": {
+          "source": "outputs/tower2_world_v2/experiments/nav_batch_20261220_143107_478046_362108/slam.yaml",
+          "file_in_archive": "smoke-20261220T143107_273898/A10-301/runtime/slam.yaml"
+        },
+        "bridge.yaml": {
+          "source": "outputs/tower2_world_v2/experiments/nav_batch_20261220_143107_478046_362108/bridge.yaml",
+          "file_in_archive": "smoke-20261220T143107_273898/A10-301/runtime/bridge.yaml"
+        },
+        "rf2o-nav.rviz": {
+          "source": "outputs/tower2_world_v2/experiments/nav_batch_20261220_143107_478046_362108/rf2o-nav.rviz",
+          "file_in_archive": "smoke-20261220T143107_273898/A10-301/runtime/rf2o-nav.rviz"
+        },
+        "bounded_recovery.xml": {
+          "source": "outputs/tower2_world_v2/experiments/nav_batch_20261220_143107_478046_362108/bounded_recovery.xml",
+          "file_in_archive": "smoke-20261220T143107_273898/A10-301/runtime/bounded_recovery.xml"
+        },
+        "record-topics.yaml": {
+          "source": "outputs/tower2_world_v2/experiments/nav_batch_20261220_143107_478046_362108/ekf-rf2o-imu3-wheel-off/record-topics.yaml",
+          "file_in_archive": "smoke-20261220T143107_273898/A10-301/runtime/record-topics.yaml"
+        },
+        "record-qos.yaml": {
+          "source": "outputs/tower2_world_v2/experiments/nav_batch_20261220_143107_478046_362108/ekf-rf2o-imu3-wheel-off/record-qos.yaml",
+          "file_in_archive": "smoke-20261220T143107_273898/A10-301/runtime/record-qos.yaml"
+        }
+      }
+    }
+  ]
+}

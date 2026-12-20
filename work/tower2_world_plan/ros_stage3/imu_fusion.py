@@ -51,6 +51,8 @@ class ImuFusion(Node):
         self.rf2o_trial = rf2o_trial
         self.recorded_fusion = None
         self.first_world_pose = None
+        self.recovery_events = []
+        self.route_events = []
         self.map_cells = None
         self.map_revision = 0
         self.bag_info = None
@@ -109,6 +111,8 @@ class ImuFusion(Node):
                     self.create_subscription(PathMsg, f"/batch/{name}_path",
                                              lambda msg, label=name: self.receive_nav_path(label, msg), 10)
                 self.create_subscription(String, "/batch/scan_supervisor", self.receive_supervisor, 10)
+                self.create_subscription(String, "/batch/recovery_events", self.receive_recovery_event, 10)
+                self.create_subscription(String, "/batch/route_events", self.receive_route_event, 10)
                 for kind, topic, callback in (
                     (TFMessage, "/gazebo/ky123_pose", self.receive_world_pose),
                     (Odometry, "/odom_rf2o", self.receive_rf2o),
@@ -265,21 +269,48 @@ class ImuFusion(Node):
     def receive_supervisor(self, msg):
         self.store_reading("scan_supervisor", json.loads(msg.data))
 
+    def receive_recovery_event(self, msg):
+        event = json.loads(msg.data)
+        with self.lock:
+            if self.recovery_events and event["stamp_ns"] < self.recovery_events[-1]["stamp_ns"]:
+                self.recovery_events.clear()
+            self.recovery_events.append(event)
+            self.recovery_events = self.recovery_events[-20:]
+
+    def receive_route_event(self, msg):
+        event = json.loads(msg.data)
+        with self.lock:
+            if self.route_events and event["stamp_ns"] < self.route_events[-1]["stamp_ns"]:
+                self.route_events.clear()
+            self.route_events.append(event)
+            self.route_events = self.route_events[-24:]
+
     def replay_nav_batch(self, batch, profile, metrics):
         clock_s = self.get_clock().now().nanoseconds / 1e9
         with self.lock:
             received = {name: value for name, (_, value) in self.telemetry.items()}
             initial = self.first_world_pose
+            recovery_events = list(self.recovery_events)
+            route_events = list(self.route_events)
             samples = self.samples.copy()
             fusion = self.recorded_fusion
         world_pose = received.get("world_pose")
         origin = profile["world_map_origin"]
         goal_world = from_local_pose(dict(zip(("x", "y", "yaw"), batch["goal"])), origin)
+        recovery_target = (profile.get("recovery_trial") or {}).get("goal")
+        recovery_goal = dict(zip(("x", "y", "yaw"), recovery_target)) if recovery_target else None
         initial_origin = [initial[key] for key in ("x", "y", "yaw")] if initial else None
         scan = received.get("scan")
         raw_scan = received.get("raw_scan")
         batch["monitor"] = {
             "scenario": profile.get("scenario"), "spawn": profile.get("spawn"),
+            "milestone": profile.get("milestone"), "recovery_events": recovery_events,
+            "route_events": route_events,
+            "route_obstacles": [{"name": name, "pose": to_local_pose({"x": x, "y": y, "yaw": 0}, origin),
+                                 "width": w, "depth": d}
+                                for name,x,y,w,d,_ in profile.get("obstacles", [])],
+            "route_checkpoints": [{"name": name, "pose": to_local_pose({"x": x, "y": y, "yaw": yaw}, origin)}
+                                  for name,x,y,yaw in (profile.get("route_trial") or {}).get("checkpoints", [])],
             "map_baseline": Path(profile["map_base"]).name,
             "obstacles": profile.get("obstacles", []), "fault_config": profile.get("supervisor"),
             "m5_comparison": profile.get("m5_comparison"), "metrics": metrics,
@@ -304,6 +335,8 @@ class ImuFusion(Node):
             "map_pose": to_local_pose(world_pose, origin) if world_pose else None,
             "relative_pose": to_local_pose(world_pose, initial_origin) if world_pose and initial_origin else None,
             "goal_world": goal_world,
+            "recovery_goal": recovery_goal,
+            "recovery_goal_world": from_local_pose(recovery_goal, origin) if recovery_goal else None,
             "goal_relative": to_local_pose(goal_world, initial_origin) if initial_origin else None,
             "recorded_goal": received.get("goal"), "plan": received.get("plan"),
             "action": received.get("action_status", {}).get("code"), "feedback": received.get("feedback"),

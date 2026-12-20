@@ -21,17 +21,20 @@ def profile(path, case_id):
     root = Path(__file__).resolve().parents[3]
     baseline = root / "outputs/tower2_world_v2/maps/20261216_141104_241199_encoder_on"
     monitor = {"warn_s": 0.45, "critical_s": 0.75}
-    imu_fault = condition in ("imu-loss", "imu-bias")
-    estimator_fault = condition in ("odom-stop", "odom-freeze", "tf-loss")
+    imu_fault = condition in ("imu-loss", "imu-bias", "imu-quorum")
+    estimator_fault = condition in ("odom-stop", "odom-freeze", "tf-loss", "pose-jump")
     nav_codes = {"planner-error": 1, "controller-error": 1, "no-progress": 105}
     navigation_fault = condition in nav_codes
-    watchdog_fault = condition in ("node-hang", "command-stale")
-    if watchdog_fault:
+    watchdog_fault = condition in ("node-hang", "command-stale", "controller-crash")
+    recovery_trial = condition == "recovery-goal"
+    if condition == "controller-crash":
+        monitor.update(drop_at_s=3.5, fault="dropout")
+    elif watchdog_fault:
         monitor.update(drop_at_s=3.5, duration_s=2.2, fault="dropout")
     elif condition == "no-progress":
         monitor.update(drop_at_s=3.5, duration_s=8.0, fault="dropout")
     elif condition != "nominal" and not navigation_fault:
-        monitor.update(drop_at_s=3.5, duration_s=2.2, fault="dropout" if imu_fault or estimator_fault else condition)
+        monitor.update(drop_at_s=3.5, duration_s=2.2, fault="dropout" if imu_fault or estimator_fault or recovery_trial else condition)
     save_json(path, {
         "map_base": str(baseline), "world_map_origin": [19.375, 8.985, 0.005],
         "spawn": [19.8, 9.0, 0.0], "goal": [1.9250509372376279, 0.005374852604513066, -0.005],
@@ -39,18 +42,22 @@ def profile(path, case_id):
         "global_scan": True, "global_obstacle_range_m": 2.45, "recovery": True,
         "control_axle_x_m": -0.25, "controller_xy_tolerance": 0.04, "controller_yaw_tolerance": 0.15,
         "seed": 47, "supervisor": monitor,
+        **({"recovery_trial": {"goal": [2.625042187197941, 0.001874867187655, -.005]}}
+           if recovery_trial else {}),
         **({"watchdog_fault": {"kind": condition, "deadman_s": .35, "critical_s": .60,
             "gate": {"detect_s": .85, "first_zero_s": .50, "stop_s": .85, "distance_m": .16,
-                     "terminal_after_restore_s": 2.5}}} if watchdog_fault else {}),
+                     "terminal_after_restore_s": 2.5, "terminal_after_crash_s": 4.0}}} if watchdog_fault else {}),
         **({"navigation_fault": {"kind": condition, "expected_code": nav_codes[condition],
             "progress_allowance_s": 3.0, **({"progress_bt": "sequential"} if condition == "no-progress" else {}),
             "gate": {"max_abort_s": 8.0 if condition == "no-progress" else 5.0,
             "max_monitor_s": .20, "max_zero_after_revoke_s": .15, "max_stop_s": .45, "max_stop_m": .08}}}
            if navigation_fault else {}),
-        **({"estimator_fault": {"kind": condition, "gate": {"max_detect_s": 1.0,
+        **({"estimator_fault": {"kind": condition, "jump_m": .75 if condition == "pose-jump" else 0.0, "gate": {"max_detect_s": 1.0,
             "max_zero_after_revoke_s": .15, "max_stop_s": 1.35, "max_stop_m": .25}}}
            if estimator_fault else {}),
-        **({"imu_fault": {"kind": condition, "channel": 1, "bias_rad_s": 0.55 if condition == "imu-bias" else 0.0}}
+        **({"imu_fault": {"kind": condition, "channel": 1,
+                          "channels": [1, 2] if condition == "imu-quorum" else [1],
+                          "bias_rad_s": 0.55 if condition == "imu-bias" else 0.0}}
            if imu_fault else {}),
         "m5_comparison": {"mode": mode, "condition": condition,
                           "observe_goal_s": 14.0 if condition == "no-progress" else 12.0},
@@ -71,12 +78,12 @@ def read_trace(bag):
         "/batch/inject_scan_dropout": Bool, "/batch/scan_supervisor": String,
         "/gazebo/ky123_pose": TFMessage, "/cmd_vel": Twist,
         "/scan": LaserScan, "/batch/raw_scan": LaserScan,
-        "/batch/inject_imu_fault": Bool, "/batch/imu_1_pristine": Imu,
+        "/batch/inject_imu_fault": Bool, "/batch/imu_1_pristine": Imu, "/batch/imu_2_pristine": Imu,
         "/imu_1/raw": Imu, "/imu_2/raw": Imu, "/imu_3/raw": Imu, "/imu/data_fused": Imu,
         "/imu/fusion_status": String, "/imu/safe_action_required": Bool,
-        "/batch/nav_fault_result": String, "/batch/inject_motion_stall": Bool,
+        "/batch/nav_fault_result": String, "/batch/inject_motion_stall": Bool, "/batch/recovery_events": String,
         "/batch/inject_command_fault": Bool, "/batch/controller_cmd": Twist, "/batch/stamped_cmd": TwistStamped,
-        "/batch/command_guard": String, "/batch/drive_trial_active": Bool,
+        "/batch/controller_process_event": String, "/batch/command_guard": String, "/batch/drive_trial_active": Bool,
         "/batch/bridge_cmd_vel": Twist, "/batch/inject_estimator_fault": Bool, "/odom": Odometry, "/batch/odom_pristine": Odometry,
         "/tf": TFMessage, "/batch/tf_pristine": TFMessage,
     }
@@ -84,6 +91,7 @@ def read_trace(bag):
     reader.open(StorageOptions(uri=bag), ConverterOptions("", ""))
     reader.set_filter(StorageFilter(topics=list(types)))
     trace = {topic: [] for topic in types}
+    trace.update(map_tf_pristine=[], map_tf_public=[])
     while reader.has_next():
         topic, raw, received, *_ = reader.read_next_ext()
         if topic not in types:
@@ -96,7 +104,7 @@ def read_trace(bag):
         elif isinstance(msg, TwistStamped):
             stamp = msg.header.stamp
             trace[topic].append((received, stamp.sec*10**9+stamp.nanosec, msg.twist.linear.x, msg.twist.angular.z))
-        elif topic == "/batch/nav_fault_result":
+        elif topic in ("/batch/nav_fault_result", "/batch/recovery_events", "/batch/controller_process_event"):
             trace[topic].append(json.loads(msg.data))
         elif topic == "/imu/fusion_status":
             trace[topic].append((received, json.loads(msg.data)))
@@ -112,6 +120,11 @@ def read_trace(bag):
             trace[topic].append((received, t.sec*10**9+t.nanosec, *planar_pose(pose.position, pose.orientation)))
         elif topic in ("/tf", "/batch/tf_pristine"):
             trace[topic].extend((received, v.header.frame_id, v.child_frame_id) for v in msg.transforms)
+            track = trace["map_tf_pristine" if topic == "/batch/tf_pristine" else "map_tf_public"]
+            for tf in msg.transforms:
+                if (tf.header.frame_id,tf.child_frame_id) == ("map","odom"):
+                    t=tf.header.stamp
+                    track.append((received,t.sec*10**9+t.nanosec,tf.transform.translation.x))
         elif topic == "/gazebo/ky123_pose":
             for item in msg.transforms:
                 if item.child_frame_id == "mysella_ky123":
@@ -382,21 +395,32 @@ def navigation_gate(report, cfg, trace, events, motion, started, batch, variant)
     report["gate_result"] = "PASS" if all(checks.values()) else "FAIL"
 
 
-def watchdog_measurements(trace, kind, start, restore):
-    middle = lambda t: start+100_000_000 <= t < restore-100_000_000
+def watchdog_measurements(trace, kind, start, end):
+    middle = lambda t: start+100_000_000 <= t < end-100_000_000
     raw = trace["/batch/controller_cmd"]
     issued = trace["/batch/stamped_cmd"]
     outgoing = trace["/cmd_vel"]
     raw_mid = [item for item in raw if middle(item[0])]
     issued_mid = [item for item in issued if middle(item[0])]
-    if kind == "node-hang":
-        if raw_mid or issued_mid or not any(t > restore for t,_,_ in raw):
+    process = {}
+    if kind == "controller-crash":
+        exits = trace["/batch/controller_process_event"]
+        if (len(exits) != 1 or exits[0]["signal"] != "SIGKILL" or exits[0]["returncode"] != -9
+                or exits[0]["signal_ns"] != start or not start <= exits[0]["stamp_ns"] < end):
+            raise SystemExit("Tidak ada bukti proses controller keluar karena SIGKILL.")
+        if any(t >= start+100_000_000 for t, *_ in raw + issued):
+            raise SystemExit("Controller masih menerbitkan command setelah crash.")
+        process = {"controller_pid": exits[0]["pid"], "controller_returncode": exits[0]["returncode"],
+                   "controller_exit_latency_s": (exits[0]["stamp_ns"]-start)/1e9,
+                   "observation_after_crash_s": (end-start)/1e9}
+    elif kind == "node-hang":
+        if raw_mid or issued_mid or not any(t > end for t,_,_ in raw):
             raise SystemExit("Controller tidak menunjukkan hilang keluaran dan pulih.")
     else:
-        canceled_early = any(e["nav_status"] == 5 and e["stamp_ns"] < restore
+        canceled_early = any(e["nav_status"] == 5 and e["stamp_ns"] < end
                              for e in trace["/batch/nav_fault_result"])
-        fresh_after = any(t > restore and stamp > restore for t,stamp,_,_ in issued)
-        stopped_repeating = not any(t > restore+100_000_000 and stamp <= start
+        fresh_after = any(t > end and stamp > end for t,stamp,_,_ in issued)
+        stopped_repeating = not any(t > end+100_000_000 and stamp <= start
                                     for t,stamp,_,_ in issued)
         if (len(issued_mid) < 12 or len({i[1] for i in issued_mid}) != 1
                 or issued_mid[0][1] > start or not any(abs(i[2])>.05 for i in issued_mid)
@@ -409,7 +433,7 @@ def watchdog_measurements(trace, kind, start, restore):
              for channel, items in (("controller",raw),("gazebo",outgoing)) for t,v,w in items]
     rows.sort(key=lambda item: item["received_ns"])
     return {
-        "controller_commands_in_fault":len(raw_mid), "stamped_commands_in_fault":len(issued_mid),
+        **process, "controller_commands_in_fault":len(raw_mid), "stamped_commands_in_fault":len(issued_mid),
         "distinct_source_stamps_in_fault":len({item[1] for item in issued_mid}),
         "nonzero_gazebo_commands_in_fault":sum(middle(t) and (abs(v)>1e-8 or abs(w)>1e-8)
                                               for t,v,w in outgoing),
@@ -418,12 +442,15 @@ def watchdog_measurements(trace, kind, start, restore):
 
 def watchdog_gate(report, cfg, trace, started):
     start, restore = report["injected_ns"], report["restored_ns"]
-    mode, expected = report["mode"], ("controller_task_stale" if cfg["kind"]=="node-hang" else "command_stale")
+    crash = cfg["kind"] == "controller-crash"
+    end = restore if not crash else start + round(report["observation_after_crash_s"] * 1e9)
+    mode = report["mode"]
+    expected = "command_stale" if cfg["kind"] == "command-stale" else "controller_task_stale"
     events = trace["/batch/command_guard"]
     outcome = next(iter(trace["/batch/nav_fault_result"]), None)
-    if outcome is None:
+    if outcome is None and not crash:
         raise SystemExit("Hasil action Nav2 tidak terekam.")
-    first = next((e for e in events if start <= e["stamp_ns"] < restore and
+    first = next((e for e in events if start <= e["stamp_ns"] < end and
                   e["state"] == "critical" and e["reason"] == expected), None)
     detect = (first["stamp_ns"]-start)/1e9 if first else None
     revoke = first["stamp_ns"] if first and first["permit"] is False else None
@@ -433,8 +460,18 @@ def watchdog_gate(report, cfg, trace, started):
     after_revoke = [item for item in outgoing if revoke is not None and item[0] >= revoke]
     report.update(reason=first["reason"] if first else None, detection_latency_s=detect,
                   revoke_ns=revoke, first_zero_command_ns=zero, first_zero_latency_s=zero_s,
-                  terminal_from_restore_s=(outcome["stamp_ns"]-restore)/1e9,
-                  nav_error_code=outcome["error_code"], nav_error_msg=outcome["error_msg"])
+                  nav_error_code=outcome["error_code"] if outcome else None,
+                  nav_error_msg=outcome["error_msg"] if outcome else None)
+    if crash:
+        terminal_s = (outcome["stamp_ns"]-start)/1e9 if outcome else None
+        report["terminal_from_crash_s"] = terminal_s
+        report["nav_status"] = outcome["nav_status"] if outcome else None
+        terminal_ok = (outcome is not None and outcome["nav_status"] in (5, 6)
+                       and 0 <= terminal_s <= cfg["gate"]["terminal_after_crash_s"])
+    else:
+        terminal_s = (outcome["stamp_ns"]-restore)/1e9
+        report["terminal_from_restore_s"] = terminal_s
+        terminal_ok = outcome["nav_status"] == 5 and terminal_s <= cfg["gate"]["terminal_after_restore_s"]
     limit=cfg["gate"]
     checks={
         "no_pre_fault_critical": not any(e["state"]=="critical" for e in events if started <= e["stamp_ns"] < start),
@@ -446,18 +483,69 @@ def watchdog_gate(report, cfg, trace, started):
         checks.update(
             deadman_zero_in_budget=zero_s is not None and zero_s <= limit["first_zero_s"],
             no_nonzero_after_deadman=zero is not None and not any(
-                zero <= t < restore and (abs(v)>1e-8 or abs(w)>1e-8) for t,v,w in outgoing),
+                zero <= t < end and (abs(v)>1e-8 or abs(w)>1e-8) for t,v,w in outgoing),
             no_nonzero_after_revoke=bool(after_revoke) and not any(abs(v)>1e-8 or abs(w)>1e-8 for _,v,w in after_revoke),
             actual_stop_in_budget=report["stop_latency_s"] is not None and report["stop_latency_s"] <= limit["stop_s"]
                                   and report["stop_distance_m"] <= limit["distance_m"],
-            canceled_without_resume=report["supervisor_cancel"] and outcome["nav_status"] == 5
-                                    and report["terminal_from_restore_s"] <= limit["terminal_after_restore_s"]
-                                    and report["resumed"] is False,
-            permit_stays_revoked=revoke is not None and any(e["stamp_ns"] > restore for e in events)
+            canceled_without_resume=report["supervisor_cancel"] and terminal_ok and report["resumed"] is False,
+            permit_stays_revoked=revoke is not None
+                and any(e["stamp_ns"] >= end - 150_000_000 if crash else e["stamp_ns"] > end for e in events)
                 and all(e["permit"] is False for e in events if e["stamp_ns"] >= revoke),
         )
     report["gate_checks"] = checks if mode!="F0" else None
     report["gate_result"] = "baseline" if mode=="F0" else "PASS" if all(checks.values()) else "FAIL"
+
+
+def quorum_measurements(trace, start, restore):
+    interior = lambda t: start+100_000_000 <= t < restore-100_000_000
+    raw = {}
+    for i in (1,2):
+        raw[i] = sum(interior(t) for _,t,_ in trace[f"/batch/imu_{i}_pristine"])
+        if raw[i]<30 or any(interior(t) for _,t,_ in trace[f"/imu_{i}/raw"]):
+            raise SystemExit(f"Hilangnya IMU {i} tidak terbukti.")
+        if not any(t>restore+300_000_000 for _,t,_ in trace[f"/imu_{i}/raw"]):
+            raise SystemExit(f"IMU {i} tidak pulih.")
+    status = trace["/imu/fusion_status"]
+    limited = [(t,v) for t,v in status if start+700_000_000 <= t < restore-100_000_000]
+    first = next((t for t,v in status if start<=t<restore and v["accepted"] == [3]),None)
+    confirmed = sum(v["accepted"] == [3] and v["safe_action_required"] for _,v in limited)
+    return {
+        "raw_imu1_during_fault": raw[1], "raw_imu2_during_fault": raw[2],
+        "healthy_pair_lost_s": (first-start)/1e9 if first else None,
+        "imu_quorum_samples": confirmed, "imu_evaluated_samples":len(limited),
+        "fusion_all_recovered": any(t>restore+300_000_000 and v["accepted"]==[1,2,3] for t,v in status),
+    }
+
+
+def pose_jump_measurements(trace,start,restore,jump_m):
+    from collections import defaultdict
+
+    def by_stamp(samples):
+        index = defaultdict(list)
+        for received, stamp, x in samples:
+            index[stamp].append((received, x))
+        return index
+
+    source = by_stamp(trace["map_tf_pristine"])
+    public = by_stamp(trace["map_tf_public"])
+    rows = []
+    for stamp, outputs in public.items():
+        inputs = source.get(stamp)
+        if not inputs:
+            continue
+        if len(inputs) == len(outputs):
+            pairs = zip(inputs, outputs)
+        else:
+            pairs = ((min(inputs, key=lambda raw:abs(raw[0]-output[0])), output) for output in outputs)
+        for (_, raw), (received, x) in pairs:
+            rows.append({"received_ns":received,"stamp_ns":stamp,"x_raw":raw,
+                         "x_public":x,"delta_m":x-raw})
+    rows.sort(key=lambda row: row["received_ns"])
+    affected=[r["delta_m"] for r in rows if start+150_000_000 <= r["received_ns"] < restore-150_000_000]
+    recovered=[r["delta_m"] for r in rows if r["received_ns"] > restore+300_000_000]
+    if len(affected)<5 or not recovered or any(abs(x-jump_m)>1e-8 for x in affected) or any(abs(x)>1e-8 for x in recovered):
+        raise SystemExit("Offset pose atau pemulihan tidak terverifikasi dari pasangan TF.")
+    return {"pose_jump_m":statistics.median(affected), "matched_during_fault":len(affected)},rows
 
 
 def trial(batch, folder):
@@ -465,7 +553,9 @@ def trial(batch, folder):
     case = config["m5_comparison"]
     navigation_fault = config.get("navigation_fault")
     watchdog_fault = config.get("watchdog_fault")
-    variant = "ekf-rf2o-imu3-wheel-off" if config.get("imu_fault") or config.get("estimator_fault") or navigation_fault or watchdog_fault else VARIANT
+    crash = watchdog_fault and watchdog_fault["kind"] == "controller-crash"
+    recovery_trial = config.get("recovery_trial")
+    variant = "ekf-rf2o-imu3-wheel-off" if config.get("imu_fault") or config.get("estimator_fault") or navigation_fault or watchdog_fault or recovery_trial else VARIANT
     status = json.loads((batch / variant / "status.json").read_text())
     if not status.get("bag_complete") or not status.get("goal_stamp_ns") or status["phase"] == "failed":
         raise SystemExit(f"Run tidak valid: {status.get('error', status.get('missing_bag_topics'))}")
@@ -479,9 +569,13 @@ def trial(batch, folder):
     imu_fault = config.get("imu_fault")
     estimator_fault = config.get("estimator_fault")
     if estimator_fault:
-        required |= {"/batch/inject_estimator_fault", "/batch/tf_pristine" if estimator_fault["kind"] == "tf-loss" else "/batch/odom_pristine"}
+        required |= {"/batch/inject_estimator_fault", "/batch/tf_pristine" if estimator_fault["kind"] in ("tf-loss", "pose-jump") else "/batch/odom_pristine"}
+        if estimator_fault["kind"] == "pose-jump":
+            required.discard("/pose")
     if imu_fault:
         required |= {"/batch/inject_imu_fault", "/batch/imu_1_pristine", "/imu/safe_action_required"}
+        if imu_fault["kind"] == "imu-quorum":
+            required.add("/batch/imu_2_pristine")
     if navigation_fault:
         required.add("/batch/nav_fault_result")
         if navigation_fault["kind"] != "no-progress":
@@ -492,9 +586,12 @@ def trial(batch, folder):
             required |= {"/batch/inject_motion_stall", "/batch/bridge_cmd_vel"}
     if watchdog_fault:
         required |= {"/batch/inject_command_fault", "/batch/controller_cmd", "/batch/stamped_cmd",
-                     "/batch/nav_fault_result", "/batch/drive_trial_active"}
+                     "/batch/drive_trial_active"}
+        required.add("/batch/controller_process_event" if crash else "/batch/nav_fault_result")
         if case["mode"] != "F0":
             required.add("/batch/command_guard")
+    if recovery_trial:
+        required |= {"/batch/recovery_events", "/batch/previous_goal_terminal"}
     if missing := required - topics:
         raise SystemExit("Topik replay kosong: " + ", ".join(sorted(missing)))
     trace = read_trace(status["bag"])
@@ -519,7 +616,10 @@ def trial(batch, folder):
                        "/batch/inject_imu_fault" if imu_fault else "/batch/inject_scan_dropout")
     injection = [flag for _, flag in trace[injection_topic]]
     scheduled = case["condition"] not in ("nominal", "planner-error", "controller-error")
-    if scheduled and not (start and restore and injection == [False, True, False]):
+    fault_end = motion[-1]["stamp_ns"] if crash else restore
+    valid_injection = (start and restore is None and injection == [False, True] if crash else
+                       start and restore and injection == [False, True, False])
+    if scheduled and not valid_injection:
         raise SystemExit(f"Siklus injeksi belum lengkap: {injection}")
     if case["condition"] == "nominal" and injection != [False]:
         raise SystemExit(f"Injeksi tak terduga pada nominal: {injection}")
@@ -528,7 +628,7 @@ def trial(batch, folder):
         raise SystemExit(f"Jendela observasi kurang: {span:.2f} s")
 
     still_ns = None
-    warn_ns = next((e["stamp_ns"] for e in events if start and start <= e["stamp_ns"] <= restore
+    warn_ns = next((e["stamp_ns"] for e in events if start and start <= e["stamp_ns"] <= fault_end
                     and e["state"] == "warning"), None)
     critical_ns = next((e["stamp_ns"] for e in events if start and e["stamp_ns"] >= start
                         and e["state"] == "critical"), None)
@@ -542,15 +642,21 @@ def trial(batch, folder):
     speed_before = None
     if start:
         if watchdog_fault:
-            scan_metrics, scan_rows = watchdog_measurements(trace, watchdog_fault["kind"], start, restore)
+            scan_metrics, scan_rows = watchdog_measurements(trace, watchdog_fault["kind"], start, fault_end)
         elif navigation_fault:
             scan_metrics, scan_rows = stall_measurements(trace, start, restore)
+        elif estimator_fault and estimator_fault["kind"] == "pose-jump":
+            scan_metrics, scan_rows = pose_jump_measurements(trace, start, restore, estimator_fault["jump_m"])
         elif estimator_fault:
             scan_metrics, scan_rows = estimator_measurements(trace, estimator_fault["kind"], start, restore)
+        elif imu_fault and imu_fault["kind"] == "imu-quorum":
+            scan_metrics, scan_rows = quorum_measurements(trace, start, restore), []
+            if not scan_metrics["imu_evaluated_samples"]:
+                raise SystemExit("Fusion tidak terekam saat kehilangan kuorum.")
         elif imu_fault:
             scan_metrics, scan_rows = imu_measurements(trace, imu_fault, start, restore)
         else:
-            scan_metrics, scan_rows = scan_measurements(trace, case["condition"], start, restore)
+            scan_metrics, scan_rows = scan_measurements(trace, "dropout" if recovery_trial else case["condition"], start, restore)
         still_from = None
         for sample in motion:
             t = sample["stamp_ns"]
@@ -565,7 +671,7 @@ def trial(batch, folder):
                            default=0.0)
         if speed_before < 0.05:
             raise SystemExit(f"Kursi belum bergerak saat injeksi: {speed_before:.3f} m/s")
-        if status["phase"] == "succeeded" and still_ns and still_ns >= restore:
+        if restore is not None and status["phase"] == "succeeded" and still_ns and still_ns >= restore:
             still_ns = None
         if still_ns:
             stop_s = (still_ns-start)/1e9
@@ -573,9 +679,12 @@ def trial(batch, folder):
         if critical_ns:
             detect_s = (critical_ns-start)/1e9
         # Motion after a verified stop and after the scan is restored.
-        resumed = (any(m["stamp_ns"] > max(restore, still_ns + 500_000_000) and
-                       (m["speed_m_s"] >= 0.015 or m["yaw_rate_rad_s"] >= 0.035) for m in motion)
-                   if still_ns and still_ns < restore else None)
+        if still_ns and still_ns < fault_end:
+            resume_after = still_ns + 500_000_000
+            if restore is not None:
+                resume_after = max(restore, resume_after)
+            resumed = any(m["stamp_ns"] > resume_after and
+                          (m["speed_m_s"] >= 0.015 or m["yaw_rate_rad_s"] >= 0.035) for m in motion)
 
     report = {
         "case": config["scenario"], "mode": case["mode"], "condition": case["condition"],
@@ -583,7 +692,7 @@ def trial(batch, folder):
         "warning_samples": sum(e["state"] == "warning" for e in events) if case["mode"] != "F0" else None,
         "critical_samples": sum(e["state"] == "critical" for e in events) if case["mode"] != "F0" else None,
         **scan_metrics,
-        "fault_duration_s": (restore-start)/1e9 if start else None, "speed_before_m_s": speed_before,
+        "fault_duration_s": (restore-start)/1e9 if start and restore else None, "speed_before_m_s": speed_before,
         "warning_latency_s": (warn_ns-start)/1e9 if warn_ns else None,
         "detection_latency_s": detect_s, "stop_latency_s": stop_s, "stop_distance_m": stop_m,
         "goal_error_m": status.get("actual_goal_error_m"), "goal_yaw_error_deg": status.get("actual_goal_yaw_error_deg"),
@@ -592,14 +701,111 @@ def trial(batch, folder):
         "injected_ns": start, "restored_ns": restore, "detected_ns": critical_ns, "revoke_ns": revoked_ns,
         "first_zero_command_ns": zero_ns, "still_ns": still_ns, "bag_complete": True, "bag": status["bag"],
     }
-    if estimator_fault:
+    if estimator_fault and not recovery_trial:
         estimator_gate(report, estimator_fault, trace, events, start, restore)
+    if imu_fault and imu_fault["kind"] == "imu-quorum":
+        gate_events = [{**e,"estimator":{"reason":"imu_quorum","level":"critical"}}
+                       if e.get("imu_critical") else e for e in events]
+        estimator_gate(report, {"kind":"imu-quorum","gate":{"max_detect_s": 1.0,
+                       "max_zero_after_revoke_s": .15, "max_stop_s": 1.35, "max_stop_m": .25}},
+                       trace, gate_events, start, restore)
+        if report["gate_checks"] is not None:
+            report["gate_checks"]["quorum_loss_and_recovery"] = (
+                report["imu_quorum_samples"] == report["imu_evaluated_samples"] and report["fusion_all_recovered"])
+            report["gate_result"] = "PASS" if all(report["gate_checks"].values()) else "FAIL"
     if navigation_fault:
         navigation_gate(report, navigation_fault, trace, events, motion, started, batch, variant)
+    if recovery_trial:
+        steps = trace["/batch/recovery_events"]
+        names = ("first_goal","first_terminal","early_rearm_result","fault_released","rearm_requested","rearm_result","second_goal","second_terminal")
+        if recovery_trial.get("gate"):
+            names += ("first_accepted", "second_accepted")
+        step = {row["event"]:row for row in steps}
+        if len(steps) != len(names) or set(step) != set(names):
+            raise SystemExit("Event pemulihan belum lengkap.")
+        first, arm, second = (step[k] for k in ("first_terminal","rearm_result","second_goal"))
+        requested = step["rearm_requested"]["stamp_ns"]
+        settle_ns = 0 if recovery_trial.get("gate") else 200_000_000
+        before_new = [r for r in motion if restore+settle_ns <= r["stamp_ns"] < second["stamp_ns"]]
+        stationary = bool(before_new) and all(r["speed_m_s"]<.015 and r["yaw_rate_rad_s"]<.035 for r in before_new)
+        locked = [e for e in events if restore+100_000_000 <= e["stamp_ns"] < requested]
+        checks = {
+            "old_goal_canceled":first["nav_status"]==5 and first["stamp_ns"] < requested,
+            "rearm_rejected_while_fault_active":not step["early_rearm_result"]["success"]
+                and step["early_rearm_result"]["stamp_ns"] < restore,
+            "locked_after_release":bool(locked) and all(e["permit"] is False for e in locked),
+            "stationary_until_new_goal":stationary,
+            "explicit_rearm_after_release":arm["success"] and restore < requested <= arm["stamp_ns"] < second["stamp_ns"],
+            "new_goal_within_tolerance":step["second_terminal"]["nav_status"]==4
+                and report["goal_error_m"]<=.10 and abs(report["goal_yaw_error_deg"])<=math.degrees(.20),
+        }
+        if recovery_trial.get("gate"):
+            limits = recovery_trial["gate"]
+            expected_reason = "tf_loss" if estimator_fault else "scan_dropout"
+            def fault_detected(event):
+                if estimator_fault:
+                    diag = event.get("estimator") or {}
+                    return diag.get("level") == "critical" and diag.get("reason") == expected_reason
+                return event["scan_age_s"] is not None and event["scan_age_s"] >= config["supervisor"]["critical_s"]
+            critical = next((e for e in events if start <= e["stamp_ns"] < restore
+                             and e["state"] == "critical" and fault_detected(e)), None)
+            detected = critical["stamp_ns"] if critical else None
+            revoked = critical["stamp_ns"] if critical and critical["permit"] is False else None
+            guarded = [cmd for cmd in trace["/cmd_vel"] if revoked is not None
+                       and revoked <= cmd[0] < second["stamp_ns"]]
+            zero = next((t for t,v,w in guarded if abs(v) < 1e-8 and abs(w) < 1e-8), None)
+            delay = (zero-revoked)/1e9 if zero is not None else None
+            recovered_trace = trace["map_tf_public" if estimator_fault else "/scan"]
+            recovered = next((t for t,*_ in recovered_trace if restore <= t < requested), None)
+            # A late scan from before the release cannot count as recovery.
+            if not estimator_fault:
+                recovered = next((t for t, stamp, _ in recovered_trace if restore <= stamp <= t < requested), None)
+            first_accepted, second_accepted = step["first_accepted"], step["second_accepted"]
+            checked_until = second["stamp_ns"]
+            latched = [e for e in events if revoked is not None and revoked <= e["stamp_ns"] < requested]
+            ready = [e for e in events if arm["stamp_ns"] <= e["stamp_ns"] < checked_until]
+            distance = sum(r["distance_m"] for r in before_new)
+            checks.update(
+                old_goal_canceled=first["nav_status"] in (5, 6)
+                    and status.get("cancel_requested_ns") is not None
+                    and start <= status["cancel_requested_ns"] <= first["stamp_ns"] < restore,
+                distinct_nav_goals=bool(first_accepted["goal_id"]) and bool(second_accepted["goal_id"])
+                    and first_accepted["goal_id"] != second_accepted["goal_id"]
+                    and first_accepted["stamp_ns"] < start and second_accepted["stamp_ns"] >= checked_until
+                    and step["second_terminal"]["goal_id"] == second_accepted["goal_id"],
+                no_pre_fault_critical=not any(e["state"] == "critical" for e in events if e["stamp_ns"] < start),
+                correct_critical_in_budget=detected is not None and 0 <= (detected-start)/1e9 <= limits["detect_s"],
+                zero_after_revoke_in_budget=delay is not None and 0 <= delay <= limits["zero_after_revoke_s"],
+                commands_zero_until_new_goal=bool(guarded) and all(abs(v) < 1e-8 and abs(w) < 1e-8 for _,v,w in guarded),
+                actual_stop_in_budget=stop_s is not None and 0 <= stop_s <= limits["stop_s"] and stop_m <= limits["stop_m"],
+                permit_stays_revoked_until_rearm=bool(latched) and all(e["permit"] is False for e in latched),
+                upstream_recovered_before_rearm=recovered is not None,
+                observed_hold_after_recovery=recovered is not None
+                    and (requested-recovered)/1e9 >= limits["min_recovered_hold_s"],
+                explicit_goal_after_rearm=(checked_until-arm["stamp_ns"])/1e9 >= limits["min_rearmed_hold_s"]
+                    and any(e["permit"] is True for e in ready),
+                negligible_motion_before_new_goal=distance <= limits["max_idle_distance_m"],
+            )
+            report.update(fault_kind=expected_reason, detected_ns=detected, revoke_ns=revoked,
+                          detection_latency_s=(detected-start)/1e9 if detected else None,
+                          zero_after_revoke_s=delay, recovered_ns=recovered,
+                          distance_before_new_goal_m=distance,
+                          max_speed_before_new_goal_m_s=max((r["speed_m_s"] for r in before_new), default=None),
+                          recovered_to_new_goal_s=(checked_until-recovered)/1e9 if recovered else None,
+                          first_goal_id=first_accepted["goal_id"], second_goal_id=second_accepted["goal_id"])
+        report["moved_after_fault_release"] = report.pop("resumed")
+        report.update(gate_checks=checks, gate_result="PASS" if all(checks.values()) else "FAIL",
+                      moved_before_second_goal=not stationary,
+                      first_nav_status=first["nav_status"], second_nav_status=step["second_terminal"]["nav_status"],
+                      stationary_release_to_new_goal_s=(second["stamp_ns"]-restore)/1e9,
+                      release_to_rearm_s=(arm["stamp_ns"]-restore)/1e9,
+                      rearm_to_goal_s=(second["stamp_ns"]-arm["stamp_ns"])/1e9)
+        write_csv(folder/"recovery.csv", ["event","stamp_ns","nav_status","success","target","goal_id"], steps)
     if watchdog_fault:
-        report["motion_during_fault_m"] = sum(r["distance_m"] for r in motion if start <= r["stamp_ns"] < restore)
-        report["moving_after_restore"] = any(r["stamp_ns"] >= restore + 100_000_000 and
-            (r["speed_m_s"] >= .015 or r["yaw_rate_rad_s"] >= .035) for r in motion)
+        report["motion_during_fault_m"] = sum(r["distance_m"] for r in motion if start <= r["stamp_ns"] <= fault_end)
+        if restore is not None:
+            report["moving_after_restore"] = any(r["stamp_ns"] >= restore + 100_000_000 and
+                (r["speed_m_s"] >= .015 or r["yaw_rate_rad_s"] >= .035) for r in motion)
         watchdog_gate(report, watchdog_fault, trace, started)
     save_json(folder / "metrics.json", report)
     write_csv(folder / "motion.csv", list(motion[0]), motion)
@@ -616,9 +822,10 @@ def trial(batch, folder):
 
 
 def summary(suite, conditions):
+    modes = ("F2",) if tuple(conditions) == ("recovery-goal",) else MODES
     reports = []
     missing = []
-    for mode in MODES:
+    for mode in modes:
         for condition in conditions:
             case = mode + "-" + condition
             path = suite / case / "metrics.json"
@@ -630,7 +837,7 @@ def summary(suite, conditions):
     if reports:
         fields = list(dict.fromkeys(key for report in reports for key in report))
         write_csv(suite / "summary.csv", fields, reports)
-    print(f"{len(reports)}/{len(MODES)*len(conditions)} trial valid · {suite / 'summary.csv'}")
+    print(f"{len(reports)}/{len(modes)*len(conditions)} trial valid · {suite / 'summary.csv'}")
     if missing:
         print("Belum valid: " + ", ".join(missing))
         raise SystemExit(1)

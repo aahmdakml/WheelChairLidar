@@ -34,11 +34,74 @@ Audit membaca ulang **46 rosbag** yang dipilih, yaitu 42 trial pilot M5 dan empa
 
 Payload bag asli berjumlah sekitar **510 MiB** dan tersimpan di `outputs/tower2_world_v2/experiments/`. Manifest memakai path relatif dari akar repo. Replay memerlukan paket rosbag asli beserta batch konfigurasi di workspace simulator. Untuk memeriksa bahwa salinan lokal sama dengan arsip yang diaudit, gunakan `sha256sum` pada berkas payload dan cocokkan dengan manifest.
 
-## Pekerjaan tersisa
+## Hasil numerik lanjutan
 
-- [ ] Screening kehilangan kuorum IMU dan lonjakan pose.
-- [ ] Uji pengiriman goal baru setelah gangguan pulih, dengan pemulihan izin eksplisit.
-- [ ] Benchmark berpasangan dengan seed terpisah dan konfigurasi dibekukan. Laporkan false alarm, tingkat deteksi, latensi, CPU/RAM, dan variasi antar-run.
+Tujuh trial Gazebo tambahan memakai seed 47. Snapshot audit 46 rosbag di atas tetap merujuk pada paket proposal sebelumnya.
+
+| Uji | Hasil |
+| --- | --- |
+| Kehilangan kuorum IMU | Dua dari tiga kanal diputus. F1 mendeteksi dalam 0,10 s. F2 lulus, mendeteksi dalam 0,15 s dan berhenti dalam 0,25 s setelah menempuh 4,3 cm. |
+| Lonjakan pose +0,75 m | F0 dan F1 melaporkan goal tercapai dengan galat aktual 75,7 dan 76,2 cm. F1 mencatat deteksi pada 0,05 s. F2 lulus, mendeteksi pada 0,05 s dan berhenti dalam 0,15 s setelah menempuh 2,3 cm. |
+| Goal baru setelah scan pulih | F2 menolak rearm selama dropout dan membatalkan misi lama. Kursi tetap diam 1,50 s sejak scan pulih sampai goal baru dikirim. Goal baru tercapai dengan galat aktual 1,51 cm dan yaw 1,68°. |
+
+CSV dan rosbag lokal berada pada suite `20261220T131402_201914` dan
+`20261220T131849_` di `outputs/tower2_world_v2/experiments/ky123_m1_m6/M5-full/`.
+Percobaan awal pose jump tetap tersimpan. Koreksi lokalisasi saat startup sempat memicu pencabutan izin, sehingga deteksi lonjakan sekarang mulai pada publikasi goal.
+Ulangi matriks dengan `run-m5.sh gaps` dan `run-m5.sh recovery`.
+
+## Crash proses controller
+
+Tiga trial Gazebo memakai seed 47, start dunia (19,80 m, 9,00 m), goal
+dunia (21,30 m, 9,00 m), dan injeksi 3,5 s setelah goal dikirim. Runner
+mengirim SIGKILL ke PID executable `controller_server` Nav2 dan merekam exit
+`−9` pada ketiga rosbag. Controller tetap mati selama 8,5 s waktu simulasi
+yang diamati setelah injeksi.
+
+| Mode | Deteksi | Twist nol | Berhenti aktual | Gerak sejak crash | Hasil Nav2 sejak crash | Gate |
+| --- | ---: | ---: | ---: | ---: | --- | --- |
+| F0 | — | — | — | 1,710 m | ABORTED · 0,699 s | Pembanding |
+| F1 | 0,600 s | — | — | 1,710 m | ABORTED · 0,718 s | Lulus deteksi |
+| F2 | 0,600 s | 0,350 s | 0,450 s | 0,083 m | CANCELED · 0,679 s | Lulus |
+
+F2 tetap diam dan izin gerak tetap dicabut sampai akhir pengamatan. Gate
+memakai batas deteksi 0,85 s, Twist nol 0,50 s, berhenti aktual 0,85 s
+dan 0,16 m, serta hasil terminal Nav2 dalam 4 s setelah crash.
+
+Jalankan ulang dengan `work/tower2_world_plan/ros_nav2/run-m5.sh crash`.
+Suite lokal `outputs/tower2_world_v2/experiments/ky123_m1_m6/M5-full/20261220T132623_216420/`
+berisi `summary.csv` serta `metrics.json`, `commands.csv`, dan `motion.csv`
+per mode. Kolom `bag` pada ringkasan menunjuk ke tiap arsip rosbag.
+
+## Benchmark M5 lintas seed
+
+Lulus gate benchmark simulator. 129/129 rosbag sah, 106 gate lulus, 23 pembanding,
+dan 0 gate gagal. Nominal, scan dropout, odom freeze, dan gagal progres
+memakai seed 101–110. Crash controller memakai seed 101–103. Profil tiap
+pasangan F0/F1/F2 menyamakan start, goal, sensor, seed, dan jadwal injeksi.
+Pose awal divariasikan antar-seed hingga ±2,5 cm pada x, ±3,5 cm pada y,
+dan ±0,02 rad pada yaw. Fault lain tercakup dalam pilot.
+
+| Skenario | F0 | F1 | F2 | Deteksi F2 median / maks (s) | Stop F2 median / maks (s) | Jarak stop F2 median / maks (cm) |
+| --- | --- | --- | --- | ---: | ---: | ---: |
+| Nominal 60 s | 10/10 lulus | 10/10 lulus | 10/10 lulus | — | — | — |
+| Scan dropout | 10/10 pembanding | 10/10 lulus | 10/10 lulus | 0,700 / 0,750 | 0,600 / 0,700 | 11,3 / 13,3 |
+| Odom freeze | 10/10 pembanding | 10/10 lulus | 10/10 lulus | 0,650 / 0,650 | 0,750 / 0,750 | 14,3 / 14,3 |
+| Gagal progres | 10/10 lulus | 10/10 lulus | 10/10 lulus | 6,550 / 7,000 | 0,100 / 0,100 | 1,3 / 1,3 |
+| Crash controller | 3/3 pembanding | 3/3 lulus | 3/3 lulus | 0,600 / 0,610 | 0,450 / 0,450 | 8,3 / 8,5 |
+
+Alarm critical palsu nominal adalah 0/10
+window pada F1 dan 0/10 pada F2. Satu window adalah 60 detik
+waktu simulasi. Uji gagal progres menggunakan pemblokiran masukan gerak
+Gazebo. Pada uji nominal (10 pasangan seed), selisih median F2 − F0 pada proses supervisor adalah 3,8 poin persentase satu core dan 0,5 MiB RSS puncak. Penggunaan diukur saat batch paralel.
+
+Arsip lokal `outputs/tower2_world_v2/experiments/ky123_m1_m6/M5-full/benchmark-20261220T133220_873951` memuat
+`protocol.json`, `trials.csv` dengan path tiap rosbag, `summary.csv`,
+`paired-deltas.csv`, profil, dan evaluasi per trial. Jalankan ulang dengan
+`source /opt/ros/lyrical/setup.bash` lalu
+`python3 work/tower2_world_plan/ros_nav2/benchmark-m5.py`.
+
+## Pekerjaan tersisa
+- [x] Benchmark berpasangan dengan seed terpisah. Hasil dan evaluasi gate tercatat di atas.
 - [ ] Lanjutkan ke M6 untuk misi berulang dan ketahanan stack terintegrasi.
 
 Hasil pilot berlaku untuk kondisi simulator yang diarsipkan. Validasi perangkat fisik dan peralihan kendali manual–otonom tetap menjadi tahap tersendiri.
