@@ -1,12 +1,12 @@
 # Pengembangan navigasi kursi roda elektrik KY123 berbasis LiDAR
 
-**Ringkasan kemajuan untuk proposal · 17 Desember 2026**
+**Ringkasan kemajuan untuk proposal · 20 Desember 2026**
 
 ## Tujuan dan ruang lingkup
 
-Proyek ini menguji pemetaan, estimasi posisi, dan navigasi kursi roda elektrik KY123 dalam simulasi. Model kursi bergerak pada world lantai 2 Tower 2 di Gazebo, mengirim data ke ROS 2 Lyrical, dan memakai SLAM Toolbox serta Nav2. Tahap yang sudah diuji mencapai pemetaan, localization dengan peta tersimpan, perbandingan dua sumber odometri, dan satu goal pendek. Kursi diuji tanpa pengguna.
+Proyek ini menguji pemetaan, estimasi posisi, dan navigasi kursi roda elektrik KY123 dalam simulasi. Model kursi bergerak pada world lantai 2 Tower 2 di Gazebo, mengirim data ke ROS 2 Lyrical, dan memakai SLAM Toolbox serta Nav2. Tahap yang sudah diuji mencakup pemetaan, localization, perbandingan odometri, navigasi Nav2, penghindaran rintangan, dan pilot penanganan gangguan M5. Kursi diuji tanpa pengguna.
 
-Judul kerja penelitian adalah **Pengembangan Navigasi Kursi Roda Elektrik Berbasis LiDAR dengan Penanganan Gangguan dan Peralihan Kendali Manual–Otonom**. Penanganan gangguan saat ini diuji pada fusion IMU dan muncul sebagai status diagnostik. Kendali keyboard dan Nav2 dipakai bergantian. Validasi pengalihan otomatis, driver perangkat keras, dan kendali motor serta rem fisik menjadi tahap lanjutan.
+Judul kerja penelitian adalah **Pengembangan Navigasi Kursi Roda Elektrik Berbasis LiDAR dengan Penanganan Gangguan dan Peralihan Kendali Manual–Otonom**. Penanganan gangguan diuji pada scan, IMU, odometri, TF, Nav2, dan perintah gerak melalui 42 trial pilot M5. Kendali keyboard dan Nav2 dipakai bergantian. Validasi pengalihan otomatis, driver perangkat keras, dan kendali motor serta rem fisik menjadi tahap lanjutan.
 
 ## 1. Model dan arsitektur
 
@@ -86,7 +86,22 @@ Pada trial `nav2_review_2`, Nav2 melaporkan **Succeeded** dan mengirim kecepatan
 
 Perekaman Nav2 menyertakan target asli dari event aksi, jalur `/plan`, pose SLAM `/pose`, pose Gazebo, dan status goal. Skrip `compare-goal.py` menghitung selisih X, Y, jarak 2D, dan yaw untuk satu goal berhasil. [Cara merekam dan menganalisis](../work/tower2_world_plan/ros_nav2/README.md#rekam-target-dan-ukur-posisi-akhir)
 
-## 5. Bukti, replikasi, dan tahap lanjutan
+## 5. Pilot penanganan gangguan M5
+
+Pilot membandingkan F0 dengan proteksi bawaan Nav2, F1 dengan monitor
+pasif, dan F2 dengan supervisor aktif. Enam kelompok eksperimen mencakup
+nominal/dropout, kualitas dan keterlambatan scan, IMU, odom/TF,
+planner/controller, serta watchdog/deadman. Gate dinilai berdasarkan
+kejadian fault, keluaran perintah, status misi, dan pose aktual Gazebo.
+
+Pada dua uji watchdog/deadman F2, perintah nol tercatat **0,35 s**
+setelah injeksi dan kursi berhenti pada **0,45 s**, setelah menempuh
+sekitar **8,3 cm**. F1 mendeteksi gangguan pada **0,60 s** sementara
+kursi tetap bergerak. Audit paket proposal mencakup 42 rosbag pilot dan
+empat rosbag M5-lite. Benchmark lintas seed dan validasi perangkat keras
+masih terbuka. [Hasil per skenario, grafik, dan paket bukti M5](m5-evidence.md)
+
+## 6. Bukti, replikasi, dan tahap lanjutan
 
 | Kegiatan | Identitas data |
 |---|---|
@@ -95,12 +110,13 @@ Perekaman Nav2 menyertakan target asli dari event aksi, jalur `/plan`, pose SLAM
 | Localization OFF | `20261216_160703_530158_encoder_off` |
 | Localization ON ulang | `20261216_161925_003936_encoder_on` |
 | Nav2 satu goal | `nav2_review_2` |
+| Penanganan gangguan M5 | [Inventaris pilot dan M5-lite](proposal-data/m5/trials-m5.csv) |
 
 Kode, gambar, CSV ringkasan, dan keluaran pengukuran kecil dapat ikut repository. Rosbag mentah, peta runtime, dan log lokal berada di `outputs/tower2_world_v2/{bags,maps,experiments}/` dan dikecualikan oleh Git. Untuk menjalankan localization atau Nav2 dari klon baru, salin empat file baseline dengan nama dasar yang sama ke `outputs/tower2_world_v2/maps/`, yaitu **`.posegraph`, `.data`, `.pgm`, dan `.yaml`**. Simpan tiap folder bag utuh untuk replay. [Urutan startup dan pemeriksaan](getting-started.md)
 
-1. Bakukan pose awal dan urutan perintah agar uji ON/OFF bisa diulang. Laporkan galat posisi dan yaw terhadap pose aktual Gazebo untuk beberapa pengulangan.
-2. Perluas uji Nav2 dari satu goal lurus ke belokan, rintangan, dan bukaan yang sudah diperiksa clearance-nya. Ukur keberhasilan, jarak bebas minimum, dan posisi berhenti.
-3. Uji injeksi gangguan, watchdog, dan peralihan kendali. Integrasi Raspberry Pi, ESP32, MPU-6050, joystick, dan aktuator fisik memerlukan prototipe serta pengujian tersendiri. Perbandingan Cartographer dan benchmark Raspberry Pi masih terbuka.
+1. Selesaikan cakupan M5, termasuk kehilangan kuorum IMU, lonjakan pose, dan goal baru setelah gangguan pulih.
+2. Bekukan konfigurasi serta seed benchmark. Ukur konsistensi deteksi, false alarm, galat posisi, dan latensi. Lanjutkan uji rute panjang serta endurance pada M6.
+3. Uji peralihan kendali pada prototipe Raspberry Pi, ESP32, MPU-6050, joystick, dan aktuator fisik. Perbandingan Cartographer dan benchmark Raspberry Pi masih terbuka.
 
 ## Referensi teknis
 

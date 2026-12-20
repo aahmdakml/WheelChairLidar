@@ -61,9 +61,10 @@ Kode sumber utama: [generator model](WheelChairSimul/generate_mysella_ky123.py),
 
 Semua dimensi yang berasal dari sketsa/foto adalah **baseline simulasi**, belum pengukuran metrologi kursi fisik. Satuan geometri SDF dan denah: meter; massa: kilogram; sudut: radian.
 
-## Sprint simulasi P0–M5-lite
+## Sprint simulasi P0–M5
 
 [Status milestone dan output terbaru](docs/progress.md#status-milestone-simulasi) ·
-[Laporan hasil, grafik, dan panduan replay Gazebo/RViz/web](docs/ky123-sprint-progress.md).
+[Laporan hasil dan panduan replay Gazebo/RViz/web](docs/ky123-sprint-progress.md) ·
+[Audit dan paket bukti M5 untuk proposal](docs/m5-evidence.md).
 
-Gate operasional P0–M4 dan M5-lite sudah lulus di simulator. Tahap berikutnya adalah M5 penuh.
+Gate operasional P0–M4 dan M5-lite sudah lulus di simulator. Pilot F0/F1/F2 untuk M5 penuh sudah merekam 42 trial valid.

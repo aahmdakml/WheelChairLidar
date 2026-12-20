@@ -12,7 +12,7 @@ Diperbarui 20 Desember 2026. [Laporan sprint dan panduan replay](ky123-sprint-pr
 | M3 · Goal nominal | Lulus operasional | Goal 1,50 m dengan galat akhir aktual 3,0 cm dan 0,0095 rad. [Grafik](assets/ky123-m1-m6/m3-nominal.png) |
 | M4 · Obstacle avoidance | Lulus operasional | A8 replan memutari obstacle, galat akhir 1,0 cm dan 0,107 rad dengan clearance 17,0 cm. A9 abort sesuai skenario jalur tertutup. [Grafik A8](assets/ky123-m1-m6/a8-replan-axle.png) |
 | M5-lite · Scan dropout | Lulus operasional | Baseline 60 s tanpa warning/critical. D1–D3 berhenti dan tidak lanjut otomatis setelah scan pulih. [Timeline](assets/ky123-m1-m6/m5-scan-dropout.png) · [CSV](assets/ky123-m1-m6/m5-scan-dropout.csv) |
-| M5 penuh · Failure awareness | Berikutnya | Pembanding F0/F1/F2, fault lintas layer, watchdog/deadman, dan benchmark berpasangan. |
+| M5 penuh · Failure awareness | Sedang berjalan | 42 trial pilot F0/F1/F2, termasuk enam trial watchdog dan deadman. [Audit dan bukti proposal M5](m5-evidence.md) |
 | M6 · Reliabilitas terintegrasi | Menunggu M5 penuh | Rute panjang R-CL, misi baru setelah pemulihan, uji berulang, dan endurance. |
 
 **Output terbaru.** Replay A8/D3 sudah tersedia di Gazebo, RViz, dan web. Dashboard memperlihatkan empat IMU mentah, keluaran fusion, LiDAR, roda, odometri, perintah gerak, hasil trial, koordinat absolut/relatif, pose awal, target, dan perubahan plan. Bag A8/D3 memakai IMU 1 untuk fusion. Replay D3 sudah ditinjau pengguna. [Detail replay dan lokasi bukti](ky123-sprint-progress.md#output-replay-terbaru)
@@ -41,4 +41,4 @@ Kelulusan di tabel berlaku untuk gate operasional simulator. Benchmark final dan
 
 ## Tahap selanjutnya
 
-M5 penuh dimulai dari pembanding scan dropout pada kondisi nominal dan fault yang sepadan. Gunakan hasil itu untuk memeriksa latency deteksi, cabut izin, waktu dan jarak berhenti, false alarm, serta perilaku setelah sensor pulih. Setelah itu lanjutkan fault IMU, odometri/TF, Nav2, dan watchdog/deadman. [Urutan kerja M5 penuh](ky123-sprint-progress.md#pekerjaan-tersisa)
+Pilot gangguan scan, satu kanal IMU, estimator, error Nav2, dan watchdog/deadman sudah direkam. Lanjutkan screening kehilangan kuorum IMU dan pose jump, lalu benchmark berpasangan. [Urutan kerja M5 penuh](ky123-sprint-progress.md#pekerjaan-tersisa)

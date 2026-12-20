@@ -2,6 +2,8 @@
 set -eo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 root="$here/../../../outputs/tower2_world_v2/experiments/ky123_m1_m6"
+domain_base=220
+variant=ekf-rf2o-imu1-wheel-off
 case "${1:-}" in
   A8)
     batch=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["batch"])' "$root/M4/A8r6/mission_metrics.json")
@@ -15,15 +17,92 @@ case "${1:-}" in
     rate=.5
     extra=(/batch/scan_supervisor /batch/inject_scan_dropout /batch/raw_scan /batch/nav_cmd_vel)
     ;;
+  F[012]-nominal|F[012]-dropout|F[012]-delay-jitter|F[012]-quality|F[012]-imu-loss|F[012]-imu-bias|F[012]-odom-stop|F[012]-odom-freeze|F[012]-tf-loss|F[012]-planner-error|F[012]-controller-error|F[012]-no-progress|F[012]-node-hang|F[012]-command-stale)
+    mode="${1:1:1}"
+    index=latest
+    slot=$((4 + 2*mode))
+    rate=1
+    case "$1" in
+      *-dropout) slot=$((slot+1)); rate=.5 ;;
+      *-delay-jitter|*-quality)
+        index=latest-degradation
+        domain_base=190
+        slot=$((10 + 2*mode))
+        rate=.5
+        if [[ "$1" == *-quality ]]; then slot=$((slot+1)); fi
+        ;;
+      *-imu-loss|*-imu-bias)
+        index=latest-imu
+        domain_base=170
+        slot=$((16 + 2*mode))
+        rate=.5
+        variant=ekf-rf2o-imu3-wheel-off
+        if [[ "$1" == *-imu-bias ]]; then slot=$((slot+1)); fi
+        ;;
+      *-odom-stop|*-odom-freeze|*-tf-loss)
+        index=latest-estimator
+        domain_base=150
+        slot=$((22 + 3*mode))
+        rate=.5
+        variant=ekf-rf2o-imu3-wheel-off
+        case "$1" in
+          *-odom-freeze) slot=$((slot+1)) ;;
+          *-tf-loss) slot=$((slot+2)) ;;
+        esac
+        ;;
+      *-planner-error|*-controller-error|*-no-progress)
+        index=latest-navigation
+        domain_base=130
+        slot=$((31 + 3*mode))
+        rate=1
+        variant=ekf-rf2o-imu3-wheel-off
+        case "$1" in
+          *-controller-error) slot=$((slot+1)) ;;
+          *-no-progress) slot=$((slot+2)) ;;
+        esac
+        ;;
+      *-node-hang|*-command-stale)
+        index=latest-watchdog
+        domain_base=110
+        slot=$((40 + 2*mode))
+        rate=.5
+        variant=ekf-rf2o-imu3-wheel-off
+        if [[ "$1" == *-command-stale ]]; then slot=$((slot+1)); fi
+        ;;
+    esac
+    suite="${KY123_M5_SUITE:-}"
+    if [[ -z "$suite" ]]; then suite=$(cat "$root/M5-full/$index.txt"); fi
+    batch=$(cat "$suite/$1/batch.txt")
+    export KY123_NAV_TRIAL_METRICS="$suite/$1/metrics.json"
+    extra=(/batch/raw_scan)
+    if [[ "$index" == latest-imu ]]; then
+      extra+=(/batch/inject_imu_fault /batch/imu_1_pristine /imu/safe_action_required)
+    elif [[ "$index" == latest-estimator ]]; then
+      extra+=(/batch/inject_estimator_fault)
+      if [[ "$1" == *-tf-loss ]]; then extra+=(/batch/tf_pristine); else extra+=(/batch/odom_pristine); fi
+    elif [[ "$index" == latest-navigation ]]; then
+      extra+=(/batch/nav_fault_result)
+      if [[ "$1" == *-no-progress ]]; then extra+=(/batch/inject_motion_stall /batch/bridge_cmd_vel); fi
+    elif [[ "$index" == latest-watchdog ]]; then
+      extra+=(/batch/inject_command_fault /batch/drive_trial_active /batch/controller_cmd /batch/stamped_cmd /batch/nav_fault_result)
+      if [[ "$mode" != 0 ]]; then extra+=(/batch/command_guard); fi
+    else
+      extra+=(/batch/inject_scan_dropout)
+    fi
+    if [[ "$index" != latest-watchdog ]]; then
+      if [[ "$mode" != 0 ]]; then extra+=(/batch/scan_supervisor); fi
+      if [[ "$mode" == 2 ]]; then extra+=(/batch/nav_cmd_vel); fi
+    fi
+    ;;
   *)
-    echo "Penggunaan: $0 A8|D1|D2|D3 panel|gazebo|rviz|play" >&2
+    echo "Penggunaan: $0 A8|D1|D2|D3|F{0,1,2}-{nominal,dropout,delay-jitter,quality,imu-loss,imu-bias,odom-stop,odom-freeze,tf-loss,planner-error,controller-error,no-progress,node-hang,command-stale} panel|gazebo|rviz|play" >&2
     exit 2
     ;;
 esac
-bag="$batch/ekf-rf2o-imu1-wheel-off/bag"
+bag="$batch/$variant/bag"
 test -s "$bag/metadata.yaml" || { echo "Rosbag tidak ditemukan: $bag" >&2; exit 1; }
 source /opt/ros/lyrical/setup.bash
-export ROS_DOMAIN_ID=$((220 + slot)) ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
+export ROS_DOMAIN_ID=$((domain_base + slot)) ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
 export ROS_LOG_DIR="${ROS_LOG_DIR:-/tmp/ky123-replay-nav}"
 mkdir -p "$ROS_LOG_DIR"
 
@@ -64,10 +143,11 @@ case "${2:-}" in
         /global_costmap/costmap /batch/goal /batch/actual_path /batch/localized_path /pose /odom /odom_rf2o \
         /imu_1/raw /imu_2/raw /imu_3/raw /imu_4/raw /imu/data_fused /imu/fusion_status /wheel_states /cmd_vel \
         /navigate_to_pose/_action/status /navigate_to_pose/_action/feedback "${extra[@]}" \
-      --remap /cmd_vel:=/replay/cmd_vel
+      --remap /cmd_vel:=/replay/cmd_vel /batch/bridge_cmd_vel:=/replay/bridge_cmd_vel \
+        /batch/controller_cmd:=/replay/controller_cmd /batch/stamped_cmd:=/replay/stamped_cmd
     ;;
   *)
-    echo "Penggunaan: $0 A8|D1|D2|D3 panel|gazebo|rviz|play" >&2
+    echo "Penggunaan: $0 A8|D1|D2|D3|F{0,1,2}-{nominal,dropout,delay-jitter,quality,imu-loss,imu-bias,odom-stop,odom-freeze,tf-loss,planner-error,controller-error,no-progress,node-hang,command-stale} panel|gazebo|rviz|play" >&2
     exit 2
     ;;
 esac

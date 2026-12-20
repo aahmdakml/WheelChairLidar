@@ -117,6 +117,11 @@ def prepare(directory, show_self_returns, profile=None):
     extra.update(ros_topic_name="/imu_4/raw", gz_topic_name="/wheelchair/imu/4", frame_id="imu_4_link")
     if profile.get("supervisor"):
         next(entry for entry in bridge if entry["ros_topic_name"] == "/scan")["ros_topic_name"] = "/batch/raw_scan"
+    if profile.get("imu_fault"):
+        next(entry for entry in bridge if entry["ros_topic_name"] == "/imu_1/raw")["ros_topic_name"] = "/batch/imu_1_pristine"
+    nav_fault = profile.get("navigation_fault")
+    if nav_fault and nav_fault["kind"] == "no-progress":
+        next(entry for entry in bridge if entry["ros_topic_name"] == "/cmd_vel")["ros_topic_name"] = "/batch/bridge_cmd_vel"
     yaml_write(directory / "bridge.yaml", bridge + [extra])
     slam = yaml.safe_load((WORLD_PLAN / "ros_stage2/slam_params.yaml").read_text())
     slam["slam_toolbox"]["ros__parameters"].update(
@@ -154,7 +159,30 @@ def prepare(directory, show_self_returns, profile=None):
     if profile.get("recovery"):
         tree_path = HERE / "bounded_recovery.xml"
         nav["bt_navigator"]["ros__parameters"]["default_nav_to_pose_bt_xml"] = str(tree_path)
-        (directory / tree_path.name).write_bytes(tree_path.read_bytes())
+        if nav_fault:
+            behavior = ET.parse(tree_path)
+            planner, follower = behavior.find(".//ComputePathToPose"), behavior.find(".//FollowPath")
+            planner.attrib.update(error_code_id="{compute_path_error_code}", error_msg="{compute_path_error_msg}")
+            follower.attrib.update(error_code_id="{follow_path_error_code}", error_msg="{follow_path_error_msg}")
+            nav["bt_navigator"]["ros__parameters"]["error_code_name_prefixes"] = ["compute_path", "follow_path"]
+            if nav_fault["kind"] == "planner-error":
+                planner.set("planner_id", "missing_planner_for_trial")
+            elif nav_fault["kind"] == "controller-error":
+                follower.set("controller_id", "missing_controller_for_trial")
+            if nav_fault["kind"] == "no-progress":
+                controller["progress"]["movement_time_allowance"] = nav_fault["progress_allowance_s"]
+                if nav_fault.get("progress_bt") == "sequential":
+                    # A pending periodic replan can replace FollowPath at the instant it aborts.
+                    # Isolate forward-progress behavior with one plan per bounded attempt.
+                    pipeline = behavior.find(".//PipelineSequence")
+                    pipeline.tag = "Sequence"
+                    tick = pipeline.find("RateController")
+                    tick.remove(planner)
+                    pipeline.remove(tick)
+                    pipeline.insert(0, planner)
+            behavior.write(directory / tree_path.name, encoding="utf-8")
+        else:
+            (directory / tree_path.name).write_bytes(tree_path.read_bytes())
         nav["bt_navigator"]["ros__parameters"]["default_nav_to_pose_bt_xml"] = str(directory / tree_path.name)
     nav["map_server"] = {"ros__parameters": {
         "use_sim_time": True, "yaml_filename": str(baseline.with_suffix(".yaml")),
@@ -189,7 +217,7 @@ def worker(args):
     import rclpy
     from action_msgs.msg import GoalStatus
     from ament_index_python.packages import get_package_prefix
-    from geometry_msgs.msg import PoseStamped, Twist, TwistWithCovarianceStamped
+    from geometry_msgs.msg import PoseStamped, Twist, TwistStamped, TwistWithCovarianceStamped
     from lifecycle_msgs.msg import State, Transition, TransitionEvent
     from lifecycle_msgs.srv import ChangeState, GetState
     from nav2_msgs.action import NavigateToPose
@@ -248,21 +276,66 @@ def worker(args):
         "/batch/goal": "geometry_msgs/msg/PoseStamped",
     }
     monitor = profile.get("supervisor")
+    comparison = profile.get("m5_comparison")
+    monitor_mode = comparison["mode"] if comparison else "F2"
+    imu_fault = profile.get("imu_fault")
+    injection_topic = "/batch/inject_imu_fault" if imu_fault else "/batch/inject_scan_dropout"
+    injection_node = "ky123_imu_injector" if imu_fault else "ky123_scan_supervisor"
+    estimator_fault = profile.get("estimator_fault")
+    tf_relay = estimator_fault and estimator_fault["kind"] == "tf-loss"
+    if estimator_fault:
+        injection_topic = "/batch/inject_estimator_fault"
+        injection_node = "ky123_estimator_injector"
+        required_topics.update({"/batch/tf_pristine": "tf2_msgs/msg/TFMessage"} if tf_relay else
+                               {"/batch/odom_pristine": "nav_msgs/msg/Odometry"})
+    tf_remap = ["-r", "/tf:=/batch/tf_pristine"] if tf_relay else []
+    watchdog_fault = profile.get("watchdog_fault")
+    controller_job = None
+    controller_suspended = False
+    drive_trial = None
+    navigation_fault = profile.get("navigation_fault")
+    stall = navigation_fault and navigation_fault["kind"] == "no-progress"
+    nav_fault_result = None
+    if watchdog_fault:
+        injection_topic = "/batch/inject_command_fault"
+        injection_node = "ky123_command_fault_relay"
+        drive_trial = node.create_publisher(Bool, "/batch/drive_trial_active", 10)
+        required_topics.update({"/batch/controller_cmd": "geometry_msgs/msg/Twist",
+                                "/batch/stamped_cmd": "geometry_msgs/msg/TwistStamped",
+                                "/batch/drive_trial_active": "std_msgs/msg/Bool"})
+        if monitor_mode != "F0":
+            required_topics["/batch/command_guard"] = "std_msgs/msg/String"
+    if navigation_fault or watchdog_fault:
+        nav_fault_result = node.create_publisher(String, "/batch/nav_fault_result", 10)
+        required_topics["/batch/nav_fault_result"] = "std_msgs/msg/String"
+    if stall:
+        injection_topic = "/batch/inject_motion_stall"
+        injection_node = "ky123_motion_stall"
+        required_topics["/batch/bridge_cmd_vel"] = "geometry_msgs/msg/Twist"
     injection = None
     if monitor:
-        injection = node.create_publisher(Bool, "/batch/inject_scan_dropout", 10)
+        injection = node.create_publisher(Bool, injection_topic, 10)
         required_topics.update({
             "/batch/raw_scan": "sensor_msgs/msg/LaserScan",
-            "/batch/scan_supervisor": "std_msgs/msg/String",
             "/cmd_vel": "geometry_msgs/msg/Twist",
         })
-        if monitor.get("drop_at_s") is not None:
-            required_topics["/batch/inject_scan_dropout"] = "std_msgs/msg/Bool"
+        if navigation_fault and monitor_mode != "F2" and not stall:
+            # A rejected planner/controller can end before publishing any velocity.
+            required_topics.pop("/cmd_vel", None)
+        if monitor_mode != "F0" and not watchdog_fault:
+            required_topics["/batch/scan_supervisor"] = "std_msgs/msg/String"
+        if stall or (not navigation_fault and (comparison or monitor.get("drop_at_s") is not None)):
+            required_topics[injection_topic] = "std_msgs/msg/Bool"
+        if imu_fault:
+            required_topics["/batch/imu_1_pristine"] = "sensor_msgs/msg/Imu"
+            required_topics["/imu/safe_action_required"] = "std_msgs/msg/Bool"
 
         def watchdog_cb(msg):
             state["supervisor"] = json.loads(msg.data)
 
-        node.create_subscription(String, "/batch/scan_supervisor", watchdog_cb, 10)
+        if monitor_mode != "F0":
+            node.create_subscription(String, "/batch/command_guard" if watchdog_fault else "/batch/scan_supervisor",
+                                     watchdog_cb, 10)
     comparisons = {}
     if kind == "rf2o" or profile.get("trace_poses"):
         labels = ("actual", "rf2o", "localized") if kind == "rf2o" else ("actual", "localized")
@@ -399,8 +472,29 @@ def worker(args):
                          "-p", f"config_file:={root / 'bridge.yaml'}"])
         if monitor:
             start("scan_supervisor", [sys.executable, HERE / "scan_supervisor.py", "--ros-args",
+                                      "-p", f"mode:={'F0' if watchdog_fault else monitor_mode}",
+                                      "-p", f"monitor_navigation:={'true' if navigation_fault else 'false'}",
+                                      "-p", f"monitor_estimator:={'true' if estimator_fault else 'false'}",
+                                      "-p", f"monitor_imu:={'true' if imu_fault else 'false'}",
+                                      "-p", f"fault:={monitor.get('fault', 'dropout')}",
                                       "-p", f"warn_s:={monitor['warn_s']}",
                                       "-p", f"critical_s:={monitor['critical_s']}"])
+        if watchdog_fault:
+            start("command_relay", [sys.executable, HERE / "motion_watchdog.py", "relay", "--ros-args",
+                                    "-p", f"fault:={watchdog_fault['kind']}"])
+            start("motion_guard", [sys.executable, HERE / "motion_watchdog.py", "guard", "--ros-args",
+                                    "-p", f"mode:={monitor_mode}",
+                                    "-p", f"deadman_s:={watchdog_fault['deadman_s']}",
+                                    "-p", f"critical_s:={watchdog_fault['critical_s']}"])
+        if stall:
+            start("motion_stall", [sys.executable, HERE / "motion_stall.py"])
+        if estimator_fault:
+            start("estimator_injector", [sys.executable, HERE / "estimator_fault_injector.py", "--ros-args",
+                                        "-p", f"fault:={estimator_fault['kind']}"])
+        if imu_fault:
+            start("imu_injector", [sys.executable, HERE / "imu_fault_injector.py", "--ros-args",
+                                  "-p", f"fault:={imu_fault['kind']}",
+                                  "-p", f"bias_rad_s:={imu_fault['bias_rad_s']}"])
         start("lidar_tf", ["ros2", "run", "tf2_ros", "static_transform_publisher",
                            "--x", "0.39", "--z", "0.70", "--frame-id", "base_link", "--child-frame-id", "lidar_link"])
         if "control_axle_x_m" in profile:
@@ -428,13 +522,15 @@ def worker(args):
             if encoder:
                 params.update(twist0="/batch/wheel_twist", twist0_config=[i == 6 for i in range(15)])
             config = yaml_write(folder / "filter.yaml", {"ky123_batch_filter": {"ros__parameters": params}})
+            odom_topic = "/batch/odom_pristine" if estimator_fault and not tf_relay else "/odom"
             start("filter", ["ros2", "run", "robot_localization", f"{kind}_node", "--ros-args",
-                             "-r", "__node:=ky123_batch_filter", "-r", "odometry/filtered:=/odom", "--params-file", config])
+                             "-r", "__node:=ky123_batch_filter", "-r", f"odometry/filtered:={odom_topic}",
+                             "--params-file", config, *tf_remap])
         wait_for(lambda: scan_ready and actual and tf.can_transform("odom", "base_link", Time()), 80,
                  "Gazebo, scan, atau odometri belum siap.")
         slam_executable = Path(get_package_prefix("slam_toolbox")) / "lib/slam_toolbox/localization_slam_toolbox_node"
         start("slam", [slam_executable, "--ros-args", "-r", "__node:=slam_toolbox",
-                       "--params-file", root / "slam.yaml", "-p", "use_lifecycle_manager:=false"])
+                       "--params-file", root / "slam.yaml", "-p", "use_lifecycle_manager:=false", *tf_remap])
         transition_node("slam_toolbox", Transition.TRANSITION_CONFIGURE, State.PRIMARY_STATE_INACTIVE)
         transition_node("slam_toolbox", Transition.TRANSITION_ACTIVATE, State.PRIMARY_STATE_ACTIVE)
         for package, name in (("nav2_map_server", "map_server"), ("nav2_planner", "planner_server"),
@@ -445,9 +541,14 @@ def worker(args):
             node_name = "lifecycle_manager_navigation" if name == "lifecycle_manager" else name
             command = ["ros2", "run", package, name, "--ros-args", "-r", f"__node:={node_name}",
                        "--params-file", root / "nav.yaml"]
-            if monitor and name == "controller_server":
-                command += ["-r", "cmd_vel:=/batch/nav_cmd_vel"]
-            start(node_name, command)
+            if name == "controller_server":
+                if watchdog_fault:
+                    command += ["-r", "cmd_vel:=/batch/controller_cmd"]
+                elif monitor and monitor_mode == "F2":
+                    command += ["-r", "cmd_vel:=/batch/nav_cmd_vel"]
+                controller_job = start(node_name, command)
+            else:
+                start(node_name, command)
         if profile.get("direct_lifecycle"):
             for name in navigation_nodes:
                 transition_node(name, Transition.TRANSITION_CONFIGURE, State.PRIMARY_STATE_INACTIVE)
@@ -483,21 +584,43 @@ def worker(args):
         if profile.get("global_scan"):
             discovery_optional.update({topic: "nav_msgs/msg/OccupancyGrid" for topic in
                                        ("/global_costmap/costmap", "/local_costmap/costmap")})
+        if comparison:
+            required_topics.update({
+                "/tf": "tf2_msgs/msg/TFMessage", "/tf_static": "tf2_msgs/msg/TFMessage",
+                "/nav2/baseline_map": "nav_msgs/msg/OccupancyGrid",
+                "/pose": "geometry_msgs/msg/PoseWithCovarianceStamped",
+                "/wheel_states": "sensor_msgs/msg/JointState",
+                "/odom_rf2o": "nav_msgs/msg/Odometry",
+                "/imu/data_fused": "sensor_msgs/msg/Imu", "/imu/fusion_status": "std_msgs/msg/String",
+                "/plan": "nav_msgs/msg/Path",
+                **{f"/imu_{i}/raw": "sensor_msgs/msg/Imu" for i in range(1, 5)},
+            })
+        if navigation_fault and not stall:
+            # Localization may suppress /pose updates while the chair remains stationary.
+            required_topics.pop("/pose", None)
+        if navigation_fault and navigation_fault["kind"] == "planner-error":
+            required_topics.pop("/plan", None)
         static_topics = yaml_write(folder / "record-topics.yaml",
                                    {"static_topics_and_types_list": list(map(list, (required_topics | discovery_optional).items()))})
-        if monitor:
+        if monitor and monitor_mode == "F2" and not watchdog_fault:
             topics.append("/batch/nav_cmd_vel")
         topics = [name for name in topics if name not in discovery_optional and name not in required_topics]
         if imu_count:
-            topics += ["/imu/data_fused", "/imu/fusion_status", *(f"/imu_{i}/raw" for i in range(1, 5))]
+            topics += [name for name in ("/imu/data_fused", "/imu/fusion_status",
+                                         *(f"/imu_{i}/raw" for i in range(1, 5))) if name not in required_topics]
         bag_process = start("record", ["ros2", "bag", "record", "--use-sim-time", "--disable-keyboard-controls",
                                        "--include-hidden-topics", "-o", bag_path, "--actions", "/navigate_to_pose",
                                        "--static-topics-path", static_topics, "--topics", *topics,
                                        "--qos-profile-overrides-path", yaml_write(folder / "record-qos.yaml", {
                                            **{sensor_topic: {"history": "keep_last", "depth": 10,
                                                              "reliability": "best_effort", "durability": "volatile"}
-                                              for sensor_topic in ("/scan", "/gazebo/ky123_pose", "/clock", "/batch/raw_scan")},
+                                              for sensor_topic in ("/scan", "/gazebo/ky123_pose", "/clock", "/batch/raw_scan",
+                                                                   "/wheel_states", "/batch/imu_1_pristine", "/batch/odom_pristine",
+                                                                   *(f"/imu_{i}/raw" for i in range(1, 5)))},
                                            "/batch/goal": {"history": "keep_last", "depth": 1, "reliability": "reliable", "durability": "transient_local"},
+                                           **{topic: {"history": "keep_last", "depth": 20,
+                                                      "reliability": "reliable", "durability": "transient_local"}
+                                              for topic in ("/tf_static", "/nav2/baseline_map") if comparison},
                                        })])
         def recorder_ready():
             return all(any(info.node_name == "rosbag2_recorder"
@@ -505,6 +628,19 @@ def worker(args):
                        for topic in required_topics)
 
         wait_for(recorder_ready, 30, "Recorder belum berlangganan input utama.")
+        if comparison and (not navigation_fault or stall):
+            wait_for(lambda: any(info.node_name == injection_node
+                                 for info in node.get_subscriptions_info_by_topic(injection_topic)),
+                     10, "Injektor gangguan belum siap.")
+            if imu_fault:
+                wait_for(lambda: state.get("accepted_imus") == [1, 2, 3], 15,
+                         "Tiga IMU belum konvergen sebelum goal.")
+            injection.publish(Bool(data=False))
+        if navigation_fault or watchdog_fault:
+            # Discovery reports the subscription before all high-rate publishers deliver samples.
+            warmup_until = node.get_clock().now().nanoseconds + 1_000_000_000
+            wait_for(lambda: node.get_clock().now().nanoseconds >= warmup_until,
+                     10, "Clock belum berjalan pada warmup recorder Nav2.")
         if args.observe:
             write_json(state_path, {**state, "phase": "observing"})
             ready_at = time.monotonic() + args.observe
@@ -540,7 +676,11 @@ def worker(args):
 
         goal = navigation_goal(args.goal, for_controller=False)
         goal_stamp = timestamp(goal.pose.header.stamp)
+        if comparison:
+            state["goal_stamp_ns"] = goal_stamp
         goal_record.publish(goal.pose)
+        if drive_trial is not None:
+            drive_trial.publish(Bool(data=True))
         state["phase"] = "navigating"
         approach_distance = profile.get("approach_distance_m")
         if approach_distance is not None:
@@ -555,6 +695,7 @@ def worker(args):
         goal_handle, result = dispatch(navigation_goal(approach if approach_distance is not None else args.goal))
         wall_start = tick = time.monotonic()
         result_seen = None
+        nav_result_sent = False
         drop_at = monitor.get("drop_at_s") if monitor else None
         cancel_requested = False
         with (folder / "pose.csv").open("w", buffering=1, newline="") as file:
@@ -573,11 +714,19 @@ def worker(args):
                 if drop_at is not None:
                     if elapsed >= drop_at and "injected_ns" not in state:
                         injection.publish(Bool(data=True))
+                        if watchdog_fault and watchdog_fault["kind"] == "node-hang":
+                            os.killpg(controller_job.pid, signal.SIGSTOP)
+                            controller_suspended = True
                         state["injected_ns"] = node.get_clock().now().nanoseconds
                     if elapsed >= drop_at + monitor["duration_s"] and "restored_ns" not in state:
+                        if controller_suspended:
+                            os.killpg(controller_job.pid, signal.SIGCONT)
+                            controller_suspended = False
                         injection.publish(Bool(data=False))
                         state["restored_ns"] = node.get_clock().now().nanoseconds
-                    if state.get("supervisor", {}).get("state") == "critical" and not cancel_requested:
+                    if (not navigation_fault and monitor_mode == "F2" and not cancel_requested
+                            and "injected_ns" in state
+                            and state.get("supervisor", {}).get("state") == "critical"):
                         goal_handle.cancel_goal_async()
                         cancel_requested = True
                         state["cancel_requested_ns"] = node.get_clock().now().nanoseconds
@@ -628,7 +777,20 @@ def worker(args):
                     tick = now + 0.4
                 if result.done():
                     result_seen = result_seen or now
-                    hold = cancel_requested and elapsed < drop_at + monitor["duration_s"] + 2.0
+                    if nav_fault_result is not None and not nav_result_sent:
+                        response = result.result()
+                        payload = {
+                            "stamp_ns": node.get_clock().now().nanoseconds,
+                            "goal_stamp_ns": goal_stamp, "nav_status": response.status,
+                            "error_code": response.result.error_code, "error_msg": response.result.error_msg,
+                        }
+                        nav_fault_result.publish(String(data=json.dumps(payload)))
+                        if drive_trial is not None:
+                            drive_trial.publish(Bool(data=False))
+                        state["nav_fault_result"] = payload
+                        nav_result_sent = True
+                    hold = (elapsed < comparison["observe_goal_s"] if comparison else
+                            cancel_requested and elapsed < drop_at + monitor["duration_s"] + 2.0)
                     if now - result_seen >= 0.7 and not hold:
                         nav_status = result.result().status
                         if state["navigation_stage"] == "approach" and nav_status == GoalStatus.STATUS_SUCCEEDED:
@@ -652,6 +814,11 @@ def worker(args):
     except (RuntimeError, KeyboardInterrupt) as exc:
         state.update(phase="failed", error=str(exc) or "Dihentikan")
     finally:
+        if controller_suspended:
+            try:
+                os.killpg(controller_job.pid, signal.SIGCONT)
+            except ProcessLookupError:
+                pass
         if goal_handle is not None and state["phase"] not in ("succeeded", "goal_failed", "fault_stopped"):
             pending = goal_handle.cancel_goal_async()
             rclpy.spin_until_future_complete(node, pending, timeout_sec=2)
@@ -685,7 +852,7 @@ def worker(args):
         node.destroy_node()
         rclpy.try_shutdown()
         write_json(state_path, state)
-    return 0 if state["phase"] in ("succeeded", "goal_failed", "timeout") else 1
+    return 0 if state["phase"] in ("succeeded", "goal_failed", "fault_stopped", "timeout") else 1
 
 
 def run(args):

@@ -16,7 +16,7 @@ from pathlib import Path
 import rclpy
 import yaml
 from action_msgs.msg import GoalStatusArray
-from geometry_msgs.msg import Pose, PoseStamped, PoseWithCovarianceStamped, Twist
+from geometry_msgs.msg import Pose, PoseStamped, PoseWithCovarianceStamped, Twist, TwistStamped
 from nav_msgs.msg import OccupancyGrid, Odometry, Path as PathMsg
 from rclpy.clock import Clock
 from rclpy.clock_type import ClockType
@@ -117,6 +117,27 @@ class ImuFusion(Node):
                     (LaserScan, "/batch/raw_scan", lambda msg: self.receive_scan(msg, "raw_scan")),
                     (Bool, "/batch/inject_scan_dropout",
                      lambda msg: self.store_reading("injection", {"active": msg.data})),
+                    (Bool, "/batch/inject_imu_fault",
+                     lambda msg: self.store_reading("imu_injection", {"active": msg.data})),
+                    (Imu, "/batch/imu_1_pristine",
+                     lambda msg: self.receive_replayed_imu(msg, "imu_pristine")),
+                    (Bool, "/batch/inject_estimator_fault",
+                     lambda msg: self.store_reading("estimator_injection", {"active": msg.data})),
+                    (Odometry, "/batch/odom_pristine",
+                     lambda msg: self.store_reading("odom_pristine", odom_fields(msg))),
+                    (TFMessage, "/tf", lambda msg: self.receive_map_tf(msg, "map_tf")),
+                    (TFMessage, "/batch/tf_pristine", lambda msg: self.receive_map_tf(msg, "map_tf_pristine")),
+                    (String, "/batch/nav_fault_result",
+                     lambda msg: self.store_reading("nav_fault_result", json.loads(msg.data))),
+                    (Bool, "/batch/inject_motion_stall",
+                     lambda msg: self.store_reading("motion_stall", {"active": msg.data})),
+                    (Twist, "/replay/bridge_cmd_vel", lambda msg: self.receive_command(msg, "bridge_command")),
+                    (String, "/batch/command_guard",
+                     lambda msg: self.store_reading("command_guard", json.loads(msg.data))),
+                    (Bool, "/batch/inject_command_fault",
+                     lambda msg: self.store_reading("command_fault_active", {"active": msg.data})),
+                    (Twist, "/replay/controller_cmd", lambda msg: self.receive_command(msg, "controller_command")),
+                    (TwistStamped, "/replay/stamped_cmd", self.receive_stamped_command),
                     (Twist, "/replay/cmd_vel", self.receive_command),
                     (Twist, "/batch/nav_cmd_vel", lambda msg: self.receive_command(msg, "nav_command")),
                     (GoalStatusArray, "/navigate_to_pose/_action/status", self.receive_action_status),
@@ -177,8 +198,14 @@ class ImuFusion(Node):
             "linear": finite(msg.linear.x), "angular": finite(msg.angular.z),
         })
 
-    def receive_replayed_imu(self, msg):
-        self.store_reading("fused_imu", {
+    def receive_stamped_command(self, msg):
+        self.store_reading("stamped_command", {
+            "stamp_s": stamp_seconds(msg.header.stamp),
+            "linear": finite(msg.twist.linear.x), "angular": finite(msg.twist.angular.z),
+        })
+
+    def receive_replayed_imu(self, msg, label="fused_imu"):
+        self.store_reading(label, {
             "frame": msg.header.frame_id,
             "stamp_s": stamp_seconds(msg.header.stamp),
             "gyro": vector_fields(msg.angular_velocity),
@@ -207,6 +234,13 @@ class ImuFusion(Node):
                 self.telemetry["world_pose"] = (time.monotonic(), reading)
             break
 
+    def receive_map_tf(self, msg, label):
+        for tf in msg.transforms:
+            if tf.header.frame_id == "map" and tf.child_frame_id == "odom":
+                self.store_reading(label, {"stamp_s": stamp_seconds(tf.header.stamp),
+                                           "received_s": self.get_clock().now().nanoseconds / 1e9})
+                break
+
     def receive_plan(self, msg):
         points = [pose_fields(item.pose) for item in msg.poses]
         with self.lock:
@@ -231,7 +265,7 @@ class ImuFusion(Node):
     def receive_supervisor(self, msg):
         self.store_reading("scan_supervisor", json.loads(msg.data))
 
-    def replay_nav_batch(self, batch, profile):
+    def replay_nav_batch(self, batch, profile, metrics):
         clock_s = self.get_clock().now().nanoseconds / 1e9
         with self.lock:
             received = {name: value for name, (_, value) in self.telemetry.items()}
@@ -248,7 +282,23 @@ class ImuFusion(Node):
             "scenario": profile.get("scenario"), "spawn": profile.get("spawn"),
             "map_baseline": Path(profile["map_base"]).name,
             "obstacles": profile.get("obstacles", []), "fault_config": profile.get("supervisor"),
-            "rate": float(os.environ.get("KY123_NAV_REPLAY_RATE", "1")),
+            "m5_comparison": profile.get("m5_comparison"), "metrics": metrics,
+            "imu_fault": profile.get("imu_fault"), "imu_pristine": received.get("imu_pristine"),
+            "imu_injecting": received.get("imu_injection", {}).get("active"),
+            "estimator_fault": profile.get("estimator_fault"),
+            "navigation_fault": profile.get("navigation_fault"),
+            "watchdog_fault": profile.get("watchdog_fault"),
+            "watchdog_injecting": received.get("command_fault_active", {}).get("active"),
+            "command_guard": received.get("command_guard"),
+            "controller_command": received.get("controller_command"),
+            "stamped_command": received.get("stamped_command"),
+            "nav_fault_result": received.get("nav_fault_result"),
+            "motion_stall": received.get("motion_stall", {}).get("active"),
+            "bridge_command": received.get("bridge_command"),
+            "estimator_injecting": received.get("estimator_injection", {}).get("active"),
+            "odom_pristine": received.get("odom_pristine"),
+            "map_tf": received.get("map_tf"), "map_tf_pristine": received.get("map_tf_pristine"),
+            "rate": float(os.environ.get("KY123_NAV_REPLAY_RATE", "1")), "clock_s": clock_s,
             "bag": self.bag_info,
             "initial": initial, "world_pose": world_pose,
             "map_pose": to_local_pose(world_pose, origin) if world_pose else None,
@@ -271,8 +321,9 @@ class ImuFusion(Node):
         }
         actual, estimate = (received.get(f"nav_path_{name}", {}) for name in ("actual", "localized"))
         supervisor = received.get("scan_supervisor")
-        blocked = batch["monitor"]["injecting"] or (supervisor and supervisor["injecting"])
-        if blocked:
+        injecting = batch["monitor"]["injecting"] or (supervisor and supervisor["injecting"])
+        fault = (profile.get("supervisor") or {}).get("fault", "dropout")
+        if injecting and fault == "dropout":
             scan = None
         batch["replaying"] = True
         run = batch["runs"][0]
@@ -281,8 +332,8 @@ class ImuFusion(Node):
                    trajectory_xy=[a + b for a,b in zip(actual.get("xy", []), estimate.get("xy", []))],
                    scan=scan, supervisor=supervisor, ros_domain=int(os.environ["ROS_DOMAIN_ID"]),
                    playback_s=max(0, clock_s-(self.bag_info or {}).get("start_s", clock_s)),
-                   command_v_m_s=supervisor["v_out"] if supervisor else None,
-                   command_omega_rad_s=supervisor["w_out"] if supervisor else None)
+                   command_v_m_s=received.get("command", {}).get("linear"),
+                   command_omega_rad_s=received.get("command", {}).get("angular"))
         return batch
 
     def receive_recorded_fusion(self, msg):
@@ -601,6 +652,7 @@ def from_local_pose(pose, origin):
 def odom_fields(msg):
     return {
         "frame": msg.header.frame_id, "child_frame": msg.child_frame_id,
+        "stamp_s": stamp_seconds(msg.header.stamp),
         **pose_fields(msg.pose.pose),
         "linear": finite(msg.twist.twist.linear.x), "angular": finite(msg.twist.twist.angular.z),
     }
@@ -629,6 +681,8 @@ def make_handler(node: ImuFusion):
     batch_file = Path(batch_dir) / "batch.json" if batch_dir else None
     profile = (json.loads((Path(batch_dir) / "profile.json").read_text(encoding="utf-8"))
                if node.nav_replay else None)
+    metrics_file = os.environ.get("KY123_NAV_TRIAL_METRICS")
+    metrics = json.loads(Path(metrics_file).read_text(encoding="utf-8")) if node.nav_replay and metrics_file else None
     if batch_file:
         page = page.replace("<main>", '<main data-nav-batch="true">', 1)
 
@@ -652,7 +706,7 @@ def make_handler(node: ImuFusion):
                     self.respond(503, "Batch belum siap.", "text/plain")
                 else:
                     if node.nav_replay:
-                        content = json.dumps(node.replay_nav_batch(json.loads(content), profile), allow_nan=False)
+                        content = json.dumps(node.replay_nav_batch(json.loads(content), profile, metrics), allow_nan=False)
                     self.respond(200, content, "application/json")
             elif self.path == "/api/state":
                 self.respond(200, json.dumps(node.panel_state(), allow_nan=False), "application/json")
