@@ -60,3 +60,10 @@ Lihat [urutan terminal dan uji satu goal dengan peta baseline](work/tower2_world
 Kode sumber utama: [generator model](WheelChairSimul/generate_mysella_ky123.py), [SDF KY123](WheelChairSimul/wheelchair_simul/models/mysella_ky123/model.sdf), [layout Tower 2](work/tower2_world_plan/layout_v2.py), [generator world](work/tower2_world_plan/build_world.py), [penggabung KY123](work/tower2_world_plan/build_combined.py), [bridge ROS](work/tower2_world_plan/ros_stage1/bridge.yaml), dan [parameter SLAM](work/tower2_world_plan/ros_stage2/slam_params.yaml).
 
 Semua dimensi yang berasal dari sketsa/foto adalah **baseline simulasi**, belum pengukuran metrologi kursi fisik. Satuan geometri SDF dan denah: meter; massa: kilogram; sudut: radian.
+
+## Sprint simulasi P0–M5-lite
+
+[Status milestone dan output terbaru](docs/progress.md#status-milestone-simulasi) ·
+[Laporan hasil, grafik, dan panduan replay Gazebo/RViz/web](docs/ky123-sprint-progress.md).
+
+Gate operasional P0–M4 dan M5-lite sudah lulus di simulator. Tahap berikutnya adalah M5 penuh.

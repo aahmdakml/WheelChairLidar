@@ -18,6 +18,11 @@
   button[aria-pressed="true"] { background: #246745; }
   .replay-table { width: 100%; border-collapse: collapse; font-size: .88rem; font-variant-numeric: tabular-nums; }
   .replay-table th, .replay-table td { padding: 8px 4px; text-align: left; border-bottom: 1px solid #344652; }
+  .replay-layout { display: grid; gap: 12px; margin: 14px 0; }
+  .replay-layout[hidden] { display: none; }
+  .replay-layout h3 { margin: 0 0 10px; }
+  .replay-overflow { overflow-x: auto; }
+  .replay-layout summary { cursor: pointer; }
   .healthy { color: #6de2a5; }
   .degraded { color: #ffcf75; }
   .fault { color: #ffa097; }
@@ -26,7 +31,48 @@
   <h1>KY123 · Monitor sensor</h1>
   <p id="connection" role="status">Menghubungkan ke ROS…</p>
   <section id="nav-batch-panel" hidden>
-    <h2>Batch navigasi KY123</h2>
+    <h2 id="nav-batch-title">Batch navigasi KY123</h2>
+    <div id="nav-monitor" class="replay-layout" hidden>
+      <section>
+        <h3>Percobaan</h3>
+        <p id="nav-monitor-info"></p>
+        <p id="nav-monitor-action"></p>
+        <p id="nav-monitor-error"></p>
+        <p id="nav-monitor-fault"></p>
+      </section>
+      <section class="replay-overflow">
+        <h3>Posisi awal, pose sekarang, dan target</h3>
+        <p>Koordinat relatif memakai titik dan arah pose Gazebo pertama di bag. Yaw diukur terhadap sumbu +X frame terkait.</p>
+        <table class="replay-table">
+          <thead><tr><th>Pose</th><th>Frame</th><th>X (m)</th><th>Y (m)</th><th>Z (m)</th><th>Yaw (°)</th></tr></thead>
+          <tbody id="nav-monitor-poses"></tbody>
+        </table>
+        <p id="nav-monitor-plan"></p>
+      </section>
+      <section class="replay-overflow">
+        <h3>Multi-IMU</h3>
+        <table class="replay-table">
+          <thead><tr><th>Sumber</th><th>Gyro X / Y / Z (rad/s)</th><th>Akselerasi X / Y / Z (m/s²)</th><th>Stamp (s)</th><th>Penggunaan</th></tr></thead>
+          <tbody id="nav-monitor-imu"></tbody>
+        </table>
+      </section>
+      <section class="replay-overflow">
+        <h3>Odometri, roda, dan perintah gerak</h3>
+        <table class="replay-table">
+          <thead><tr><th>Sumber</th><th>Frame</th><th>vₓ (m/s)</th><th>ωz (rad/s)</th></tr></thead>
+          <tbody id="nav-monitor-twist"></tbody>
+        </table>
+        <table class="replay-table">
+          <thead><tr><th>Roda</th><th>Sudut (rad)</th><th>Kecepatan (rad/s)</th></tr></thead>
+          <tbody id="nav-monitor-wheel"></tbody>
+        </table>
+      </section>
+      <details>
+        <summary>Isi rosbag</summary>
+        <table class="replay-table"><thead><tr><th>Topik</th><th>Pesan</th></tr></thead><tbody id="nav-monitor-inventory"></tbody></table>
+      </details>
+    </div>
+    <h3 id="nav-monitor-archive" hidden>Hasil akhir tersimpan</h3>
     <p id="nav-batch-goal"></p>
     <div style="overflow:auto">
       <table class="replay-table">
@@ -43,7 +89,20 @@
         <span style="color:#99e586">Pose Nav2</span></p>
       <canvas id="nav-batch-trajectory" width="640" height="245" aria-label="Posisi X dalam meter terhadap waktu simulasi"></canvas>
     </section>
+    <section id="nav-batch-xy" hidden>
+      <h3>Lintasan di peta</h3>
+      <p><span style="color:#ffb556">Gazebo aktual</span> · <span style="color:#99e586">Pose Nav2</span>
+        <span id="nav-monitor-plan-key" hidden> · <span style="color:#78c5ff">/plan terbaru</span></span></p>
+      <canvas id="nav-batch-track" width="640" height="245" aria-label="Lintasan aktual dan estimasi dalam meter"></canvas>
+    </section>
+    <h3>LiDAR /scan</h3>
+    <p id="nav-monitor-scan" hidden></p>
     <canvas id="nav-batch-scan" width="600" height="325" style="max-width:600px" aria-label="LiDAR run terpilih"></canvas>
+    <section id="nav-monitor-raw" hidden>
+      <h3>LiDAR mentah sebelum supervisor</h3>
+      <p id="nav-monitor-raw-status"></p>
+      <canvas id="nav-monitor-raw-scan" width="600" height="325" style="max-width:600px" aria-label="LiDAR mentah"></canvas>
+    </section>
     <small id="nav-batch-pending"></small>
   </section>
   <section id="trial-panel" style="margin-bottom:16px">
@@ -617,18 +676,173 @@
     ctx.lineWidth = 1;
   }
 
+  function renderBatchTrack(samples = [], goal, plan = []) {
+    if (!Array.isArray(samples)) samples = [];
+    element('nav-batch-xy').hidden = !samples.length && !plan.length;
+    if (element('nav-batch-xy').hidden) return;
+    const ctx = element('nav-batch-track').getContext('2d');
+    const points = [goal.slice(0, 2), ...plan, ...samples.map((row) => row.slice(0, 2)),
+                    ...samples.map((row) => row.slice(2, 4))];
+    const xs = points.map((p) => p[0]), ys = points.map((p) => p[1]);
+    const minX = Math.min(...xs), maxX = Math.max(...xs);
+    const minY = Math.min(...ys), maxY = Math.max(...ys);
+    const scale = Math.min(552 / (maxX - minX + 0.5), 170 / (maxY - minY + 0.5));
+    const x = (v) => 320 + (v - (minX + maxX) / 2) * scale;
+    const y = (v) => 118 - (v - (minY + maxY) / 2) * scale;
+    ctx.clearRect(0, 0, 640, 245);
+    ctx.font = '12px sans-serif';
+    ctx.fillStyle = '#c6d3dd';
+    ctx.fillText('Koordinat map (m) · +X kanan · +Y atas', 20, 28);
+    ctx.strokeStyle = '#344652';
+    ctx.lineWidth = 1;
+    for (let gridX = Math.ceil(minX); gridX <= maxX; gridX++) {
+      ctx.beginPath(); ctx.moveTo(x(gridX), 39); ctx.lineTo(x(gridX), 200); ctx.stroke();
+      ctx.fillText(gridX.toFixed(0), x(gridX), 213);
+    }
+    for (let gridY = Math.ceil(minY); gridY <= maxY; gridY++) {
+      ctx.beginPath(); ctx.moveTo(30, y(gridY)); ctx.lineTo(610, y(gridY)); ctx.stroke();
+      ctx.fillText(gridY.toFixed(0), 20, y(gridY) - 3);
+    }
+    [0, 2].forEach((offset) => {
+      ctx.strokeStyle = offset === 0 ? '#ffb556' : '#99e586';
+      ctx.lineWidth = 2;
+      ctx.setLineDash(offset === 0 ? [] : [5, 4]);
+      ctx.beginPath();
+      samples.forEach((row, i) => {
+        const px = x(row[offset]), py = y(row[offset + 1]);
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+    });
+    ctx.strokeStyle = '#78c5ff';
+    ctx.setLineDash([2, 4]);
+    ctx.beginPath();
+    plan.forEach(([px, py], index) => {
+      if (index === 0) ctx.moveTo(x(px), y(py));
+      else ctx.lineTo(x(px), y(py));
+    });
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#dde3e8';
+    ctx.fillText('× Goal', x(goal[0]), y(goal[1]) + 4);
+  }
+
+  const poseRow = (label, frame, pose) => [label, frame, number(pose?.x, 3), number(pose?.y, 3),
+    number(pose?.z, 3), number(pose?.yaw == null ? null : pose.yaw * 180 / Math.PI, 2)];
+
+  function renderNavMonitor(batch, run) {
+    const data = batch.monitor;
+    element('nav-monitor').hidden = false;
+    element('nav-monitor-archive').hidden = false;
+    element('nav-batch-title').textContent = 'Replay ' + data.scenario + ' · KY123';
+    element('nav-monitor-plan-key').hidden = false;
+    element('nav-monitor-scan').hidden = false;
+    element('nav-monitor-info').textContent = [
+      'Playback ' + number(run.playback_s, 2) + ' / ' + number(data.bag?.duration_s, 2) + ' s',
+      data.rate + '× · domain ' + run.ros_domain,
+      run.variant, 'Encoder ' + (run.encoder ? 'ON' : 'OFF'),
+      'Peta ' + data.map_baseline, 'Seed ' + (batch.seed ?? '—'),
+      data.obstacles.map(([name]) => name).join(', '),
+    ].filter(Boolean).join(' · ');
+    const actions = {0:'Tidak diketahui', 1:'Diterima', 2:'Menjalankan goal', 3:'Membatalkan',
+      4:'Goal tercapai', 5:'Goal dibatalkan', 6:'Goal gagal'};
+    element('nav-monitor-action').textContent = 'Nav2 · ' + (actions[data.action] ?? 'Menunggu status') +
+      ' · sisa ' + number(data.feedback?.remaining_m, 2) + ' m · recovery ' + (data.feedback?.recoveries ?? '—');
+    const actual = data.map_pose, estimate = run.estimate;
+    const xyError = actual && estimate ? Math.hypot(actual.x - estimate[0], actual.y - estimate[1]) : null;
+    const yawDelta = actual && estimate ? actual.yaw - estimate[2] : null;
+    const yawError = yawDelta == null ? null : Math.abs(Math.atan2(Math.sin(yawDelta), Math.cos(yawDelta))) * 180 / Math.PI;
+    element('nav-monitor-error').textContent =
+      'Selisih pose terakhir di map · XY ' + number(xyError, 3) + ' m · yaw ' + number(yawError, 2) +
+      '° | Hasil arsip · galat goal aktual ' + number(run.actual_goal_error_m, 3) +
+      ' m / ' + number(run.actual_goal_yaw_error_deg, 2) + '°';
+    const supervisor = run.supervisor;
+    element('nav-monitor-fault').className = supervisor?.state === 'critical' ? 'fault' :
+      supervisor?.state === 'warning' ? 'degraded' : '';
+    const fault = data.fault_config;
+    element('nav-monitor-fault').textContent = fault ? [
+      'Dropout terjadwal ' + number(fault.duration_s, 2) + ' s',
+      supervisor ? ('Supervisor ' + supervisor.state + ' · izin gerak ' + (supervisor.permit ? 'aktif' : 'dicabut')) :
+        'Menunggu supervisor',
+      data.injecting == null ? '' : (data.injecting ? 'Injeksi aktif' : 'Injeksi nonaktif'),
+      supervisor ? 'Usia /scan ' + number(supervisor.scan_age_s, 2) + ' s' : '',
+    ].filter(Boolean).join(' · ') : '';
+
+    const spawn = data.spawn && {x:data.spawn[0], y:data.spawn[1], z:data.spawn[2], yaw:data.spawn[5]};
+    const goal = {x:batch.goal[0], y:batch.goal[1], yaw:batch.goal[2]};
+    tableRows('nav-monitor-poses', [
+      poseRow('Spawn konfigurasi', 'Gazebo world', spawn),
+      poseRow('Pose awal terekam', 'Gazebo world', data.initial),
+      poseRow('Aktual absolut', 'Gazebo world', data.world_pose),
+      poseRow('Aktual di peta', 'map', actual),
+      poseRow('Aktual relatif', 'Pose awal terekam', data.relative_pose),
+      poseRow('Estimasi Nav2 (base_link)', 'map', estimate && {x:estimate[0], y:estimate[1], yaw:estimate[2]}),
+      poseRow('Pose SLAM /pose', data.slam?.frame ?? '—', data.slam),
+      poseRow('Pose /odom', data.odom?.frame ?? '—', data.odom),
+      poseRow('Pose /odom_rf2o', data.rf2o?.frame ?? '—', data.rf2o),
+      poseRow('Target akhir konfigurasi', 'map', goal),
+      poseRow('Target akhir absolut', 'Gazebo world', data.goal_world),
+      poseRow('Target akhir relatif', 'Pose awal terekam', data.goal_relative),
+      poseRow('Target aktif /batch/goal', data.recorded_goal?.frame ?? '—', data.recorded_goal),
+      poseRow('Ujung /plan', data.plan?.frame ?? '—', data.plan?.end),
+    ]);
+    element('nav-monitor-plan').textContent = data.plan ?
+      '/plan · ' + data.plan.xy.length + ' titik · ' + data.plan.updates + ' pesan sejauh ini' :
+      'Menunggu rencana Nav2.';
+
+    const vector = (v) => v?.map((n) => number(n, 3)).join(' / ') ?? '—';
+    const imuRow = (name, sample, status) => [name, vector(sample?.gyro), vector(sample?.accel),
+      number(sample?.stamp_s, 3), sample ? status : 'Belum ada sampel'];
+    const accepted = data.fusion?.accepted;
+    tableRows('nav-monitor-imu', [
+      ...[1, 2, 3, 4].map((i) => imuRow('IMU ' + i, data.imu[i],
+        accepted?.map(Number).includes(i) ? 'Dipakai fusion' : accepted ? 'Terekam' : 'Menunggu status fusion')),
+      imuRow('IMU fusion', data.fused_imu, data.fusion?.state ?? 'Keluaran fusion'),
+    ]);
+
+    tableRows('nav-monitor-twist', [
+      ['/odom', data.odom?.child_frame ?? '—', number(data.odom?.linear, 3), number(data.odom?.angular, 3)],
+      ['/odom_rf2o', data.rf2o?.child_frame ?? '—', number(data.rf2o?.linear, 3), number(data.rf2o?.angular, 3)],
+      ['Keluaran /cmd_vel', '—', number(data.command?.linear, 3), number(data.command?.angular, 3)],
+      ['Usulan Nav2 sebelum supervisor', '—', number(data.nav_command?.linear, 3), number(data.nav_command?.angular, 3)],
+    ]);
+    tableRows('nav-monitor-wheel', ['left', 'right'].map((side) => {
+      const wheel = data.wheel?.[side + '_drive_joint'];
+      return [side === 'left' ? 'Kiri' : 'Kanan', number(wheel?.position, 3), number(wheel?.velocity, 3)];
+    }));
+
+    const scanInfo = (scan) => scan ? scan.frame + ' · ' + scan.hits + ' / ' + scan.sample_count + ' pantulan' +
+      ' · cakupan ' + number((scan.angle_max - scan.angle_min) * 180 / Math.PI, 1) + '° · rentang ' +
+      number(scan.range_min, 2) + '–' + number(scan.range_max, 2) + ' m · depan 0° ' + number(scan.forward, 2) +
+      ' m · terdekat ±5° ' + number(scan.front_nearest, 2) + ' m · stamp ' + number(scan.stamp_s, 2) + ' s' :
+      'Menunggu scan.';
+    element('nav-monitor-scan').textContent = run.scan ? scanInfo(run.scan) :
+      data.injecting ? 'Aliran /scan terputus. Sampel terakhir ' + number(data.last_scan?.stamp_s, 2) + ' s.' :
+      scanInfo(null);
+    element('nav-monitor-raw').hidden = !fault;
+    if (fault) {
+      scanPlot(data.raw_scan, true, 'nav-monitor-raw-scan');
+      element('nav-monitor-raw-status').textContent = scanInfo(data.raw_scan);
+    }
+    if (!element('nav-monitor-inventory').rows.length && data.bag) {
+      tableRows('nav-monitor-inventory', data.bag.topics.map((topic) => [topic.name, topic.count]));
+    }
+  }
+
   async function refreshBatch() {
     try {
       const response = await fetch('/api/batch');
       if (!response.ok) throw new Error('batch unavailable');
       const batch = await response.json();
       const done = batch.runs.filter((r) => !['queued','startup','observing','navigating'].includes(r.phase)).length;
-      element('connection').textContent = 'Batch ' + batch.id + ' · ' + done + '/' + batch.runs.length + ' selesai';
+      element('connection').textContent = batch.replaying ? 'Replay rosbag · ' + batch.id :
+        'Batch ' + batch.id + ' · ' + done + '/' + batch.runs.length + ' selesai';
       element('nav-batch-goal').textContent = 'Goal di map · X ' + number(batch.goal[0]) + ' m · Y ' +
         number(batch.goal[1]) + ' m · yaw ' + number(batch.goal[2] * 180 / Math.PI, 1) +
         '° · seed ' + (batch.seed ?? '—') + ' · slot aktif ' + (batch.jobs ?? '—');
       const statuses = {queued:'Antre',startup:'Menyiapkan',observing:'Menunggu goal',navigating:'Navigasi',succeeded:'Nav2 berhasil',
-        goal_failed:'Nav2 gagal',failed:'Gagal',timeout:'Habis waktu'};
+        goal_failed:'Nav2 gagal',fault_stopped:'Scan hilang · berhenti',failed:'Gagal',timeout:'Habis waktu'};
       tableRows('nav-batch-runs', batch.runs.map((r) => [
         r.variant, statuses[r.phase] ?? r.phase, number(r.sim_elapsed_s, 1), number(r.xy_error_m, 3),
         number(r.rmse_xy_m, 3), number(r.rmse_yaw_deg, 2), number(r.actual_goal_error_m, 3),
@@ -642,9 +856,13 @@
       if (run) {
         scanPlot(run.scan, true, 'nav-batch-scan');
         renderBatchMotion(run.trajectory);
+        const plan = batch.monitor?.plan;
+        renderBatchTrack(run.trajectory_xy, batch.goal, plan?.frame === 'map' ? plan.xy : []);
+        if (batch.monitor) renderNavMonitor(batch, run);
         const pose = (p) => p?.map((v) => number(v, 3)).join(', ') ?? '—';
         element('nav-batch-detail').textContent = [
-          'ROS domain ' + run.ros_domain + ' · partisi Gazebo ' + run.gz_partition,
+          batch.replaying ? 'Waktu playback ' + number(run.playback_s, 1) + ' s · domain ROS ' + run.ros_domain :
+            'ROS domain ' + run.ros_domain + ' · partisi Gazebo ' + run.gz_partition,
           'Aktual (X, Y, yaw rad) ' + pose(run.actual) + ' · estimasi ' + pose(run.estimate),
           run.rf2o_pose ? 'RF2O mentah ' + pose(run.rf2o_pose) +
             ' · galat XY ' + number(run.rf2o_xy_error_m, 3) + ' m' : '',
@@ -655,6 +873,10 @@
           'Sisa goal menurut Nav2 ' + number(run.remaining_m, 2) + ' m · real-time factor ' + number(run.rtf_mean),
           run.attempt > 1 ? 'Ulangan ' + run.attempt + ' · ' + run.parallel_slots +
             ' slot · status awal ' + run.original_phase : '',
+          run.supervisor ? 'Supervisor · ' + run.supervisor.state + ' · izin ' +
+            (run.supervisor.permit ? 'aktif' : 'dicabut') +
+            (run.supervisor.injecting ? ' · scan diputus' : ' · jalur scan terbuka') + ' · usia scan ' +
+            number(run.supervisor.scan_age_s, 2) + ' s' : '',
           run.bag || '', run.error || ''
         ].filter(Boolean).join('\n');
       }
@@ -663,7 +885,7 @@
     } catch {
       element('connection').textContent = 'Menunggu pembaruan batch…';
     } finally {
-      setTimeout(refreshBatch, 500);
+      setTimeout(refreshBatch, element('nav-monitor').hidden ? 500 : 200);
     }
   }
 

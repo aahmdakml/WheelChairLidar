@@ -1,15 +1,23 @@
 # Progres dan bukti simulasi
 
-Status dokumentasi: 17 Desember 2026. Untuk naskah proposal, tabel hasil, dan gambar beranotasi, lihat [dokumentasi proposal KY123](proposal-ky123.md).
+Diperbarui 20 Desember 2026. [Laporan sprint dan panduan replay](ky123-sprint-progress.md) · [Dokumentasi proposal](proposal-ky123.md)
 
-| Tahap | Status yang dibuktikan | Bukti |
+## Status milestone simulasi
+
+| Tahap | Status | Output utama |
 |---|---|---|
-| Model KY123 dan world Tower 2 v2 | Berjalan di Gazebo, termasuk kendali keyboard | [Model](../WheelChairSimul/wheelchair_simul/models/mysella_ky123/model.sdf) · [World](../outputs/tower2_world_v2/preview_top.png) |
-| LiDAR, odometri ON/OFF, tiga IMU dan TF | Data ROS 2 dan dashboard diamati selama simulasi dan replay | [Bridge](../work/tower2_world_plan/ros_stage1/bridge.yaml) · [Panel](../work/tower2_world_plan/ros_stage3/README.md) |
-| Mapping dan rosbag | Peta baseline dan pose graph tersimpan, replay diuji pada bag pengguna | [Occupancy map](assets/proposal/peta-baseline.png) |
-| Localization | Uji encoder OFF dan ON ulang tersedia. ON pertama disimpan sebagai kasus diagnostik | [Overlay](assets/proposal/localization-encoder-ab.png) · [CSV](proposal-data/localization-encoder.csv) |
-| Nav2 | Uji goal 1,5 m berstatus Succeeded. Pose akhir SLAM dan Gazebo dievaluasi terpisah | [Plot](assets/proposal/nav2-goal-pendek.png) · [Keluaran analisis](proposal-data/nav2-review-2.txt) |
-| Cartographer 2D, Raspberry Pi/ESP32, safety switching fisik | Rancangan dan pengujian selanjutnya | [Batas dan rencana](proposal-ky123.md#5-bukti-replikasi-dan-tahap-lanjutan) |
+| P0 | Lulus operasional | Smoke test sensor, TF, ground truth Gazebo, dan rosbag. |
+| M1 · Odometri | Lulus operasional | Replay tanpa encoder. RMSE XY pilot 6,2 mm untuk RF2O dan 8,4 mm untuk RF2O + EKF + gyro 1 IMU. [Grafik](assets/ky123-m1-m6/m1-odometry.png) |
+| M2 · Mapping dan localization | Lulus operasional | Peta pilot 5 cm, pose graph termuat ulang, dan RMSE XY localization sekitar 1,1 cm pada pilot. |
+| M3 · Goal nominal | Lulus operasional | Goal 1,50 m dengan galat akhir aktual 3,0 cm dan 0,0095 rad. [Grafik](assets/ky123-m1-m6/m3-nominal.png) |
+| M4 · Obstacle avoidance | Lulus operasional | A8 replan memutari obstacle, galat akhir 1,0 cm dan 0,107 rad dengan clearance 17,0 cm. A9 abort sesuai skenario jalur tertutup. [Grafik A8](assets/ky123-m1-m6/a8-replan-axle.png) |
+| M5-lite · Scan dropout | Lulus operasional | Baseline 60 s tanpa warning/critical. D1–D3 berhenti dan tidak lanjut otomatis setelah scan pulih. [Timeline](assets/ky123-m1-m6/m5-scan-dropout.png) · [CSV](assets/ky123-m1-m6/m5-scan-dropout.csv) |
+| M5 penuh · Failure awareness | Berikutnya | Pembanding F0/F1/F2, fault lintas layer, watchdog/deadman, dan benchmark berpasangan. |
+| M6 · Reliabilitas terintegrasi | Menunggu M5 penuh | Rute panjang R-CL, misi baru setelah pemulihan, uji berulang, dan endurance. |
+
+**Output terbaru.** Replay A8/D3 sudah tersedia di Gazebo, RViz, dan web. Dashboard memperlihatkan empat IMU mentah, keluaran fusion, LiDAR, roda, odometri, perintah gerak, hasil trial, koordinat absolut/relatif, pose awal, target, dan perubahan plan. Bag A8/D3 memakai IMU 1 untuk fusion. Replay D3 sudah ditinjau pengguna. [Detail replay dan lokasi bukti](ky123-sprint-progress.md#output-replay-terbaru)
+
+Kelulusan di tabel berlaku untuk gate operasional simulator. Benchmark final dan pengujian Raspberry Pi/ESP32 serta peralihan kendali fisik masih terbuka.
 
 ## Galeri bukti dan jejak iterasi
 
@@ -33,6 +41,4 @@ Status dokumentasi: 17 Desember 2026. Untuk naskah proposal, tabel hasil, dan ga
 
 ## Tahap selanjutnya
 
-1. Jalankan ulang ON dan OFF dari pose dan urutan perintah yang sama. Rekam pose aktual Gazebo untuk menghitung galat posisi dan yaw.
-2. Perluas uji goal dari lorong lurus ke belokan, rintangan, dan bukaan dengan ruang bebas terukur.
-3. Bandingkan algoritma dan beban pada perangkat target. Lanjutkan uji penanganan gangguan dan perpindahan kendali pada prototipe yang terpisah.
+M5 penuh dimulai dari pembanding scan dropout pada kondisi nominal dan fault yang sepadan. Gunakan hasil itu untuk memeriksa latency deteksi, cabut izin, waktu dan jarak berhenti, false alarm, serta perilaku setelah sensor pulih. Setelah itu lanjutkan fault IMU, odometri/TF, Nav2, dan watchdog/deadman. [Urutan kerja M5 penuh](ky123-sprint-progress.md#pekerjaan-tersisa)

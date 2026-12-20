@@ -1,0 +1,5 @@
+trial,type,status,duration_s,warning_count,critical_count,detection_latency_s,stop_latency_from_fault_s,stop_latency_from_detection_s,stop_distance_m,resumed,samples_with_fresh_scan_after_recovery,bag_complete,pass
+N0,nominal,succeeded,60.0,0,0,,,,,,,True,True
+D1,scan_dropout,fault_stopped,,,,0.7,0.65,-0.05,0.12272272881722347,False,30,True,True
+D2,scan_dropout,fault_stopped,,,,0.65,0.55,-0.1,0.10283143174534023,False,30,True,True
+D3,scan_dropout,fault_stopped,,,,0.75,0.65,-0.1,0.1228356124703443,False,30,True,True

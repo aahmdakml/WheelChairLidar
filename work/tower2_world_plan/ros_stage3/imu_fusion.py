@@ -15,8 +15,9 @@ from pathlib import Path
 
 import rclpy
 import yaml
-from geometry_msgs.msg import PoseWithCovarianceStamped, Twist
-from nav_msgs.msg import OccupancyGrid, Odometry
+from action_msgs.msg import GoalStatusArray
+from geometry_msgs.msg import Pose, PoseStamped, PoseWithCovarianceStamped, Twist
+from nav_msgs.msg import OccupancyGrid, Odometry, Path as PathMsg
 from rclpy.clock import Clock
 from rclpy.clock_type import ClockType
 from rclpy.executors import ExternalShutdownException
@@ -25,6 +26,7 @@ from rclpy.qos import DurabilityPolicy, QoSProfile, qos_profile_sensor_data
 from sensor_msgs.msg import Imu, JointState, LaserScan
 from std_msgs.msg import Bool, String
 from std_srvs.srv import SetBool
+from tf2_msgs.msg import TFMessage
 
 from imu_fusion_core import ImuSample, fuse
 
@@ -44,9 +46,11 @@ class ImuFusion(Node):
     def __init__(self, replay=False, rf2o=False, rf2o_trial=False):
         super().__init__("ky123_sensor_replay" if replay else "ky123_imu_fusion")
         self.replay = replay
+        self.nav_replay = replay and os.environ.get("KY123_NAV_REPLAY") == "1"
         self.rf2o = rf2o
         self.rf2o_trial = rf2o_trial
         self.recorded_fusion = None
+        self.first_world_pose = None
         self.map_cells = None
         self.map_revision = 0
         self.bag_info = None
@@ -85,7 +89,7 @@ class ImuFusion(Node):
             (Odometry, "/odom", self.receive_odom),
         ):
             self.create_subscription(message_type, topic, callback, qos_profile_sensor_data)
-        for sensor_id in self.enabled:
+        for sensor_id in (range(1, 5) if self.nav_replay else self.enabled):
             self.create_subscription(
                 Imu, f"/imu_{sensor_id}/raw",
                 lambda msg, sid=sensor_id: self.receive(sid, msg),
@@ -98,6 +102,28 @@ class ImuFusion(Node):
             self.create_subscription(PoseWithCovarianceStamped, "/pose", self.receive_slam_pose, 10)
             self.create_subscription(Odometry, "/odom_gazebo", self.receive_reference_odom, 10)
             self.create_subscription(Twist, "/cmd_vel_observed", self.receive_command, 10)
+            if self.nav_replay:
+                from nav2_msgs.action import NavigateToPose
+
+                for name in ("actual", "localized"):
+                    self.create_subscription(PathMsg, f"/batch/{name}_path",
+                                             lambda msg, label=name: self.receive_nav_path(label, msg), 10)
+                self.create_subscription(String, "/batch/scan_supervisor", self.receive_supervisor, 10)
+                for kind, topic, callback in (
+                    (TFMessage, "/gazebo/ky123_pose", self.receive_world_pose),
+                    (Odometry, "/odom_rf2o", self.receive_rf2o),
+                    (PathMsg, "/plan", self.receive_plan),
+                    (PoseStamped, "/batch/goal", self.receive_goal),
+                    (LaserScan, "/batch/raw_scan", lambda msg: self.receive_scan(msg, "raw_scan")),
+                    (Bool, "/batch/inject_scan_dropout",
+                     lambda msg: self.store_reading("injection", {"active": msg.data})),
+                    (Twist, "/replay/cmd_vel", self.receive_command),
+                    (Twist, "/batch/nav_cmd_vel", lambda msg: self.receive_command(msg, "nav_command")),
+                    (GoalStatusArray, "/navigate_to_pose/_action/status", self.receive_action_status),
+                    (NavigateToPose.Impl.FeedbackMessage, "/navigate_to_pose/_action/feedback",
+                     self.receive_action_feedback),
+                ):
+                    self.create_subscription(kind, topic, callback, qos_profile_sensor_data)
             return
         self.encoder_client = self.create_client(SetBool, "/odom/set_encoder")
         self.pub_fused = self.create_publisher(Imu, "/imu/data_fused", 10)
@@ -146,19 +172,123 @@ class ImuFusion(Node):
     def receive_reference_odom(self, msg):
         self.store_reading("reference_odom", odom_fields(msg))
 
-    def receive_command(self, msg):
-        self.store_reading("command", {
+    def receive_command(self, msg, label="command"):
+        self.store_reading(label, {
             "linear": finite(msg.linear.x), "angular": finite(msg.angular.z),
         })
 
     def receive_replayed_imu(self, msg):
         self.store_reading("fused_imu", {
+            "frame": msg.header.frame_id,
+            "stamp_s": stamp_seconds(msg.header.stamp),
             "gyro": vector_fields(msg.angular_velocity),
             "accel": vector_fields(msg.linear_acceleration),
         })
 
+    def receive_nav_path(self, label, msg):
+        data = [pose_fields(item.pose) for item in msg.poses]
+        if data:
+            self.store_reading(f"nav_path_{label}", {"xy": [[v["x"], v["y"]] for v in data],
+                                                     "last": data[-1]})
+
+    def receive_world_pose(self, msg):
+        for item in msg.transforms:
+            if item.child_frame_id != "mysella_ky123":
+                continue
+            pose = Pose()
+            position = item.transform.translation
+            pose.position.x, pose.position.y, pose.position.z = position.x, position.y, position.z
+            pose.orientation = item.transform.rotation
+            reading = {**pose_fields(pose), "z": finite(position.z),
+                       "stamp_s": stamp_seconds(item.header.stamp)}
+            with self.lock:
+                if self.first_world_pose is None:
+                    self.first_world_pose = reading
+                self.telemetry["world_pose"] = (time.monotonic(), reading)
+            break
+
+    def receive_plan(self, msg):
+        points = [pose_fields(item.pose) for item in msg.poses]
+        with self.lock:
+            previous = self.telemetry.get("plan")
+            updates = previous[1]["updates"] + 1 if previous else 1
+            self.telemetry["plan"] = (time.monotonic(), {
+                "frame": msg.header.frame_id, "xy": [[p["x"], p["y"]] for p in points],
+                "end": points[-1] if points else None, "updates": updates,
+            })
+
+    def receive_goal(self, msg):
+        self.store_reading("goal", {**pose_fields(msg.pose), "frame": msg.header.frame_id})
+
+    def receive_action_status(self, msg):
+        if msg.status_list:
+            self.store_reading("action_status", {"code": msg.status_list[-1].status})
+
+    def receive_action_feedback(self, msg):
+        self.store_reading("feedback", {"remaining_m": finite(msg.feedback.distance_remaining),
+                                        "recoveries": msg.feedback.number_of_recoveries})
+
+    def receive_supervisor(self, msg):
+        self.store_reading("scan_supervisor", json.loads(msg.data))
+
+    def replay_nav_batch(self, batch, profile):
+        clock_s = self.get_clock().now().nanoseconds / 1e9
+        with self.lock:
+            received = {name: value for name, (_, value) in self.telemetry.items()}
+            initial = self.first_world_pose
+            samples = self.samples.copy()
+            fusion = self.recorded_fusion
+        world_pose = received.get("world_pose")
+        origin = profile["world_map_origin"]
+        goal_world = from_local_pose(dict(zip(("x", "y", "yaw"), batch["goal"])), origin)
+        initial_origin = [initial[key] for key in ("x", "y", "yaw")] if initial else None
+        scan = received.get("scan")
+        raw_scan = received.get("raw_scan")
+        batch["monitor"] = {
+            "scenario": profile.get("scenario"), "spawn": profile.get("spawn"),
+            "map_baseline": Path(profile["map_base"]).name,
+            "obstacles": profile.get("obstacles", []), "fault_config": profile.get("supervisor"),
+            "rate": float(os.environ.get("KY123_NAV_REPLAY_RATE", "1")),
+            "bag": self.bag_info,
+            "initial": initial, "world_pose": world_pose,
+            "map_pose": to_local_pose(world_pose, origin) if world_pose else None,
+            "relative_pose": to_local_pose(world_pose, initial_origin) if world_pose and initial_origin else None,
+            "goal_world": goal_world,
+            "goal_relative": to_local_pose(goal_world, initial_origin) if initial_origin else None,
+            "recorded_goal": received.get("goal"), "plan": received.get("plan"),
+            "action": received.get("action_status", {}).get("code"), "feedback": received.get("feedback"),
+            "imu": {i: {"gyro": [finite(v) for v in sample.gyro],
+                        "accel": [finite(v) for v in sample.accel],
+                        "stamp_s": sample.stamp_ns / 1e9} for i, sample in samples.items()},
+            "fused_imu": received.get("fused_imu"), "fusion": fusion,
+            "raw_scan": raw_scan, "last_scan": (
+                {key: value for key, value in scan.items() if key != "ranges"} if scan else None
+            ),
+            "injecting": received.get("injection", {}).get("active"), "wheel": received.get("wheels"),
+            "odom": received.get("odom"), "rf2o": received.get("rf2o"),
+            "slam": received.get("slam_pose"), "command": received.get("command"),
+            "nav_command": received.get("nav_command"),
+        }
+        actual, estimate = (received.get(f"nav_path_{name}", {}) for name in ("actual", "localized"))
+        supervisor = received.get("scan_supervisor")
+        blocked = batch["monitor"]["injecting"] or (supervisor and supervisor["injecting"])
+        if blocked:
+            scan = None
+        batch["replaying"] = True
+        run = batch["runs"][0]
+        run.update(actual=list(actual["last"].values()) if actual else None,
+                   estimate=list(estimate["last"].values()) if estimate else None,
+                   trajectory_xy=[a + b for a,b in zip(actual.get("xy", []), estimate.get("xy", []))],
+                   scan=scan, supervisor=supervisor, ros_domain=int(os.environ["ROS_DOMAIN_ID"]),
+                   playback_s=max(0, clock_s-(self.bag_info or {}).get("start_s", clock_s)),
+                   command_v_m_s=supervisor["v_out"] if supervisor else None,
+                   command_omega_rad_s=supervisor["w_out"] if supervisor else None)
+        return batch
+
     def receive_recorded_fusion(self, msg):
-        self.recorded_fusion = json.loads(msg.data)
+        data = json.loads(msg.data)
+        with self.lock:
+            self.recorded_fusion = data
 
     def receive_mode(self, msg):
         self.encoder_enabled = msg.data
@@ -300,7 +430,7 @@ class ImuFusion(Node):
         with self.lock:
             self.telemetry[name] = (time.monotonic(), reading)
 
-    def receive_scan(self, msg):
+    def receive_scan(self, msg, label="scan"):
         ranges = [
             r if math.isfinite(r) and msg.range_min <= r < msg.range_max else None
             for r in msg.ranges
@@ -315,7 +445,10 @@ class ImuFusion(Node):
             if abs(msg.angle_min + i * msg.angle_increment) <= math.radians(5)
         ]
         front_hits = [value for value in front if value is not None]
-        self.store_reading("scan", {
+        self.store_reading(label, {
+            "stamp_s": stamp_seconds(msg.header.stamp), "frame": msg.header.frame_id,
+            "sample_count": len(ranges), "hits": sum(value is not None for value in ranges),
+            "range_min": msg.range_min,
             "front_samples": len(front), "front_hits": len(front_hits),
             "front_nearest": min(front_hits, default=None),
             "ranges": ranges, "angle_min": msg.angle_min, "angle_max": msg.angle_max,
@@ -446,8 +579,28 @@ def pose_fields(pose):
     return {"x": finite(pose.position.x), "y": finite(pose.position.y), "yaw": finite(yaw)}
 
 
+def stamp_seconds(stamp):
+    return stamp.sec + stamp.nanosec * 1e-9
+
+
+def to_local_pose(pose, origin):
+    x, y = pose["x"] - origin[0], pose["y"] - origin[1]
+    c, s = math.cos(origin[2]), math.sin(origin[2])
+    yaw = pose["yaw"] - origin[2]
+    return {"x": c*x + s*y, "y": -s*x + c*y, "yaw": math.atan2(math.sin(yaw), math.cos(yaw))}
+
+
+def from_local_pose(pose, origin):
+    x, y = pose["x"], pose["y"]
+    c, s = math.cos(origin[2]), math.sin(origin[2])
+    yaw = pose["yaw"] + origin[2]
+    return {"x": origin[0] + c*x - s*y, "y": origin[1] + s*x + c*y,
+            "yaw": math.atan2(math.sin(yaw), math.cos(yaw))}
+
+
 def odom_fields(msg):
     return {
+        "frame": msg.header.frame_id, "child_frame": msg.child_frame_id,
         **pose_fields(msg.pose.pose),
         "linear": finite(msg.twist.twist.linear.x), "angular": finite(msg.twist.twist.angular.z),
     }
@@ -474,6 +627,8 @@ def make_handler(node: ImuFusion):
     page = (HERE / "sensor_panel.html").read_text(encoding="utf-8")
     batch_dir = os.environ.get("KY123_NAV_BATCH_DIR")
     batch_file = Path(batch_dir) / "batch.json" if batch_dir else None
+    profile = (json.loads((Path(batch_dir) / "profile.json").read_text(encoding="utf-8"))
+               if node.nav_replay else None)
     if batch_file:
         page = page.replace("<main>", '<main data-nav-batch="true">', 1)
 
@@ -496,6 +651,8 @@ def make_handler(node: ImuFusion):
                 except FileNotFoundError:
                     self.respond(503, "Batch belum siap.", "text/plain")
                 else:
+                    if node.nav_replay:
+                        content = json.dumps(node.replay_nav_batch(json.loads(content), profile), allow_nan=False)
                     self.respond(200, content, "application/json")
             elif self.path == "/api/state":
                 self.respond(200, json.dumps(node.panel_state(), allow_nan=False), "application/json")

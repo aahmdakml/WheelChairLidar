@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Run an isolated Nav2 stack per variant and aggregate results for the sensor panel."""
 import argparse
+import ast
 import copy
 import csv
 import json
@@ -27,6 +28,7 @@ VARIANTS = {
     "rf2o-baseline": ("rf2o", 0, False, True),
     **{f"{f}-rf2o-imu{n}-wheel-on": (f, n, True, True)
        for f in ("ekf", "ukf") for n in range(1, 5)},
+    "ekf-rf2o-imu1-wheel-off": ("ekf", 1, False, True),
     **{f"{f}-rf2o-imu3-wheel-off": (f, 3, False, True) for f in ("ekf", "ukf")},
     **{f"{f}-imu3-wheel-on": (f, 3, True, False) for f in ("ekf", "ukf")},
 }
@@ -64,7 +66,17 @@ def stop(processes, grace=10):
             break
 
 
-def prepare(directory, show_self_returns):
+def pose_in_map(pose, origin):
+    x, y, yaw = pose
+    origin_x, origin_y, origin_yaw = origin
+    c, s = math.cos(origin_yaw), math.sin(origin_yaw)
+    dx, dy = x - origin_x, y - origin_y
+    return [c * dx + s * dy, -s * dx + c * dy, math.remainder(yaw - origin_yaw, math.tau)]
+
+
+def prepare(directory, show_self_returns, profile=None):
+    profile = profile or {}
+    baseline = Path(profile.get("map_base", BASELINE)).resolve()
     environment = dict(os.environ, TOWER2_WORLD_VERSION="v2", PYTHONDONTWRITEBYTECODE="1")
     subprocess.run([sys.executable, str(WORLD_PLAN / "build_combined.py")], env=environment, check=True)
     tree = ET.parse(OUTPUT / "world_with_ky123.sdf")
@@ -81,14 +93,35 @@ def prepare(directory, show_self_returns):
     fourth.find("pose").text = "-0.14 0.0 0.34 0 0 0"
     fourth.find("topic").text = "/wheelchair/imu/4"
     base.append(fourth)
+    spawn = list(map(float, chair.findtext("pose").split()))
+    if "spawn" in profile:
+        spawn[0], spawn[1], spawn[-1] = profile["spawn"]
+        chair.find("pose").text = " ".join(map(str, spawn))
+    map_origin = profile.get("world_map_origin", [spawn[0], spawn[1], spawn[-1]])
+    profile.update(spawn=spawn, world_map_origin=map_origin, map_base=str(baseline))
+    write_json(directory / "profile.json", profile)
+    for name, x, y, width, depth, height in profile.get("obstacles", []):
+        obstacle = ET.SubElement(tree.find("world"), "model", name=name)
+        ET.SubElement(obstacle, "static").text = "true"
+        ET.SubElement(obstacle, "pose").text = f"{x} {y} {height / 2} 0 0 0"
+        body = ET.SubElement(obstacle, "link", name="body")
+        for tag in ("collision", "visual"):
+            surface = ET.SubElement(body, tag, name=tag)
+            box = ET.SubElement(ET.SubElement(surface, "geometry"), "box")
+            ET.SubElement(box, "size").text = f"{width} {depth} {height}"
+            if tag == "visual":
+                ET.SubElement(ET.SubElement(surface, "material"), "diffuse").text = "0.82 0.31 0.1 1"
     tree.write(directory / "world.sdf", encoding="utf-8", xml_declaration=True)
     bridge = yaml.safe_load((WORLD_PLAN / "ros_rf2o/trial-bridge.yaml").read_text())
     extra = next(entry.copy() for entry in bridge if entry["ros_topic_name"] == "/imu_3/raw")
     extra.update(ros_topic_name="/imu_4/raw", gz_topic_name="/wheelchair/imu/4", frame_id="imu_4_link")
+    if profile.get("supervisor"):
+        next(entry for entry in bridge if entry["ros_topic_name"] == "/scan")["ros_topic_name"] = "/batch/raw_scan"
     yaml_write(directory / "bridge.yaml", bridge + [extra])
     slam = yaml.safe_load((WORLD_PLAN / "ros_stage2/slam_params.yaml").read_text())
     slam["slam_toolbox"]["ros__parameters"].update(
-        mode="localization", map_file_name=str(BASELINE), map_start_pose=[0.0, 0.0, 0.0],
+        mode="localization", map_file_name=str(baseline),
+        map_start_pose=pose_in_map([spawn[0], spawn[1], spawn[-1]], map_origin),
         map_start_at_dock=False, use_map_saver=False, enable_interactive_mode=False,
         scan_buffer_size=3, stack_size_to_use=40000000,
     )
@@ -97,8 +130,34 @@ def prepare(directory, show_self_returns):
     for key in ("bt_navigator", "planner_server", "controller_server"):
         nav[key]["ros__parameters"]["use_sim_time"] = True
     nav["bt_navigator"]["ros__parameters"]["default_nav_to_pose_bt_xml"] = str(HERE / "first_goal.xml")
+    controller = nav["controller_server"]["ros__parameters"]
+    if "controller_xy_tolerance" in profile:
+        controller["goal"]["xy_goal_tolerance"] = profile["controller_xy_tolerance"]
+    if "goal_checker_stateful" in profile:
+        controller["goal"]["stateful"] = profile["goal_checker_stateful"]
+    if "controller_yaw_tolerance" in profile:
+        controller["goal"]["yaw_goal_tolerance"] = profile["controller_yaw_tolerance"]
+    if "control_axle_x_m" in profile:
+        axle_x = profile["control_axle_x_m"]
+        nav["bt_navigator"]["ros__parameters"]["robot_base_frame"] = "drive_axle"
+        for key in ("local_costmap", "global_costmap"):
+            costmap = nav[key][key]["ros__parameters"]
+            costmap["robot_base_frame"] = "drive_axle"
+            costmap["footprint"] = json.dumps([[x-axle_x, y] for x,y in ast.literal_eval(costmap["footprint"])])
+    if profile.get("global_scan"):
+        global_costmap = nav["global_costmap"]["global_costmap"]["ros__parameters"]
+        local_costmap = nav["local_costmap"]["local_costmap"]["ros__parameters"]
+        global_costmap["plugins"].insert(1, "obstacle_layer")
+        global_costmap["obstacle_layer"] = copy.deepcopy(local_costmap["obstacle_layer"])
+        if "global_obstacle_range_m" in profile:
+            global_costmap["obstacle_layer"]["scan"]["obstacle_max_range"] = profile["global_obstacle_range_m"]
+    if profile.get("recovery"):
+        tree_path = HERE / "bounded_recovery.xml"
+        nav["bt_navigator"]["ros__parameters"]["default_nav_to_pose_bt_xml"] = str(tree_path)
+        (directory / tree_path.name).write_bytes(tree_path.read_bytes())
+        nav["bt_navigator"]["ros__parameters"]["default_nav_to_pose_bt_xml"] = str(directory / tree_path.name)
     nav["map_server"] = {"ros__parameters": {
-        "use_sim_time": True, "yaml_filename": str(BASELINE.with_suffix(".yaml")),
+        "use_sim_time": True, "yaml_filename": str(baseline.with_suffix(".yaml")),
         "topic_name": "/nav2/baseline_map", "frame_id": "map",
     }}
     nav["lifecycle_manager_navigation"] = {"ros__parameters": {
@@ -117,6 +176,12 @@ def prepare(directory, show_self_returns):
             "Color": color, "Line Style": "Billboards", "Line Width": 0.025,
             "Topic": {"Value": f"/batch/{topic}_path", "Reliability Policy": "Reliable"},
         })
+    if profile.get("trace_poses"):
+        display = rviz["Visualization Manager"]
+        display["Displays"] = [entry for entry in display["Displays"]
+                               if entry.get("Name") != "RF2O mentah"]
+        view = display["Views"]["Current"]
+        view.update(Scale=90, X=profile.get("view_x", 2.0), Y=profile.get("view_y", -0.2))
     yaml_write(directory / "rf2o-nav.rviz", rviz)
 
 
@@ -137,7 +202,7 @@ def worker(args):
     from rclpy.time import Time
     from rclpy.signals import SignalHandlerOptions
     from sensor_msgs.msg import JointState, LaserScan
-    from std_msgs.msg import String
+    from std_msgs.msg import Bool, String
     from tf2_msgs.msg import TFMessage
     from tf2_ros import Buffer, TransformException, TransformListener
 
@@ -145,8 +210,8 @@ def worker(args):
     folder = root / args.variant
     state_path = folder / "status.json"
     kind, imu_count, encoder, rf2o = VARIANTS[args.variant]
-    x0, y0, _, _, _, yaw0 = json.loads((OUTPUT / "ky123_in_tower2.json").read_text())["spawn_pose_xyz_rpy_m_rad"]
-    c, s = math.cos(yaw0), math.sin(yaw0)
+    profile = json.loads((root / "profile.json").read_text())
+    map_origin = profile["world_map_origin"]
     processes, logfiles = [], []
     bag_process = None
     bag_path = folder / "bag"
@@ -182,9 +247,26 @@ def worker(args):
         "/odom": "nav_msgs/msg/Odometry", "/gazebo/ky123_pose": "tf2_msgs/msg/TFMessage",
         "/batch/goal": "geometry_msgs/msg/PoseStamped",
     }
+    monitor = profile.get("supervisor")
+    injection = None
+    if monitor:
+        injection = node.create_publisher(Bool, "/batch/inject_scan_dropout", 10)
+        required_topics.update({
+            "/batch/raw_scan": "sensor_msgs/msg/LaserScan",
+            "/batch/scan_supervisor": "std_msgs/msg/String",
+            "/cmd_vel": "geometry_msgs/msg/Twist",
+        })
+        if monitor.get("drop_at_s") is not None:
+            required_topics["/batch/inject_scan_dropout"] = "std_msgs/msg/Bool"
+
+        def watchdog_cb(msg):
+            state["supervisor"] = json.loads(msg.data)
+
+        node.create_subscription(String, "/batch/scan_supervisor", watchdog_cb, 10)
     comparisons = {}
-    if kind == "rf2o":
-        for label in ("actual", "rf2o", "localized"):
+    if kind == "rf2o" or profile.get("trace_poses"):
+        labels = ("actual", "rf2o", "localized") if kind == "rf2o" else ("actual", "localized")
+        for label in labels:
             topic = f"/batch/{label}_path"
             publisher = node.create_publisher(PathMsg, topic, 1)
             path = PathMsg()
@@ -205,14 +287,14 @@ def worker(args):
 
     lifecycle = [node.create_client(GetState, f"/{name}/get_state")
                  for name in ("slam_toolbox", "map_server", "planner_server", "controller_server", "bt_navigator")]
-    slam_change = node.create_client(ChangeState, "/slam_toolbox/change_state")
-    slam_state = State.PRIMARY_STATE_UNCONFIGURED
-
-    def on_slam_transition(event):
-        nonlocal slam_state
-        slam_state = event.goal_state.id
-
-    node.create_subscription(TransitionEvent, "/slam_toolbox/transition_event", on_slam_transition, 10)
+    navigation_nodes = ("map_server", "planner_server", "controller_server", "bt_navigator")
+    transition_names = ("slam_toolbox", *navigation_nodes) if profile.get("direct_lifecycle") else ("slam_toolbox",)
+    observed_states = {}
+    transition_clients = {}
+    for name in transition_names:
+        transition_clients[name] = node.create_client(ChangeState, f"/{name}/change_state")
+        node.create_subscription(TransitionEvent, f"/{name}/transition_event",
+                                 lambda event, node_name=name: observed_states.update({node_name: event.goal_state.id}), 10)
     truth = deque(maxlen=20)
     actual = None
     last_stamp = -1
@@ -228,8 +310,7 @@ def worker(args):
         if t is None:
             return
         p = t.transform.translation
-        dx, dy = p.x - x0, p.y - y0
-        pose = [c * dx + s * dy, -s * dx + c * dy, math.remainder(yaw(t.transform.rotation) - yaw0, math.tau)]
+        pose = pose_in_map([p.x, p.y, yaw(t.transform.rotation)], map_origin)
         stamp = timestamp(t.header.stamp)
         actual = (stamp, pose)
         if goal_stamp is not None and stamp >= goal_stamp and stamp - last_stamp >= 200_000_000:
@@ -280,12 +361,52 @@ def worker(args):
             rclpy.spin_once(node, timeout_sec=0.1)
         raise RuntimeError(reason)
 
+    def transition_node(name, transition, target_state):
+        client = transition_clients[name]
+        wait_for(client.service_is_ready, 30, f"Service lifecycle {name} belum siap.")
+        request = ChangeState.Request()
+        request.transition.id = transition
+        response = client.call_async(request)
+        state_client = node.create_client(GetState, f"/{name}/get_state")
+        lookup = None
+        requested_at = time.monotonic()
+
+        def reached():
+            nonlocal lookup, requested_at
+            if observed_states.get(name) == target_state:
+                return True
+            if response.done() and response.result() is not None and response.result().success:
+                return True
+            if lookup is not None and lookup.done() and lookup.result() is not None:
+                if lookup.result().current_state.id == target_state:
+                    return True
+            now = time.monotonic()
+            if now - requested_at >= 0.75 and state_client.service_is_ready():
+                if lookup is not None and not lookup.done():
+                    state_client.remove_pending_request(lookup)
+                lookup = state_client.call_async(GetState.Request())
+                requested_at = now
+            return False
+
+        try:
+            wait_for(reached, 35, f"{name} tidak mencapai state {target_state}.")
+        finally:
+            node.destroy_client(state_client)
+
     try:
         start("gazebo", ["gz", "sim", root / "world.sdf", "-r", "-s", "--headless-rendering", "--seed", str(args.seed)])
         start("bridge", ["ros2", "run", "ros_gz_bridge", "parameter_bridge", "--ros-args",
                          "-p", f"config_file:={root / 'bridge.yaml'}"])
+        if monitor:
+            start("scan_supervisor", [sys.executable, HERE / "scan_supervisor.py", "--ros-args",
+                                      "-p", f"warn_s:={monitor['warn_s']}",
+                                      "-p", f"critical_s:={monitor['critical_s']}"])
         start("lidar_tf", ["ros2", "run", "tf2_ros", "static_transform_publisher",
                            "--x", "0.39", "--z", "0.70", "--frame-id", "base_link", "--child-frame-id", "lidar_link"])
+        if "control_axle_x_m" in profile:
+            start("axle_tf", ["ros2", "run", "tf2_ros", "static_transform_publisher",
+                              "--x", str(profile["control_axle_x_m"]),
+                              "--frame-id", "base_link", "--child-frame-id", "drive_axle"])
         if rf2o:
             overlay = OUTPUT / "experiments/rf2o_ws/install/local_setup.bash"
             rf_params = yaml.safe_load((WORLD_PLAN / "ros_rf2o/rf2o.yaml").read_text())
@@ -314,31 +435,34 @@ def worker(args):
         slam_executable = Path(get_package_prefix("slam_toolbox")) / "lib/slam_toolbox/localization_slam_toolbox_node"
         start("slam", [slam_executable, "--ros-args", "-r", "__node:=slam_toolbox",
                        "--params-file", root / "slam.yaml", "-p", "use_lifecycle_manager:=false"])
-        wait_for(slam_change.service_is_ready, 30, "Service lifecycle SLAM Toolbox belum siap.")
-        for transition, target_state in (
-            (Transition.TRANSITION_CONFIGURE, State.PRIMARY_STATE_INACTIVE),
-            (Transition.TRANSITION_ACTIVATE, State.PRIMARY_STATE_ACTIVE),
-        ):
-            request = ChangeState.Request()
-            request.transition.id = transition
-            # A transition event confirms the state even if the service response is lost.
-            slam_change.call_async(request)
-            wait_for(lambda: slam_state == target_state, 50,
-                     f"SLAM Toolbox tidak mencapai state {target_state}.")
+        transition_node("slam_toolbox", Transition.TRANSITION_CONFIGURE, State.PRIMARY_STATE_INACTIVE)
+        transition_node("slam_toolbox", Transition.TRANSITION_ACTIVATE, State.PRIMARY_STATE_ACTIVE)
         for package, name in (("nav2_map_server", "map_server"), ("nav2_planner", "planner_server"),
                               ("nav2_controller", "controller_server"), ("nav2_bt_navigator", "bt_navigator"),
                               ("nav2_lifecycle_manager", "lifecycle_manager")):
+            if name == "lifecycle_manager" and profile.get("direct_lifecycle"):
+                continue
             node_name = "lifecycle_manager_navigation" if name == "lifecycle_manager" else name
-            start(node_name, ["ros2", "run", package, name, "--ros-args", "-r", f"__node:={node_name}",
-                              "--params-file", root / "nav.yaml"])
-        manager = node.create_client(ManageLifecycleNodes, "/lifecycle_manager_navigation/manage_nodes")
-        wait_for(lambda: manager.service_is_ready() and tf.can_transform("map", "base_link", Time())
-                 and all(client.service_is_ready() for client in lifecycle),
-                 80, "Service Nav2 atau TF localization belum siap.")
-        startup = manager.call_async(ManageLifecycleNodes.Request(command=ManageLifecycleNodes.Request.STARTUP))
-        wait_for(startup.done, 50, "Nav2 timeout saat konfigurasi lifecycle.")
-        if not startup.result().success:
-            raise RuntimeError("Lifecycle manager gagal mengaktifkan Nav2.")
+            command = ["ros2", "run", package, name, "--ros-args", "-r", f"__node:={node_name}",
+                       "--params-file", root / "nav.yaml"]
+            if monitor and name == "controller_server":
+                command += ["-r", "cmd_vel:=/batch/nav_cmd_vel"]
+            start(node_name, command)
+        if profile.get("direct_lifecycle"):
+            for name in navigation_nodes:
+                transition_node(name, Transition.TRANSITION_CONFIGURE, State.PRIMARY_STATE_INACTIVE)
+            wait_for(lambda: tf.can_transform("map", "base_link", Time()), 35, "TF localization belum siap.")
+            for name in navigation_nodes:
+                transition_node(name, Transition.TRANSITION_ACTIVATE, State.PRIMARY_STATE_ACTIVE)
+        else:
+            manager = node.create_client(ManageLifecycleNodes, "/lifecycle_manager_navigation/manage_nodes")
+            wait_for(lambda: manager.service_is_ready() and tf.can_transform("map", "base_link", Time())
+                     and all(client.service_is_ready() for client in lifecycle),
+                     80, "Service Nav2 atau TF localization belum siap.")
+            startup = manager.call_async(ManageLifecycleNodes.Request(command=ManageLifecycleNodes.Request.STARTUP))
+            wait_for(startup.done, 50, "Nav2 timeout saat konfigurasi lifecycle.")
+            if not startup.result().success:
+                raise RuntimeError("Lifecycle manager gagal mengaktifkan Nav2.")
         wait_for(action.server_is_ready, 15, "Action NavigateToPose belum tersedia.")
 
         def all_active():
@@ -351,17 +475,28 @@ def worker(args):
         wait_for(all_active, 50, "Lifecycle Nav2 atau localization belum aktif.")
         topics = ["/tf", "/tf_static", "/cmd_vel", "/wheel_states",
                   "/pose", "/plan", "/map", "/nav2/baseline_map"]
+        if profile.get("global_scan"):
+            topics += ["/global_costmap/costmap", "/local_costmap/costmap"]
         if rf2o and kind != "rf2o":
             topics.append("/odom_rf2o")
+        discovery_optional = {"/plan": "nav_msgs/msg/Path"}
+        if profile.get("global_scan"):
+            discovery_optional.update({topic: "nav_msgs/msg/OccupancyGrid" for topic in
+                                       ("/global_costmap/costmap", "/local_costmap/costmap")})
         static_topics = yaml_write(folder / "record-topics.yaml",
-                                   {"static_topics_and_types_list": list(map(list, required_topics.items()))})
+                                   {"static_topics_and_types_list": list(map(list, (required_topics | discovery_optional).items()))})
+        if monitor:
+            topics.append("/batch/nav_cmd_vel")
+        topics = [name for name in topics if name not in discovery_optional and name not in required_topics]
         if imu_count:
             topics += ["/imu/data_fused", "/imu/fusion_status", *(f"/imu_{i}/raw" for i in range(1, 5))]
         bag_process = start("record", ["ros2", "bag", "record", "--use-sim-time", "--disable-keyboard-controls",
                                        "--include-hidden-topics", "-o", bag_path, "--actions", "/navigate_to_pose",
                                        "--static-topics-path", static_topics, "--topics", *topics,
                                        "--qos-profile-overrides-path", yaml_write(folder / "record-qos.yaml", {
-                                           "/scan": {"history": "keep_last", "depth": 10, "reliability": "best_effort", "durability": "volatile"},
+                                           **{sensor_topic: {"history": "keep_last", "depth": 10,
+                                                             "reliability": "best_effort", "durability": "volatile"}
+                                              for sensor_topic in ("/scan", "/gazebo/ky123_pose", "/clock", "/batch/raw_scan")},
                                            "/batch/goal": {"history": "keep_last", "depth": 1, "reliability": "reliable", "durability": "transient_local"},
                                        })])
         def recorder_ready():
@@ -374,24 +509,54 @@ def worker(args):
             write_json(state_path, {**state, "phase": "observing"})
             ready_at = time.monotonic() + args.observe
             wait_for(lambda: time.monotonic() >= ready_at, args.observe + 2, "Gagal menunggu jendela observasi.")
-        goal = NavigateToPose.Goal()
-        goal.pose = PoseStamped()
-        goal.pose.header.frame_id, goal.pose.header.stamp = "map", node.get_clock().now().to_msg()
-        goal.pose.pose.position.x, goal.pose.pose.position.y = args.goal[:2]
-        goal.pose.pose.orientation.z, goal.pose.pose.orientation.w = math.sin(args.goal[2]/2), math.cos(args.goal[2]/2)
+        if monitor and monitor.get("nominal_s", 0):
+            nominal_ns = node.get_clock().now().nanoseconds
+            state.update(phase="observing", nominal_start_ns=nominal_ns)
+            write_json(state_path, state)
+            wait_for(lambda: node.get_clock().now().nanoseconds >= nominal_ns + monitor["nominal_s"] * 1e9,
+                     145, "Periode nominal supervisor belum selesai.")
+            state["nominal_end_ns"] = node.get_clock().now().nanoseconds
+
+        def navigation_goal(target, *, for_controller=True):
+            goal = NavigateToPose.Goal()
+            goal.pose.header.frame_id = "map"
+            goal.pose.header.stamp = node.get_clock().now().to_msg()
+            x, y, heading = target
+            axle_x = profile.get("control_axle_x_m", 0.0) if for_controller else 0.0
+            goal.pose.pose.position.x = x + axle_x * math.cos(heading)
+            goal.pose.pose.position.y = y + axle_x * math.sin(heading)
+            goal.pose.pose.orientation.z = math.sin(heading / 2)
+            goal.pose.pose.orientation.w = math.cos(heading / 2)
+            return goal
+
+        def dispatch(goal):
+            future = action.send_goal_async(goal, feedback_callback=lambda msg: state.update(
+                remaining_m=float(msg.feedback.distance_remaining)))
+            wait_for(future.done, 10, "Nav2 tidak mengonfirmasi goal.")
+            handle = future.result()
+            if handle is None or not handle.accepted:
+                raise RuntimeError("Goal ditolak Nav2.")
+            return handle, handle.get_result_async()
+
+        goal = navigation_goal(args.goal, for_controller=False)
         goal_stamp = timestamp(goal.pose.header.stamp)
         goal_record.publish(goal.pose)
         state["phase"] = "navigating"
+        approach_distance = profile.get("approach_distance_m")
+        if approach_distance is not None:
+            gx, gy, yaw_goal = args.goal
+            approach = [gx - approach_distance * math.cos(yaw_goal),
+                        gy - approach_distance * math.sin(yaw_goal), yaw_goal]
+            state["approach_goal"] = approach
+            state["navigation_stage"] = "approach"
+        else:
+            state["navigation_stage"] = "final"
         write_json(state_path, state)
-        future = action.send_goal_async(goal, feedback_callback=lambda msg: state.update(
-            remaining_m=float(msg.feedback.distance_remaining)))
-        wait_for(future.done, 10, "Nav2 tidak mengonfirmasi goal.")
-        goal_handle = future.result()
-        if not goal_handle.accepted:
-            raise RuntimeError("Goal ditolak Nav2.")
-        result = goal_handle.get_result_async()
+        goal_handle, result = dispatch(navigation_goal(approach if approach_distance is not None else args.goal))
         wall_start = tick = time.monotonic()
         result_seen = None
+        drop_at = monitor.get("drop_at_s") if monitor else None
+        cancel_requested = False
         with (folder / "pose.csv").open("w", buffering=1, newline="") as file:
             writer = csv.writer(file)
             writer.writerow(("sim_elapsed_s", "actual_x", "actual_y", "actual_yaw_rad", "est_x", "est_y",
@@ -404,6 +569,18 @@ def worker(args):
                 if actual:
                     state["sim_elapsed_s"] = max(0, (actual[0] - goal_stamp) / 1e9)
                     state["actual"] = actual[1]
+                elapsed = state.get("sim_elapsed_s", 0)
+                if drop_at is not None:
+                    if elapsed >= drop_at and "injected_ns" not in state:
+                        injection.publish(Bool(data=True))
+                        state["injected_ns"] = node.get_clock().now().nanoseconds
+                    if elapsed >= drop_at + monitor["duration_s"] and "restored_ns" not in state:
+                        injection.publish(Bool(data=False))
+                        state["restored_ns"] = node.get_clock().now().nanoseconds
+                    if state.get("supervisor", {}).get("state") == "critical" and not cancel_requested:
+                        goal_handle.cancel_goal_async()
+                        cancel_requested = True
+                        state["cancel_requested_ns"] = node.get_clock().now().nanoseconds
                 while truth:
                     stamp, ref = truth[0]
                     query = Time(nanoseconds=stamp)
@@ -423,15 +600,18 @@ def worker(args):
                     raw = ["", "", ""]
                     raw_error = ""
                     if comparisons:
+                        append_comparison("actual", stamp, ref)
+                        append_comparison("localized", stamp, estimate)
+                    if profile.get("trace_poses"):
+                        state.setdefault("trajectory_xy", []).append([ref[0], ref[1], estimate[0], estimate[1]])
+                    if "rf2o" in comparisons:
                         try:
                             odom = tf.lookup_transform("odom", "base_link", query).transform
                         except TransformException:
                             continue
                         raw = [odom.translation.x, odom.translation.y, yaw(odom.rotation)]
                         raw_error = math.hypot(raw[0] - ref[0], raw[1] - ref[1])
-                        append_comparison("actual", stamp, ref)
                         append_comparison("rf2o", stamp, raw)
-                        append_comparison("localized", stamp, estimate)
                         state["rf2o_pose"] = raw
                         state["rf2o_xy_error_m"] = raw_error
                         state.setdefault("trajectory", []).append([(stamp-goal_stamp)/1e9, ref[0], raw[0], estimate[0]])
@@ -448,9 +628,20 @@ def worker(args):
                     tick = now + 0.4
                 if result.done():
                     result_seen = result_seen or now
-                    if now - result_seen >= 0.7:
-                        state["nav_status"] = result.result().status
-                        state["phase"] = "succeeded" if state["nav_status"] == GoalStatus.STATUS_SUCCEEDED else "goal_failed"
+                    hold = cancel_requested and elapsed < drop_at + monitor["duration_s"] + 2.0
+                    if now - result_seen >= 0.7 and not hold:
+                        nav_status = result.result().status
+                        if state["navigation_stage"] == "approach" and nav_status == GoalStatus.STATUS_SUCCEEDED:
+                            state["approach_completed_sim_s"] = state["sim_elapsed_s"]
+                            state["navigation_stage"] = "final"
+                            goal_handle, result = dispatch(navigation_goal(args.goal))
+                            result_seen = None
+                            continue
+                        state["nav_status"] = nav_status
+                        if cancel_requested and nav_status == GoalStatus.STATUS_CANCELED:
+                            state["phase"] = "fault_stopped"
+                        else:
+                            state["phase"] = "succeeded" if nav_status == GoalStatus.STATUS_SUCCEEDED else "goal_failed"
                         break
                 if now-wall_start > 210 or state.get("sim_elapsed_s", 0) > args.timeout:
                     state["phase"] = "timeout"
@@ -461,7 +652,7 @@ def worker(args):
     except (RuntimeError, KeyboardInterrupt) as exc:
         state.update(phase="failed", error=str(exc) or "Dihentikan")
     finally:
-        if goal_handle is not None and state["phase"] not in ("succeeded", "goal_failed"):
+        if goal_handle is not None and state["phase"] not in ("succeeded", "goal_failed", "fault_stopped"):
             pending = goal_handle.cancel_goal_async()
             rclpy.spin_until_future_complete(node, pending, timeout_sec=2)
         write_json(state_path, state)
@@ -498,8 +689,10 @@ def worker(args):
 
 
 def run(args):
-    if not all(BASELINE.with_suffix(suffix).is_file() for suffix in (".yaml", ".pgm", ".posegraph", ".data")):
-        raise SystemExit(f"Peta baseline belum lengkap: {BASELINE}")
+    profile = json.loads(args.profile.read_text()) if args.profile else {}
+    baseline = Path(profile.get("map_base", BASELINE)).resolve()
+    if not all(baseline.with_suffix(suffix).is_file() for suffix in (".yaml", ".pgm", ".posegraph", ".data")):
+        raise SystemExit(f"Peta baseline belum lengkap: {baseline}")
     active = args.variants or list(VARIANTS)
     if len(active) != len(set(active)):
         raise SystemExit("Pilih setiap varian satu kali.")
@@ -513,7 +706,7 @@ def run(args):
         raise SystemExit("--jobs harus 0 (semua) atau positif.")
     directory = OUTPUT / "experiments" / datetime.now(timezone.utc).strftime("nav_batch_%Y%m%d_%H%M%S_%f")
     directory.mkdir(parents=True)
-    prepare(directory, args.show_self_returns)
+    prepare(directory, args.show_self_returns, profile)
     records = {n: dict(variant=n, filter=VARIANTS[n][0], imu_count=VARIANTS[n][1], encoder=VARIANTS[n][2],
                        phase="queued", ros_domain=args.domain+i, gz_partition=f"{directory.name}_{i}",
                        goal=args.goal) for i,n in enumerate(active)}
@@ -589,6 +782,7 @@ def view(directory, port):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--list", action="store_true")
+    parser.add_argument("--profile", type=Path, help="Profil eksperimen JSON untuk peta, spawn, dan skenario.")
     parser.add_argument("--view", type=Path, help="Buka kembali dashboard dari folder batch.")
     parser.add_argument("--goal", type=float, nargs=3, default=[1.5, 0, 0], metavar=("X", "Y", "YAW_RAD"))
     parser.add_argument("--variants", nargs="+", choices=VARIANTS)
