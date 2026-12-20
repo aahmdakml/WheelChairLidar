@@ -13,7 +13,7 @@ Diperbarui 20 Desember 2026. [Laporan sprint dan panduan replay](ky123-sprint-pr
 | M4 · Obstacle avoidance | Lulus operasional | A8 replan memutari obstacle, galat akhir 1,0 cm dan 0,107 rad dengan clearance 17,0 cm. A9 abort sesuai skenario jalur tertutup. [Grafik A8](assets/ky123-m1-m6/a8-replan-axle.png) |
 | M5-lite · Scan dropout | Lulus operasional | Baseline 60 s tanpa warning/critical. D1–D3 berhenti dan tidak lanjut otomatis setelah scan pulih. [Timeline](assets/ky123-m1-m6/m5-scan-dropout.png) · [CSV](assets/ky123-m1-m6/m5-scan-dropout.csv) |
 | M5 penuh · Failure awareness | Lulus gate benchmark simulator | 129/129 trial benchmark sah. [Hasil per mode dan skenario](m5-evidence.md#benchmark-m5-lintas-seed) |
-| M6 · Reliabilitas terintegrasi | R7–R8 lulus | Enam trial scan dropout dan TF hilang. Kursi diam hingga goal baru. Rute panjang, misi berulang, dan endurance masih terbuka. [Hasil dan replay R7–R8](m6-r7-r8.md) |
+| M6 · Reliabilitas terintegrasi | R7–R8 lulus | Enam trial scan dropout dan TF hilang. Kursi diam hingga goal baru. [Hasil dan replay R7–R8](m6-r7-r8.md). [Pilot R1/R9 ditahan](m6-rcl-pilot.md). Misi berulang dan endurance masih terbuka. |
 
 **Output terbaru.** Replay A8/D3 sudah tersedia di Gazebo, RViz, dan web. Dashboard memperlihatkan empat IMU mentah, keluaran fusion, LiDAR, roda, odometri, perintah gerak, hasil trial, koordinat absolut/relatif, pose awal, target, dan perubahan plan. Bag A8/D3 memakai IMU 1 untuk fusion. Replay D3 sudah ditinjau pengguna. [Detail replay dan lokasi bukti](ky123-sprint-progress.md#output-replay-terbaru)
 

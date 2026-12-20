@@ -1,6 +1,6 @@
 # M5 · Bukti uji penanganan gangguan KY123
 
-Snapshot proposal, 20 Desember 2026. Validasi operasional M5-lite sudah lulus. Pilot M5 penuh berisi 42 trial F0/F1/F2 dan masih berlanjut ke benchmark final.
+Validasi operasional M5-lite dan benchmark M5 lintas seed lulus di simulator. Snapshot pilot terdiri dari 42 trial F0/F1/F2.
 
 ## Metode dan hasil
 
@@ -99,6 +99,21 @@ Arsip lokal `outputs/tower2_world_v2/experiments/ky123_m1_m6/M5-full/benchmark-2
 `paired-deltas.csv`, profil, dan evaluasi per trial. Jalankan ulang dengan
 `source /opt/ros/lyrical/setup.bash` lalu
 `python3 work/tower2_world_plan/ros_nav2/benchmark-m5.py`.
+
+[Data benchmark dan ZIP bukti](proposal-data/README.md) mencakup
+konfigurasi serta metrik tiap trial dan checksum payload rosbag.
+
+Untuk replay satu seed dari workspace simulator, gunakan direktori seed pada
+`KY123_M5_SUITE`. Contoh berikut membuka dashboard F2 scan dropout seed 101.
+
+```bash
+export KY123_M5_SUITE=/home/akmal/Documents/SKRIPSI/software/src/WheelChair/outputs/tower2_world_v2/experiments/ky123_m1_m6/M5-full/benchmark-20261220T133220_873951/seed-101
+/home/akmal/Documents/SKRIPSI/software/src/WheelChair/work/tower2_world_plan/ros_nav2/replay-nav.sh F2-dropout panel
+```
+
+Isi variabel yang sama di setiap terminal. Jalankan aksi `gazebo`, `rviz`,
+dan `play` pada terminal terpisah dengan ID yang sama. Biarkan Gazebo
+**Pause** dan tekan **Spasi** pada terminal player.
 
 ## Pekerjaan tersisa
 - [x] Benchmark berpasangan dengan seed terpisah. Hasil dan evaluasi gate tercatat di atas.
