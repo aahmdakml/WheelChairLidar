@@ -31,6 +31,17 @@ case "${1:-}" in
     export KY123_NAV_TRIAL_METRICS="$suite/$condition-$seed/metrics.json"
     extra=(/batch/raw_scan /batch/scan_supervisor /batch/nav_cmd_vel /batch/route_events)
     ;;
+  M6-endurance)
+    domain_base=36
+    slot=90
+    rate="${KY123_M6_ENDURANCE_REPLAY_RATE:-4}"
+    variant=ekf-rf2o-imu3-wheel-off
+    suite="${KY123_M6_ENDURANCE_SUITE:-}"
+    if [[ -z "$suite" ]]; then suite=$(cat "$root/M6-Endurance/latest.txt"); fi
+    batch=$(cat "$suite/batch.txt")
+    if [[ -s "$suite/metrics.json" ]]; then export KY123_NAV_TRIAL_METRICS="$suite/metrics.json"; fi
+    extra=(/batch/raw_scan /batch/scan_supervisor /batch/nav_cmd_vel /batch/route_events)
+    ;;
   M6-dropout-20[123]|M6-tf-loss-20[123])
     trial="${1#M6-}"
     seed="${trial##*-}"
@@ -134,7 +145,7 @@ case "${1:-}" in
     fi
     ;;
   *)
-    echo "Penggunaan: $0 A8|D1|D2|D3|R{1,9}-{311..320}|M6-{dropout,tf-loss}-{201,202,203}|F{0,1,2}-{nominal,dropout,delay-jitter,quality,imu-loss,imu-bias,odom-stop,odom-freeze,tf-loss,planner-error,controller-error,no-progress,node-hang,command-stale,controller-crash} panel|gazebo|rviz|play" >&2
+    echo "Penggunaan: $0 A8|D1|D2|D3|R{1,9}-{311..320}|M6-endurance|M6-{dropout,tf-loss}-{201,202,203}|F{0,1,2}-{nominal,dropout,delay-jitter,quality,imu-loss,imu-bias,odom-stop,odom-freeze,tf-loss,planner-error,controller-error,no-progress,node-hang,command-stale,controller-crash} panel|gazebo|rviz|play" >&2
     exit 2
     ;;
 esac
@@ -192,7 +203,7 @@ case "${2:-}" in
         /batch/controller_cmd:=/replay/controller_cmd /batch/stamped_cmd:=/replay/stamped_cmd
     ;;
   *)
-    echo "Penggunaan: $0 A8|D1|D2|D3|R{1,9}-{311..320}|M6-{dropout,tf-loss}-{201,202,203}|F{0,1,2}-{nominal,dropout,delay-jitter,quality,imu-loss,imu-bias,odom-stop,odom-freeze,tf-loss,planner-error,controller-error,no-progress,node-hang,command-stale,controller-crash} panel|gazebo|rviz|play" >&2
+    echo "Penggunaan: $0 A8|D1|D2|D3|R{1,9}-{311..320}|M6-endurance|M6-{dropout,tf-loss}-{201,202,203}|F{0,1,2}-{nominal,dropout,delay-jitter,quality,imu-loss,imu-bias,odom-stop,odom-freeze,tf-loss,planner-error,controller-error,no-progress,node-hang,command-stale,controller-crash} panel|gazebo|rviz|play" >&2
     exit 2
     ;;
 esac

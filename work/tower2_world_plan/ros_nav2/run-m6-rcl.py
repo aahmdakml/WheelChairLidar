@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import random
 import re
@@ -41,7 +42,7 @@ def write(path, data):
     path.write_text(json.dumps(data, indent=2, allow_nan=False)+"\n")
 
 
-def profile(seed, condition):
+def profile(seed, condition, planner="dijkstra"):
     origin = [19.375, 8.985, .005]
     rng = random.Random(seed)
     wander = [rng.uniform(-d,d) for d in (.025,.035,.015)]
@@ -58,7 +59,8 @@ def profile(seed, condition):
         "view_x": -3, "view_y": -1.6, "view_scale": 34.0,
         "supervisor": {"warn_s": .45, "critical_s": .75},
         "route_trial": {"name": "R-CL", "checkpoints": POINTS, "segments": segments,
-                        "gate": GATE, "wall_timeout_s": 820, "bt_server_timeout_ms": 500},
+                        "gate": GATE, "wall_timeout_s": 820, "bt_server_timeout_ms": 500,
+                        "navfn_use_astar": planner=="astar"},
     }
 
 
@@ -90,11 +92,13 @@ def measure_resources(proc, path):
     proc.wait()
 
 
-def run_one(suite, seed, condition, slot, smoke):
+def run_one(suite, seed, condition, slot, smoke, planner="dijkstra"):
     folder = suite / f"{condition}-{seed}"
     folder.mkdir(exist_ok=True)
-    cfg = profile(seed, condition)
-    domain_base, port_base = (194, 8920) if smoke else (196, 8940)
+    cfg = profile(seed, condition, planner)
+    default_domain, default_port = (194, 8920) if smoke else (196, 8940)
+    domain_base = int(os.environ.get("KY123_RCL_DOMAIN_BASE", default_domain))
+    port_base = int(os.environ.get("KY123_RCL_PORT_BASE", default_port))
     write(folder/"profile.json", cfg)
     for attempt in (1, 2):
         log = folder/f"attempt-{attempt}.log"
@@ -139,7 +143,7 @@ def evaluate(folder,batch):
     return None
 
 
-def aggregate(suite, planned):
+def aggregate(suite, planned, conditions=("nominal","A10")):
     rows = [json.loads(p.read_text()) for p in sorted(suite.glob("*/metrics.json"))]
     if not rows:
         return
@@ -148,7 +152,7 @@ def aggregate(suite, planned):
         writer.writeheader()
         writer.writerows(rows)
     comparison = {}
-    for condition in ("nominal","A10"):
+    for condition in conditions:
         selected = [r for r in rows if r["condition"] == condition]
         successes = sum(r["gate_result"]=="PASS" for r in selected)
         comparison[condition] = {"planned":planned, "valid":len(selected), "pass":successes,
@@ -178,30 +182,43 @@ def main():
     parser.add_argument("--smoke",action="store_true")
     parser.add_argument("--jobs",type=int,choices=(1,2,3,4),default=4)
     parser.add_argument("--reevaluate",type=Path)
+    parser.add_argument("--planner",choices=("dijkstra","astar"),default="dijkstra",
+                        help="Propagasi potensial NavFn untuk profil R-CL")
+    parser.add_argument("--debug-seed",action="append",type=int,
+                        help="Uji A10 pada seed terpilih tanpa menimpa indeks benchmark")
     args = parser.parse_args()
     if args.reevaluate:
         for path in sorted(args.reevaluate.glob("*/batch.txt")):
             evaluate(path.parent, Path(path.read_text().strip()))
-        aggregate(args.reevaluate,len(list(args.reevaluate.glob("nominal-*"))))
+        protocol_path=args.reevaluate/"protocol.json"
+        protocol=json.loads(protocol_path.read_text()) if protocol_path.is_file() else {}
+        conditions=protocol.get("conditions",("nominal","A10"))
+        planned=len(protocol["seeds"]) if "seeds" in protocol else len(list(args.reevaluate.glob("nominal-*")))
+        aggregate(args.reevaluate,planned,conditions)
         return
-    seeds = (301,) if args.smoke else SEEDS
-    suite = PARENT / (("smoke-" if args.smoke else "final-")+datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S_%f"))
+    if args.debug_seed and args.smoke:
+        parser.error("Pilih --debug-seed atau --smoke.")
+    seeds = tuple(dict.fromkeys(args.debug_seed)) if args.debug_seed else (301,) if args.smoke else SEEDS
+    conditions = ("A10",) if args.debug_seed else ("nominal","A10")
+    suite_prefix = "debug-" if args.debug_seed else "smoke-" if args.smoke else "final-"
+    suite = PARENT / (suite_prefix+datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S_%f"))
     suite.mkdir(parents=True)
     sources = [HERE/name for name in ("run-m6-rcl.py", "evaluate-m6-rcl.py", "nav_batch.py",
                                       "nav2_params.yaml", "bounded_recovery.xml", "rcl_contact_summary.py")]
     write(suite/"protocol.json", {"points_world":POINTS,"obstacles_world":BOXES,"gates":GATE,"seeds":seeds,
+                                 "conditions":conditions,"navfn_propagation":args.planner,
                                  "resource_scope":"Descendant CPU across one-core shares and summed process RSS on host; samples every 1 s.",
                                  "source_sha256":{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sources if p.is_file()}})
-    print(f"R-CL: {suite} · {2*len(seeds)} trial",flush=True)
-    tasks = [(seed,condition) for seed in seeds for condition in ("nominal","A10")]
+    tasks = [(seed,condition) for seed in seeds for condition in conditions]
+    print(f"R-CL: {suite} · {len(tasks)} trial · NavFn {args.planner}",flush=True)
 
     def run_slot(slot):
         for seed,condition in tasks[slot::args.jobs]:
-            run_one(suite,seed,condition,slot,args.smoke)
+            run_one(suite,seed,condition,slot,args.smoke,args.planner)
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as pool:
         list(pool.map(run_slot,range(args.jobs)))
-    aggregate(suite,len(seeds))
-    if not args.smoke and (suite/"summary.json").is_file():
+    aggregate(suite,len(seeds),conditions)
+    if not args.smoke and not args.debug_seed and (suite/"summary.json").is_file():
         (PARENT/"latest.txt").write_text(str(suite)+"\n")
 
 

@@ -1,0 +1,11 @@
+{
+  "timestamp_utc": "2026-12-20T23:17:58.970318+00:00",
+  "playback_rate": 16,
+  "recorded_events": 36,
+  "missions_visible_in_dashboard": 12,
+  "gazebo_pose_error_m": 6.083104384251978e-06,
+  "rviz_loaded_map": true,
+  "rviz_and_gazebo_windows_confirmed": true,
+  "dashboard_lifecycle_verified": true,
+  "snapshot_count": 446
+}

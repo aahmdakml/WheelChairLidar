@@ -527,7 +527,7 @@ Matriks bisa direkam ulang dengan `run-m5.sh watchdog`.
 1. **M5 penuh · screening fault.** Kuorum IMU, pose jump, misi baru setelah pemulihan, dan crash proses controller sudah diuji. [Hasil numerik crash](m5-evidence.md#crash-proses-controller)
 2. **M5 penuh · benchmark berpasangan.** Lulus gate benchmark simulator. [Hasil lintas seed](m5-evidence.md#benchmark-m5-lintas-seed).
 3. **M6 · reliabilitas.** R7–R8 lulus dalam enam trial.
-   [Hasil dan replay R7–R8](m6-r7-r8.md). [Pilot R1/R9 ditahan](m6-rcl-pilot.md). Misi berulang dan endurance masih terbuka.
+   [Hasil dan replay R7–R8](m6-r7-r8.md). [Benchmark R1/R9 dengan Dijkstra](m6-rcl-planner-benchmark.md) dan [misi berulang serta endurance](m6-endurance.md) lulus. R5 dan R6 masih terbuka.
 
 ## Replay A8 dan M5-lite per terminal
 

@@ -829,13 +829,14 @@
         'Nav2 ' + result.error_code + ' · ' + result.error_msg : 'Menunggu hasil action Nav2.';
     }
     const route = data.milestone === 'M6-R1-R9';
-    element('nav-monitor-route').hidden = !route;
-    if (route) {
+    const endurance = data.milestone === 'M6-R2-R4';
+    element('nav-monitor-route').hidden = !(route || endurance);
+    if (route || endurance) {
       const labels = {requested:'goal diminta', accepted:'goal diterima', terminal:'hasil Nav2'};
       const states = {4:'tercapai', 5:'dibatalkan', 6:'abort'};
       element('nav-monitor-route-events').replaceChildren(...(data.route_events ?? []).map(event => {
         const item = document.createElement('li');
-        item.textContent = event.name + ' · ' + labels[event.event] +
+        item.textContent = event.name + ' · ' + (labels[event.event] ?? event.event) +
           (event.nav_status == null ? '' : ' · ' + (states[event.nav_status] ?? event.nav_status));
         return item;
       }));
@@ -863,7 +864,20 @@
         return item;
       }));
     }
-    if (metrics && route) {
+    if (metrics && endurance) {
+      const resource = metrics.resource;
+      const missPct = metrics.controller_intervals ?
+        100 * metrics.deadline_misses / metrics.controller_intervals : null;
+      element('nav-monitor-trial-metrics').textContent = [
+        'Gate arsip ' + metrics.gate_result,
+        'misi ' + metrics.missions_passed + '/' + metrics.missions_planned,
+        'waktu nyata ' + number(metrics.wall_s / 60, 1) + ' menit',
+        'RTF ' + number(metrics.rtf, 3),
+        'CPU rata-rata ' + number(resource?.cpu_core_pct?.mean / 100, 2) + ' core',
+        'RSS p95 ' + number(resource?.rss_mib?.p95 / 1024, 2) + ' GiB',
+        'interval controller terlambat ' + number(missPct, 2) + '%',
+      ].join(' · ');
+    } else if (metrics && route) {
       element('nav-monitor-trial-metrics').textContent = [
         'Gate arsip ' + metrics.gate_result,
         'jarak aktual ' + number(metrics.distance_m, 2) + ' m',

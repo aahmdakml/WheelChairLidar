@@ -1,0 +1,213 @@
+{
+  "astar_suite": "outputs/tower2_world_v2/experiments/ky123_m1_m6/M6-R1-R9/final-20261220T191643_743919",
+  "dijkstra_suite": "outputs/tower2_world_v2/experiments/ky123_m1_m6/M6-R1-R9/final-20261220T212138_539873",
+  "matched_comparisons": 20,
+  "world_route_and_nav_config_match_except_propagation": true,
+  "conditions": {
+    "nominal": {
+      "trials_per_planner": 10,
+      "both_pass": 8,
+      "astar_fail_dijkstra_pass": [
+        317
+      ],
+      "astar_pass_dijkstra_fail": [
+        312
+      ],
+      "median_time_delta_s_both_pass": 0.7659999999999911,
+      "median_distance_delta_m_both_pass": 0.041565464933100316,
+      "astar": {
+        "passed": 9,
+        "gate_pass": true,
+        "extraction_failures": 0,
+        "trial_with_extraction_failure": 0,
+        "planner_208": 0,
+        "controller_105": 3,
+        "contact_pairs": 0,
+        "failed_trials": [
+          {
+            "seed": 317,
+            "last_waypoint": "W4",
+            "failed_checks": [
+              "nav2_success",
+              "waypoints_completed",
+              "unique_nav_goals",
+              "door_both_directions_in_opening",
+              "actual_endpoint"
+            ]
+          }
+        ]
+      },
+      "dijkstra": {
+        "passed": 9,
+        "gate_pass": true,
+        "extraction_failures": 0,
+        "trial_with_extraction_failure": 0,
+        "planner_208": 0,
+        "controller_105": 2,
+        "contact_pairs": 0,
+        "failed_trials": [
+          {
+            "seed": 312,
+            "last_waypoint": "W4",
+            "failed_checks": [
+              "nav2_success",
+              "waypoints_completed",
+              "unique_nav_goals",
+              "door_both_directions_in_opening",
+              "actual_endpoint"
+            ]
+          }
+        ]
+      }
+    },
+    "A10": {
+      "trials_per_planner": 10,
+      "both_pass": 1,
+      "astar_fail_dijkstra_pass": [
+        311,
+        312,
+        313,
+        314,
+        315,
+        316,
+        317,
+        318,
+        319
+      ],
+      "astar_pass_dijkstra_fail": [],
+      "median_time_delta_s_both_pass": -0.7199999999999704,
+      "median_distance_delta_m_both_pass": -0.12167648990593705,
+      "astar": {
+        "passed": 1,
+        "gate_pass": false,
+        "extraction_failures": 19,
+        "trial_with_extraction_failure": 10,
+        "planner_208": 19,
+        "controller_105": 0,
+        "contact_pairs": 0,
+        "failed_trials": [
+          {
+            "seed": 311,
+            "last_waypoint": "W2",
+            "failed_checks": [
+              "nav2_success",
+              "waypoints_completed",
+              "unique_nav_goals",
+              "door_both_directions_in_opening",
+              "actual_endpoint",
+              "all_obstacle_segments_traversed"
+            ]
+          },
+          {
+            "seed": 312,
+            "last_waypoint": "W2",
+            "failed_checks": [
+              "nav2_success",
+              "waypoints_completed",
+              "unique_nav_goals",
+              "door_both_directions_in_opening",
+              "actual_endpoint",
+              "all_obstacle_segments_traversed"
+            ]
+          },
+          {
+            "seed": 313,
+            "last_waypoint": "W2",
+            "failed_checks": [
+              "nav2_success",
+              "waypoints_completed",
+              "unique_nav_goals",
+              "door_both_directions_in_opening",
+              "actual_endpoint",
+              "all_obstacle_segments_traversed"
+            ]
+          },
+          {
+            "seed": 314,
+            "last_waypoint": "W2",
+            "failed_checks": [
+              "nav2_success",
+              "waypoints_completed",
+              "unique_nav_goals",
+              "door_both_directions_in_opening",
+              "actual_endpoint",
+              "stopped_at_endpoint",
+              "all_obstacle_segments_traversed"
+            ]
+          },
+          {
+            "seed": 315,
+            "last_waypoint": "W2",
+            "failed_checks": [
+              "nav2_success",
+              "waypoints_completed",
+              "unique_nav_goals",
+              "door_both_directions_in_opening",
+              "actual_endpoint",
+              "all_obstacle_segments_traversed"
+            ]
+          },
+          {
+            "seed": 316,
+            "last_waypoint": "W2",
+            "failed_checks": [
+              "nav2_success",
+              "waypoints_completed",
+              "unique_nav_goals",
+              "door_both_directions_in_opening",
+              "actual_endpoint",
+              "pose_coverage",
+              "all_obstacle_segments_traversed"
+            ]
+          },
+          {
+            "seed": 317,
+            "last_waypoint": "W2",
+            "failed_checks": [
+              "nav2_success",
+              "waypoints_completed",
+              "unique_nav_goals",
+              "door_both_directions_in_opening",
+              "actual_endpoint",
+              "all_obstacle_segments_traversed"
+            ]
+          },
+          {
+            "seed": 318,
+            "last_waypoint": "W2",
+            "failed_checks": [
+              "nav2_success",
+              "waypoints_completed",
+              "unique_nav_goals",
+              "door_both_directions_in_opening",
+              "actual_endpoint",
+              "all_obstacle_segments_traversed"
+            ]
+          },
+          {
+            "seed": 319,
+            "last_waypoint": "W2",
+            "failed_checks": [
+              "nav2_success",
+              "waypoints_completed",
+              "unique_nav_goals",
+              "door_both_directions_in_opening",
+              "actual_endpoint",
+              "all_obstacle_segments_traversed"
+            ]
+          }
+        ]
+      },
+      "dijkstra": {
+        "passed": 10,
+        "gate_pass": true,
+        "extraction_failures": 0,
+        "trial_with_extraction_failure": 0,
+        "planner_208": 0,
+        "controller_105": 0,
+        "contact_pairs": 0,
+        "failed_trials": []
+      }
+    }
+  }
+}

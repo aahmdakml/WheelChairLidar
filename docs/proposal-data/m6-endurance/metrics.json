@@ -1,0 +1,1246 @@
+{
+  "gate_result": "PASS",
+  "gates": {
+    "sequential_count": true,
+    "unique_ordered_lifecycle": true,
+    "mission_success_ge_90_pct": true,
+    "wall_time_ge_60_min": true,
+    "no_external_contact": true,
+    "stop_after_each_terminal": true,
+    "no_supervisor_critical": true,
+    "no_unexpected_process_exit": true,
+    "pose_stream_continuous": true,
+    "recording_complete": true,
+    "controller_deadline_miss_le_1_pct": true,
+    "rss_stable_after_warmup": true
+  },
+  "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261220_220020_394009_468309",
+  "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261220_220020_394009_468309/ekf-rf2o-imu3-wheel-off/bag",
+  "missions_passed": 12,
+  "missions_planned": 12,
+  "wall_s": 3600.0004389660025,
+  "sim_s": 3599.401,
+  "rtf": 0.9998334891964139,
+  "controller_frequency_hz": 15.0,
+  "deadline_misses": 27,
+  "controller_intervals": 11593,
+  "deadline_limit_ms": 100.0,
+  "controller_native_rate_warnings": 0,
+  "max_pose_gap_s": 0.05,
+  "external_contacts": [],
+  "supervisor_critical": [],
+  "resource": {
+    "cpu_core_pct": {
+      "n": 1803,
+      "mean": 249.35270948136028,
+      "p95": 263.9657799111173,
+      "max": 348.0527229921274
+    },
+    "rss_mib": {
+      "n": 1803,
+      "mean": 2795.628106801165,
+      "p95": 2807.569921875,
+      "max": 2808.31640625
+    },
+    "host_cpu_pct": {
+      "n": 1803,
+      "mean": 13.103161397670549,
+      "p95": 23.8,
+      "max": 32.1
+    },
+    "rss_block_medians_mib": [
+      2801.046875,
+      2803.1875,
+      2804.6171875,
+      2805.34765625,
+      2805.81640625,
+      2806.56640625,
+      2806.61328125,
+      2806.703125,
+      2806.77734375,
+      2807.04296875,
+      2807.39453125
+    ],
+    "rss_trend_mib_min": 0.0834375,
+    "rss_change_mib": 6.34765625,
+    "rss_growth_limit_mib": 56.0209375,
+    "sampling_wall_s": 3619.795420956987,
+    "persistent_processes": [
+      {
+        "pid": "468321",
+        "start_epoch_s": "1797804020.41",
+        "role": "python3 work/tower2_world_plan/ros_stage3/imu_fusion.py --ros-args"
+      },
+      {
+        "pid": "468322",
+        "start_epoch_s": "1797804020.41",
+        "role": "/usr/bin/python3 work/tower2_world_plan/ros_nav2/nav_batch.py --worker"
+      },
+      {
+        "pid": "468405",
+        "start_epoch_s": "1797804020.97",
+        "role": "/opt/ros/lyrical/opt/gz_sim_vendor/libexec/gz/sim10/gz-sim-main outputs/tower2_world_v2/experiments/nav_batch_20261220_220020_394009_468309/world.sdf -r"
+      },
+      {
+        "pid": "468406",
+        "start_epoch_s": "1797804020.97",
+        "role": "/usr/bin/python3 /opt/ros/lyrical/bin/ros2 run"
+      },
+      {
+        "pid": "468407",
+        "start_epoch_s": "1797804020.97",
+        "role": "/usr/bin/python3 work/tower2_world_plan/ros_nav2/rcl_contact_summary.py"
+      },
+      {
+        "pid": "468408",
+        "start_epoch_s": "1797804020.97",
+        "role": "/usr/bin/python3 work/tower2_world_plan/ros_nav2/scan_supervisor.py --ros-args"
+      },
+      {
+        "pid": "468409",
+        "start_epoch_s": "1797804020.97",
+        "role": "/usr/bin/python3 /opt/ros/lyrical/bin/ros2 run"
+      },
+      {
+        "pid": "468410",
+        "start_epoch_s": "1797804020.97",
+        "role": "/usr/bin/python3 /opt/ros/lyrical/bin/ros2 run"
+      },
+      {
+        "pid": "468411",
+        "start_epoch_s": "1797804020.97",
+        "role": "/usr/bin/python3 /opt/ros/lyrical/bin/ros2 run"
+      },
+      {
+        "pid": "468412",
+        "start_epoch_s": "1797804020.97",
+        "role": "python3 work/tower2_world_plan/ros_stage3/imu_fusion.py --ros-args"
+      },
+      {
+        "pid": "468413",
+        "start_epoch_s": "1797804020.98",
+        "role": "/usr/bin/python3 work/tower2_world_plan/ros_rf2o/rf2o-ekf-input.py"
+      },
+      {
+        "pid": "468414",
+        "start_epoch_s": "1797804020.98",
+        "role": "/usr/bin/python3 /opt/ros/lyrical/bin/ros2 run"
+      },
+      {
+        "pid": "468884",
+        "start_epoch_s": "1797804023.61",
+        "role": "/opt/ros/lyrical/lib/slam_toolbox/localization_slam_toolbox_node --ros-args -r"
+      },
+      {
+        "pid": "468689",
+        "start_epoch_s": "1797804021.38",
+        "role": "/opt/ros/lyrical/lib/robot_localization/ekf_node --ros-args -r"
+      },
+      {
+        "pid": "468688",
+        "start_epoch_s": "1797804021.37",
+        "role": "outputs/tower2_world_v2/experiments/rf2o_ws/install/rf2o_laser_odometry/lib/rf2o_laser_odometry/rf2o_laser_odometry_node --ros-args -r"
+      },
+      {
+        "pid": "468612",
+        "start_epoch_s": "1797804021.33",
+        "role": "/opt/ros/lyrical/lib/tf2_ros/static_transform_publisher --x -0.25"
+      },
+      {
+        "pid": "468646",
+        "start_epoch_s": "1797804021.35",
+        "role": "/opt/ros/lyrical/lib/tf2_ros/static_transform_publisher --x 0.39"
+      },
+      {
+        "pid": "468607",
+        "start_epoch_s": "1797804021.3",
+        "role": "/opt/ros/lyrical/lib/ros_gz_bridge/parameter_bridge --ros-args -p"
+      },
+      {
+        "pid": "468944",
+        "start_epoch_s": "1797804024.5",
+        "role": "/usr/bin/python3 /opt/ros/lyrical/bin/ros2 run"
+      },
+      {
+        "pid": "468945",
+        "start_epoch_s": "1797804024.5",
+        "role": "/usr/bin/python3 /opt/ros/lyrical/bin/ros2 run"
+      },
+      {
+        "pid": "468946",
+        "start_epoch_s": "1797804024.5",
+        "role": "/usr/bin/python3 /opt/ros/lyrical/bin/ros2 run"
+      },
+      {
+        "pid": "468947",
+        "start_epoch_s": "1797804024.5",
+        "role": "/usr/bin/python3 /opt/ros/lyrical/bin/ros2 run"
+      },
+      {
+        "pid": "469072",
+        "start_epoch_s": "1797804024.83",
+        "role": "/opt/ros/lyrical/lib/nav2_bt_navigator/bt_navigator --ros-args -r"
+      },
+      {
+        "pid": "469051",
+        "start_epoch_s": "1797804024.78",
+        "role": "/opt/ros/lyrical/lib/nav2_controller/controller_server --ros-args -r"
+      },
+      {
+        "pid": "469061",
+        "start_epoch_s": "1797804024.81",
+        "role": "/opt/ros/lyrical/lib/nav2_planner/planner_server --ros-args -r"
+      },
+      {
+        "pid": "469103",
+        "start_epoch_s": "1797804024.87",
+        "role": "/opt/ros/lyrical/lib/nav2_map_server/map_server --ros-args -r"
+      },
+      {
+        "pid": "469138",
+        "start_epoch_s": "1797804028.54",
+        "role": "/usr/bin/python3 /opt/ros/lyrical/bin/ros2 bag"
+      }
+    ],
+    "per_process": [
+      {
+        "pid": "468321",
+        "start_epoch_s": "1797804020.41",
+        "role": "python3 work/tower2_world_plan/ros_stage3/imu_fusion.py --ros-args",
+        "cpu_core_pct": {
+          "n": 1803,
+          "mean": 1.1306469254724087,
+          "p95": 1.4942203270122474,
+          "max": 1.992950354649769
+        },
+        "rss_mib": {
+          "n": 1803,
+          "mean": 86.72640217692734,
+          "p95": 86.8125,
+          "max": 86.81640625
+        }
+      },
+      {
+        "pid": "468322",
+        "start_epoch_s": "1797804020.41",
+        "role": "/usr/bin/python3 work/tower2_world_plan/ros_nav2/nav_batch.py --worker",
+        "cpu_core_pct": {
+          "n": 1802,
+          "mean": 41.05651943365287,
+          "p95": 44.25833710094637,
+          "max": 52.267880277647166
+        },
+        "rss_mib": {
+          "n": 1802,
+          "mean": 115.97452266578802,
+          "p95": 116.3515625,
+          "max": 116.35546875
+        }
+      },
+      {
+        "pid": "468405",
+        "start_epoch_s": "1797804020.97",
+        "role": "/opt/ros/lyrical/opt/gz_sim_vendor/libexec/gz/sim10/gz-sim-main outputs/tower2_world_v2/experiments/nav_batch_20261220_220020_394009_468309/world.sdf -r",
+        "cpu_core_pct": {
+          "n": 1796,
+          "mean": 50.80627313740138,
+          "p95": 53.764663420385325,
+          "max": 123.87026758976981
+        },
+        "rss_mib": {
+          "n": 1796,
+          "mean": 983.4236932767261,
+          "p95": 983.4609375,
+          "max": 983.4609375
+        }
+      },
+      {
+        "pid": "468406",
+        "start_epoch_s": "1797804020.97",
+        "role": "/usr/bin/python3 /opt/ros/lyrical/bin/ros2 run",
+        "cpu_core_pct": {
+          "n": 1798,
+          "mean": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "rss_mib": {
+          "n": 1798,
+          "mean": 52.4765625,
+          "p95": 52.4765625,
+          "max": 52.4765625
+        }
+      },
+      {
+        "pid": "468407",
+        "start_epoch_s": "1797804020.97",
+        "role": "/usr/bin/python3 work/tower2_world_plan/ros_nav2/rcl_contact_summary.py",
+        "cpu_core_pct": {
+          "n": 1796,
+          "mean": 49.51051918600954,
+          "p95": 50.783000102131275,
+          "max": 56.77315646655522
+        },
+        "rss_mib": {
+          "n": 1796,
+          "mean": 94.8098226092706,
+          "p95": 94.81640625,
+          "max": 94.8203125
+        }
+      },
+      {
+        "pid": "468408",
+        "start_epoch_s": "1797804020.97",
+        "role": "/usr/bin/python3 work/tower2_world_plan/ros_nav2/scan_supervisor.py --ros-args",
+        "cpu_core_pct": {
+          "n": 1796,
+          "mean": 22.213359231643654,
+          "p95": 22.916756169889688,
+          "max": 25.905271468557565
+        },
+        "rss_mib": {
+          "n": 1796,
+          "mean": 88.41424954760579,
+          "p95": 88.41796875,
+          "max": 88.41796875
+        }
+      },
+      {
+        "pid": "468409",
+        "start_epoch_s": "1797804020.97",
+        "role": "/usr/bin/python3 /opt/ros/lyrical/bin/ros2 run",
+        "cpu_core_pct": {
+          "n": 1796,
+          "mean": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "rss_mib": {
+          "n": 1796,
+          "mean": 52.3046875,
+          "p95": 52.3046875,
+          "max": 52.3046875
+        }
+      },
+      {
+        "pid": "468410",
+        "start_epoch_s": "1797804020.97",
+        "role": "/usr/bin/python3 /opt/ros/lyrical/bin/ros2 run",
+        "cpu_core_pct": {
+          "n": 1796,
+          "mean": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "rss_mib": {
+          "n": 1796,
+          "mean": 52.203125,
+          "p95": 52.203125,
+          "max": 52.203125
+        }
+      },
+      {
+        "pid": "468411",
+        "start_epoch_s": "1797804020.97",
+        "role": "/usr/bin/python3 /opt/ros/lyrical/bin/ros2 run",
+        "cpu_core_pct": {
+          "n": 1796,
+          "mean": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "rss_mib": {
+          "n": 1796,
+          "mean": 52.453125,
+          "p95": 52.453125,
+          "max": 52.453125
+        }
+      },
+      {
+        "pid": "468412",
+        "start_epoch_s": "1797804020.97",
+        "role": "python3 work/tower2_world_plan/ros_stage3/imu_fusion.py --ros-args",
+        "cpu_core_pct": {
+          "n": 1796,
+          "mean": 29.835866189152945,
+          "p95": 30.85821240790057,
+          "max": 34.86071011104253
+        },
+        "rss_mib": {
+          "n": 1796,
+          "mean": 95.57069747007239,
+          "p95": 96.01171875,
+          "max": 96.01171875
+        }
+      },
+      {
+        "pid": "468413",
+        "start_epoch_s": "1797804020.98",
+        "role": "/usr/bin/python3 work/tower2_world_plan/ros_rf2o/rf2o-ekf-input.py",
+        "cpu_core_pct": {
+          "n": 1796,
+          "mean": 0.357286328503464,
+          "p95": 0.4982878910483208,
+          "max": 3.4855065249569255
+        },
+        "rss_mib": {
+          "n": 1796,
+          "mean": 84.41782955178174,
+          "p95": 84.421875,
+          "max": 84.421875
+        }
+      },
+      {
+        "pid": "468414",
+        "start_epoch_s": "1797804020.98",
+        "role": "/usr/bin/python3 /opt/ros/lyrical/bin/ros2 run",
+        "cpu_core_pct": {
+          "n": 1796,
+          "mean": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "rss_mib": {
+          "n": 1796,
+          "mean": 52.45703125,
+          "p95": 52.45703125,
+          "max": 52.45703125
+        }
+      },
+      {
+        "pid": "468884",
+        "start_epoch_s": "1797804023.61",
+        "role": "/opt/ros/lyrical/lib/slam_toolbox/localization_slam_toolbox_node --ros-args -r",
+        "cpu_core_pct": {
+          "n": 1796,
+          "mean": 9.666154714993171,
+          "p95": 14.928364435756885,
+          "max": 106.55691376296893
+        },
+        "rss_mib": {
+          "n": 1796,
+          "mean": 138.57778352937083,
+          "p95": 139.09765625,
+          "max": 139.09765625
+        }
+      },
+      {
+        "pid": "468689",
+        "start_epoch_s": "1797804021.38",
+        "role": "/opt/ros/lyrical/lib/robot_localization/ekf_node --ros-args -r",
+        "cpu_core_pct": {
+          "n": 1796,
+          "mean": 4.047410842977581,
+          "p95": 4.483059074551047,
+          "max": 6.4730835463485805
+        },
+        "rss_mib": {
+          "n": 1796,
+          "mean": 50.21003488655345,
+          "p95": 50.2890625,
+          "max": 50.2890625
+        }
+      },
+      {
+        "pid": "468688",
+        "start_epoch_s": "1797804021.37",
+        "role": "outputs/tower2_world_v2/experiments/rf2o_ws/install/rf2o_laser_odometry/lib/rf2o_laser_odometry/rf2o_laser_odometry_node --ros-args -r",
+        "cpu_core_pct": {
+          "n": 1796,
+          "mean": 3.8556025031859154,
+          "p95": 4.4801239870446485,
+          "max": 6.4730835463485805
+        },
+        "rss_mib": {
+          "n": 1796,
+          "mean": 45.12905849805122,
+          "p95": 45.1953125,
+          "max": 45.1953125
+        }
+      },
+      {
+        "pid": "468612",
+        "start_epoch_s": "1797804021.33",
+        "role": "/opt/ros/lyrical/lib/tf2_ros/static_transform_publisher --x -0.25",
+        "cpu_core_pct": {
+          "n": 1796,
+          "mean": 0.03630981407974913,
+          "p95": 0.4977128571845394,
+          "max": 2.9875770213916524
+        },
+        "rss_mib": {
+          "n": 1796,
+          "mean": 39.37917812152004,
+          "p95": 39.3828125,
+          "max": 39.3828125
+        }
+      },
+      {
+        "pid": "468646",
+        "start_epoch_s": "1797804021.35",
+        "role": "/opt/ros/lyrical/lib/tf2_ros/static_transform_publisher --x 0.39",
+        "cpu_core_pct": {
+          "n": 1796,
+          "mean": 0.037142722064731015,
+          "p95": 0.49771320380599904,
+          "max": 2.4896475178263766
+        },
+        "rss_mib": {
+          "n": 1796,
+          "mean": 39.172246920239424,
+          "p95": 39.17578125,
+          "max": 39.17578125
+        }
+      },
+      {
+        "pid": "468607",
+        "start_epoch_s": "1797804021.3",
+        "role": "/opt/ros/lyrical/lib/ros_gz_bridge/parameter_bridge --ros-args -p",
+        "cpu_core_pct": {
+          "n": 1798,
+          "mean": 7.303651310970395,
+          "p95": 7.964130970580823,
+          "max": 9.958590071305508
+        },
+        "rss_mib": {
+          "n": 1798,
+          "mean": 64.08471435275305,
+          "p95": 64.08984375,
+          "max": 64.30078125
+        }
+      },
+      {
+        "pid": "468944",
+        "start_epoch_s": "1797804024.5",
+        "role": "/usr/bin/python3 /opt/ros/lyrical/bin/ros2 run",
+        "cpu_core_pct": {
+          "n": 1795,
+          "mean": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "rss_mib": {
+          "n": 1795,
+          "mean": 52.43359375,
+          "p95": 52.43359375,
+          "max": 52.43359375
+        }
+      },
+      {
+        "pid": "468945",
+        "start_epoch_s": "1797804024.5",
+        "role": "/usr/bin/python3 /opt/ros/lyrical/bin/ros2 run",
+        "cpu_core_pct": {
+          "n": 1801,
+          "mean": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "rss_mib": {
+          "n": 1801,
+          "mean": 52.25,
+          "p95": 52.25,
+          "max": 52.25
+        }
+      },
+      {
+        "pid": "468946",
+        "start_epoch_s": "1797804024.5",
+        "role": "/usr/bin/python3 /opt/ros/lyrical/bin/ros2 run",
+        "cpu_core_pct": {
+          "n": 1801,
+          "mean": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "rss_mib": {
+          "n": 1801,
+          "mean": 52.40625,
+          "p95": 52.40625,
+          "max": 52.40625
+        }
+      },
+      {
+        "pid": "468947",
+        "start_epoch_s": "1797804024.5",
+        "role": "/usr/bin/python3 /opt/ros/lyrical/bin/ros2 run",
+        "cpu_core_pct": {
+          "n": 1795,
+          "mean": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "rss_mib": {
+          "n": 1795,
+          "mean": 52.28515625,
+          "p95": 52.28515625,
+          "max": 52.28515625
+        }
+      },
+      {
+        "pid": "469072",
+        "start_epoch_s": "1797804024.83",
+        "role": "/opt/ros/lyrical/lib/nav2_bt_navigator/bt_navigator --ros-args -r",
+        "cpu_core_pct": {
+          "n": 1795,
+          "mean": 5.829874827462241,
+          "p95": 7.466327749627665,
+          "max": 8.469031057028817
+        },
+        "rss_mib": {
+          "n": 1795,
+          "mean": 83.5322292827298,
+          "p95": 83.6328125,
+          "max": 83.65234375
+        }
+      },
+      {
+        "pid": "469051",
+        "start_epoch_s": "1797804024.78",
+        "role": "/opt/ros/lyrical/lib/nav2_controller/controller_server --ros-args -r",
+        "cpu_core_pct": {
+          "n": 1801,
+          "mean": 6.876857979728478,
+          "p95": 7.467350570324571,
+          "max": 8.469031057028108
+        },
+        "rss_mib": {
+          "n": 1801,
+          "mean": 70.12325617712382,
+          "p95": 70.21875,
+          "max": 70.2265625
+        }
+      },
+      {
+        "pid": "469061",
+        "start_epoch_s": "1797804024.81",
+        "role": "/opt/ros/lyrical/lib/nav2_planner/planner_server --ros-args -r",
+        "cpu_core_pct": {
+          "n": 1801,
+          "mean": 7.579500131621289,
+          "p95": 8.461473034863339,
+          "max": 8.964182599982497
+        },
+        "rss_mib": {
+          "n": 1801,
+          "mean": 78.52616168101055,
+          "p95": 78.71484375,
+          "max": 78.72265625
+        }
+      },
+      {
+        "pid": "469103",
+        "start_epoch_s": "1797804024.87",
+        "role": "/opt/ros/lyrical/lib/nav2_map_server/map_server --ros-args -r",
+        "cpu_core_pct": {
+          "n": 1795,
+          "mean": 3.0434872116404574,
+          "p95": 3.485166665237232,
+          "max": 4.4801040237983285
+        },
+        "rss_mib": {
+          "n": 1795,
+          "mean": 59.01415607590529,
+          "p95": 59.015625,
+          "max": 59.015625
+        }
+      },
+      {
+        "pid": "469138",
+        "start_epoch_s": "1797804028.54",
+        "role": "/usr/bin/python3 /opt/ros/lyrical/bin/ros2 bag",
+        "cpu_core_pct": {
+          "n": 1793,
+          "mean": 6.964740203918875,
+          "p95": 7.471102142245041,
+          "max": 9.457861232241557
+        },
+        "rss_mib": {
+          "n": 1793,
+          "mean": 116.94119274609592,
+          "p95": 117.54296875,
+          "max": 117.94921875
+        }
+      }
+    ]
+  },
+  "timing": {
+    "/scan": {
+      "sample_intervals_ms": {
+        "n": 19885,
+        "mean": 181.0,
+        "p95": 181.0,
+        "max": 181.0
+      },
+      "record_receipt_minus_header_ms": {
+        "n": 19886,
+        "mean": 2.1180227295584833,
+        "p95": 3.0,
+        "max": 8.0
+      },
+      "negative_receipt_minus_header": 0
+    },
+    "/odom": {
+      "sample_intervals_ms": {
+        "n": 76803,
+        "mean": 46.86874210642814,
+        "p95": 60.0,
+        "max": 87.0
+      },
+      "record_receipt_minus_header_ms": {
+        "n": 76804,
+        "mean": 28.01192646216343,
+        "p95": 50.0,
+        "max": 480.0
+      },
+      "negative_receipt_minus_header": 0
+    }
+  },
+  "topics": {
+    "/navigate_to_pose/_action/get_result/_service_event": 23,
+    "/navigate_to_pose/_action/feedback": 77361,
+    "/imu/fusion_status": 72005,
+    "/batch/raw_scan": 19891,
+    "/pose": 532,
+    "/global_costmap/costmap": 3680,
+    "/clock": 3600215,
+    "/navigate_to_pose/_action/send_goal/_service_event": 22,
+    "/gazebo/ky123_pose": 72004,
+    "/tf": 148820,
+    "/batch/scan_supervisor": 71994,
+    "/imu/data_fused": 72005,
+    "/batch/localized_path": 1800,
+    "/batch/route_events": 36,
+    "/batch/goal": 12,
+    "/wheel_states": 71996,
+    "/navigate_to_pose/_action/status": 24,
+    "/tf_static": 2,
+    "/imu_2/raw": 179989,
+    "/scan": 19886,
+    "/odom_rf2o": 19889,
+    "/imu_4/raw": 179989,
+    "/cmd_vel": 71994,
+    "/nav2/baseline_map": 1,
+    "/imu_3/raw": 179989,
+    "/imu_1/raw": 179989,
+    "/odom": 76804,
+    "/navigate_to_pose/_action/cancel_goal/_service_event": 0,
+    "/batch/contact_summary": 18001,
+    "/batch/actual_path": 1800,
+    "/plan": 758,
+    "/map": 1801,
+    "/local_costmap/costmap": 9615,
+    "/batch/nav_cmd_vel": 11605
+  },
+  "mcap_files": [
+    "0_bag_2026_12_21-05_00_28.mcap",
+    "1_bag_2026_12_21-05_31_30.mcap"
+  ],
+  "recorded_mib": 469.7777900695801,
+  "missions": [
+    {
+      "name": "M01-barat",
+      "target_world": [
+        12.0,
+        8.75,
+        3.141592653589793
+      ],
+      "lifecycle": [
+        "requested",
+        "accepted",
+        "terminal"
+      ],
+      "passed": true,
+      "goal_id": "fb907810144243f1800d6c5e146b0163",
+      "status": 4,
+      "error_code": 0,
+      "error": "",
+      "wall_terminal_s": 94.8203272910032,
+      "requested_sim_ns": 6149000000,
+      "finished_sim_ns": 100955000000,
+      "sim_duration_s": 94.806,
+      "Nav2_accept_ms": 2.0,
+      "ordered_matching_goal": true,
+      "controller_intervals": 1411,
+      "controller_misses": 0,
+      "controller_abs_jitter_ms": {
+        "n": 1411,
+        "mean": 0.8084101110323666,
+        "p95": 0.6666666666666626,
+        "max": 20.666666666666668
+      },
+      "actual_world": [
+        12.069219826280388,
+        8.781954994839825,
+        3.0477435876321124
+      ],
+      "xy_error_m": 0.07623979305782794,
+      "yaw_error_rad": 0.09384906595768072,
+      "idle_after_terminal": true,
+      "max_idle_v_m_s": 0.0,
+      "max_idle_w_rad_s": 0.0
+    },
+    {
+      "name": "M02-timur",
+      "target_world": [
+        27.0,
+        8.75,
+        0.0
+      ],
+      "lifecycle": [
+        "requested",
+        "accepted",
+        "terminal"
+      ],
+      "passed": true,
+      "goal_id": "4b9c99b15f3044e4ac074e91647b2dec",
+      "status": 4,
+      "error_code": 0,
+      "error": "",
+      "wall_terminal_s": 403.93288952599687,
+      "requested_sim_ns": 306085000000,
+      "finished_sim_ns": 409994000000,
+      "sim_duration_s": 103.909,
+      "Nav2_accept_ms": 0.0,
+      "ordered_matching_goal": true,
+      "controller_intervals": 1545,
+      "controller_misses": 1,
+      "controller_abs_jitter_ms": {
+        "n": 1545,
+        "mean": 1.0666666666666684,
+        "p95": 0.6666666666666626,
+        "max": 171.33333333333334
+      },
+      "actual_world": [
+        26.996903026967235,
+        8.748622569115474,
+        0.12044397551556198
+      ],
+      "xy_error_m": 0.003389477512437352,
+      "yaw_error_rad": 0.12044397551556198,
+      "idle_after_terminal": true,
+      "max_idle_v_m_s": 0.0,
+      "max_idle_w_rad_s": 0.0
+    },
+    {
+      "name": "M03-tengah-barat",
+      "target_world": [
+        17.0,
+        8.75,
+        3.141592653589793
+      ],
+      "lifecycle": [
+        "requested",
+        "accepted",
+        "terminal"
+      ],
+      "passed": true,
+      "goal_id": "85cd49989ab54962932a704af35e1735",
+      "status": 4,
+      "error_code": 0,
+      "error": "",
+      "wall_terminal_s": 657.3623097460077,
+      "requested_sim_ns": 606034000000,
+      "finished_sim_ns": 663368000000,
+      "sim_duration_s": 57.334,
+      "Nav2_accept_ms": 1.0,
+      "ordered_matching_goal": true,
+      "controller_intervals": 849,
+      "controller_misses": 6,
+      "controller_abs_jitter_ms": {
+        "n": 849,
+        "mean": 1.7157440125638024,
+        "p95": 1.3333333333333395,
+        "max": 49.666666666666664
+      },
+      "actual_world": [
+        17.047348625476722,
+        8.731016261972991,
+        -3.0295489487179754
+      ],
+      "xy_error_m": 0.05101249497929916,
+      "yaw_error_rad": 0.1120437048718177,
+      "idle_after_terminal": true,
+      "max_idle_v_m_s": 0.0,
+      "max_idle_w_rad_s": 0.0
+    },
+    {
+      "name": "M04-tengah-timur",
+      "target_world": [
+        23.0,
+        8.75,
+        0.0
+      ],
+      "lifecycle": [
+        "requested",
+        "accepted",
+        "terminal"
+      ],
+      "passed": true,
+      "goal_id": "1d7f210205da410d8766e6ca5e2342f5",
+      "status": 4,
+      "error_code": 0,
+      "error": "",
+      "wall_terminal_s": 938.1524380129995,
+      "requested_sim_ns": 905986000000,
+      "finished_sim_ns": 944126000000,
+      "sim_duration_s": 38.14,
+      "Nav2_accept_ms": 0.0,
+      "ordered_matching_goal": true,
+      "controller_intervals": 561,
+      "controller_misses": 0,
+      "controller_abs_jitter_ms": {
+        "n": 561,
+        "mean": 1.1622103386809288,
+        "p95": 0.6666666666666626,
+        "max": 31.33333333333334
+      },
+      "actual_world": [
+        22.983956336279306,
+        8.760549105659798,
+        0.08404445435341472
+      ],
+      "xy_error_m": 0.019201113920924225,
+      "yaw_error_rad": 0.08404445435341472,
+      "idle_after_terminal": true,
+      "max_idle_v_m_s": 0.0,
+      "max_idle_w_rad_s": 0.0
+    },
+    {
+      "name": "M05-barat",
+      "target_world": [
+        12.0,
+        8.75,
+        3.141592653589793
+      ],
+      "lifecycle": [
+        "requested",
+        "accepted",
+        "terminal"
+      ],
+      "passed": true,
+      "goal_id": "57eb33f67ac84b4f872fc3cb8e46688c",
+      "status": 4,
+      "error_code": 0,
+      "error": "",
+      "wall_terminal_s": 1263.352321052007,
+      "requested_sim_ns": 1205910000000,
+      "finished_sim_ns": 1269243000000,
+      "sim_duration_s": 63.333,
+      "Nav2_accept_ms": 0.0,
+      "ordered_matching_goal": true,
+      "controller_intervals": 939,
+      "controller_misses": 5,
+      "controller_abs_jitter_ms": {
+        "n": 939,
+        "mean": 1.293574724884631,
+        "p95": 1.3333333333333395,
+        "max": 40.66666666666667
+      },
+      "actual_world": [
+        12.07929766517881,
+        8.729242659536636,
+        -3.0373573262011977
+      ],
+      "xy_error_m": 0.08196942653162026,
+      "yaw_error_rad": 0.10423532738859542,
+      "idle_after_terminal": true,
+      "max_idle_v_m_s": 0.0,
+      "max_idle_w_rad_s": 0.0
+    },
+    {
+      "name": "M06-timur",
+      "target_world": [
+        27.0,
+        8.75,
+        0.0
+      ],
+      "lifecycle": [
+        "requested",
+        "accepted",
+        "terminal"
+      ],
+      "passed": true,
+      "goal_id": "bab68d15848b4b6089af222b1493fac2",
+      "status": 4,
+      "error_code": 0,
+      "error": "",
+      "wall_terminal_s": 1581.9022951829975,
+      "requested_sim_ns": 1505861000000,
+      "finished_sim_ns": 1587735000000,
+      "sim_duration_s": 81.874,
+      "Nav2_accept_ms": 0.0,
+      "ordered_matching_goal": true,
+      "controller_intervals": 1217,
+      "controller_misses": 0,
+      "controller_abs_jitter_ms": {
+        "n": 1217,
+        "mean": 0.9170090386195581,
+        "p95": 1.3333333333333395,
+        "max": 29.666666666666668
+      },
+      "actual_world": [
+        26.97146819307464,
+        8.794768821145848,
+        0.12413669562568488
+      ],
+      "xy_error_m": 0.05308777027918005,
+      "yaw_error_rad": 0.12413669562568488,
+      "idle_after_terminal": true,
+      "max_idle_v_m_s": 0.0,
+      "max_idle_w_rad_s": 0.0
+    },
+    {
+      "name": "M07-tengah-barat",
+      "target_world": [
+        17.0,
+        8.75,
+        3.141592653589793
+      ],
+      "lifecycle": [
+        "requested",
+        "accepted",
+        "terminal"
+      ],
+      "passed": true,
+      "goal_id": "fb7fe10efa1d4262aa3b5580e8692382",
+      "status": 4,
+      "error_code": 0,
+      "error": "",
+      "wall_terminal_s": 1864.8322318900027,
+      "requested_sim_ns": 1805812000000,
+      "finished_sim_ns": 1870619000000,
+      "sim_duration_s": 64.807,
+      "Nav2_accept_ms": 1.0,
+      "ordered_matching_goal": true,
+      "controller_intervals": 961,
+      "controller_misses": 3,
+      "controller_abs_jitter_ms": {
+        "n": 961,
+        "mean": 0.8740894901144659,
+        "p95": 0.6666666666666626,
+        "max": 40.66666666666667
+      },
+      "actual_world": [
+        17.04082303003358,
+        8.698629519512552,
+        -3.0376898555616916
+      ],
+      "xy_error_m": 0.06561589781930674,
+      "yaw_error_rad": 0.10390279802810198,
+      "idle_after_terminal": true,
+      "max_idle_v_m_s": 0.0,
+      "max_idle_w_rad_s": 0.0
+    },
+    {
+      "name": "M08-tengah-timur",
+      "target_world": [
+        23.0,
+        8.75,
+        0.0
+      ],
+      "lifecycle": [
+        "requested",
+        "accepted",
+        "terminal"
+      ],
+      "passed": true,
+      "goal_id": "127da7c4e961414392dcf5d7a0a7538a",
+      "status": 4,
+      "error_code": 0,
+      "error": "",
+      "wall_terminal_s": 2138.223426085009,
+      "requested_sim_ns": 2105769000000,
+      "finished_sim_ns": 2143977000000,
+      "sim_duration_s": 38.208,
+      "Nav2_accept_ms": 0.0,
+      "ordered_matching_goal": true,
+      "controller_intervals": 562,
+      "controller_misses": 3,
+      "controller_abs_jitter_ms": {
+        "n": 562,
+        "mean": 1.34223013048636,
+        "p95": 1.333333333333339,
+        "max": 50.33333333333334
+      },
+      "actual_world": [
+        22.9901320458891,
+        8.770038876617194,
+        0.10546392517942817
+      ],
+      "xy_error_m": 0.02233681030080034,
+      "yaw_error_rad": 0.10546392517942817,
+      "idle_after_terminal": true,
+      "max_idle_v_m_s": 0.0,
+      "max_idle_w_rad_s": 0.0
+    },
+    {
+      "name": "M09-barat",
+      "target_world": [
+        12.0,
+        8.75,
+        3.141592653589793
+      ],
+      "lifecycle": [
+        "requested",
+        "accepted",
+        "terminal"
+      ],
+      "passed": true,
+      "goal_id": "c8675f274d0c44368cda2205edaa3418",
+      "status": 4,
+      "error_code": 0,
+      "error": "",
+      "wall_terminal_s": 2463.2960325230088,
+      "requested_sim_ns": 2405733000000,
+      "finished_sim_ns": 2469010000000,
+      "sim_duration_s": 63.277,
+      "Nav2_accept_ms": 4.0,
+      "ordered_matching_goal": true,
+      "controller_intervals": 938,
+      "controller_misses": 7,
+      "controller_abs_jitter_ms": {
+        "n": 938,
+        "mean": 1.771144278606967,
+        "p95": 1.6666666666666634,
+        "max": 41.333333333333336
+      },
+      "actual_world": [
+        12.07657780576491,
+        8.744734907655667,
+        -3.0504582861140666
+      ],
+      "xy_error_m": 0.076758592568927,
+      "yaw_error_rad": 0.09113436747572656,
+      "idle_after_terminal": true,
+      "max_idle_v_m_s": 0.0,
+      "max_idle_w_rad_s": 0.0
+    },
+    {
+      "name": "M10-timur",
+      "target_world": [
+        27.0,
+        8.75,
+        0.0
+      ],
+      "lifecycle": [
+        "requested",
+        "accepted",
+        "terminal"
+      ],
+      "passed": true,
+      "goal_id": "70a55b754bf549dda2fbb34bea2f1e40",
+      "status": 4,
+      "error_code": 0,
+      "error": "",
+      "wall_terminal_s": 2780.972499285999,
+      "requested_sim_ns": 2705689000000,
+      "finished_sim_ns": 2786638000000,
+      "sim_duration_s": 80.949,
+      "Nav2_accept_ms": 0.0,
+      "ordered_matching_goal": true,
+      "controller_intervals": 1203,
+      "controller_misses": 0,
+      "controller_abs_jitter_ms": {
+        "n": 1203,
+        "mean": 0.879467996674981,
+        "p95": 0.6666666666666626,
+        "max": 20.666666666666668
+      },
+      "actual_world": [
+        26.96936466827109,
+        8.798591875603503,
+        0.1192411086824477
+      ],
+      "xy_error_m": 0.05744296236099423,
+      "yaw_error_rad": 0.1192411086824477,
+      "idle_after_terminal": true,
+      "max_idle_v_m_s": 0.0,
+      "max_idle_w_rad_s": 0.0
+    },
+    {
+      "name": "M11-tengah-barat",
+      "target_world": [
+        17.0,
+        8.75,
+        3.141592653589793
+      ],
+      "lifecycle": [
+        "requested",
+        "accepted",
+        "terminal"
+      ],
+      "passed": true,
+      "goal_id": "66265366f0384ce5a51940c1024801b8",
+      "status": 4,
+      "error_code": 0,
+      "error": "",
+      "wall_terminal_s": 3058.162619077004,
+      "requested_sim_ns": 3005648000000,
+      "finished_sim_ns": 3063782000000,
+      "sim_duration_s": 58.134,
+      "Nav2_accept_ms": 0.0,
+      "ordered_matching_goal": true,
+      "controller_intervals": 861,
+      "controller_misses": 0,
+      "controller_abs_jitter_ms": {
+        "n": 861,
+        "mean": 0.8912117692605516,
+        "p95": 1.3333333333333395,
+        "max": 30.333333333333336
+      },
+      "actual_world": [
+        17.051617877397685,
+        8.730565258104436,
+        -3.0418207170171594
+      ],
+      "xy_error_m": 0.05515536655294456,
+      "yaw_error_rad": 0.09977193657263328,
+      "idle_after_terminal": true,
+      "max_idle_v_m_s": 0.0,
+      "max_idle_w_rad_s": 0.0
+    },
+    {
+      "name": "M12-tengah-timur",
+      "target_world": [
+        23.0,
+        8.75,
+        0.0
+      ],
+      "lifecycle": [
+        "requested",
+        "accepted",
+        "terminal"
+      ],
+      "passed": true,
+      "goal_id": "c7e5b07024e14482a2f5ad375609f4a4",
+      "status": 4,
+      "error_code": 0,
+      "error": "",
+      "wall_terminal_s": 3337.152875194006,
+      "requested_sim_ns": 3305604000000,
+      "finished_sim_ns": 3342737000000,
+      "sim_duration_s": 37.133,
+      "Nav2_accept_ms": 0.0,
+      "ordered_matching_goal": true,
+      "controller_intervals": 546,
+      "controller_misses": 2,
+      "controller_abs_jitter_ms": {
+        "n": 546,
+        "mean": 1.0219780219780237,
+        "p95": 1.3333333333333395,
+        "max": 40.33333333333333
+      },
+      "actual_world": [
+        22.98169633973173,
+        8.772834858661868,
+        0.11004088885824204
+      ],
+      "xy_error_m": 0.029265248150728874,
+      "yaw_error_rad": 0.11004088885824204,
+      "idle_after_terminal": true,
+      "max_idle_v_m_s": 0.0,
+      "max_idle_w_rad_s": 0.0
+    }
+  ]
+}

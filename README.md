@@ -69,5 +69,6 @@ Semua dimensi yang berasal dari sketsa/foto adalah **baseline simulasi**, belum 
 
 Gate operasional P0–M4 dan M5-lite lulus. Benchmark M5 lintas seed memuat
 129 trial sah, termasuk 106 kelulusan gate dan 23 trial pembanding.
-M6 R7–R8 lulus pada enam trial. Benchmark rute panjang R1/R9 ditahan
-setelah pilot.
+M6 R7–R8 lulus pada 6/6 trial. Pada [benchmark R1/R9](docs/m6-rcl-planner-benchmark.md),
+Dijkstra lulus 9/10 nominal dan 10/10 A10. [Uji misi berulang dan endurance](docs/m6-endurance.md)
+mencapai 12/12 goal selama 60 menit. R5 dan R6 masih terbuka.

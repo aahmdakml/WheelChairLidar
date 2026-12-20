@@ -1,12 +1,12 @@
 # Pengembangan navigasi kursi roda elektrik KY123 berbasis LiDAR
 
-**Ringkasan kemajuan untuk proposal · 20 Desember 2026**
+**Ringkasan kemajuan untuk proposal · 21 Desember 2026**
 
 ## Tujuan dan ruang lingkup
 
-Proyek ini menguji pemetaan, estimasi posisi, dan navigasi kursi roda elektrik KY123 dalam simulasi. Model kursi bergerak pada world lantai 2 Tower 2 di Gazebo, mengirim data ke ROS 2 Lyrical, dan memakai SLAM Toolbox serta Nav2. Tahap yang sudah diuji mencakup pemetaan, localization, perbandingan odometri, navigasi Nav2, penghindaran rintangan, dan pilot penanganan gangguan M5. Kursi diuji tanpa pengguna.
+Proyek ini menguji pemetaan, estimasi posisi, dan navigasi kursi roda elektrik KY123 dalam simulasi. Model kursi bergerak pada world lantai 2 Tower 2 di Gazebo, mengirim data ke ROS 2 Lyrical, dan memakai SLAM Toolbox serta Nav2. Tahap yang sudah diuji mencakup pemetaan, localization, perbandingan odometri, navigasi Nav2, penghindaran rintangan, penanganan gangguan M5, dan reliabilitas misi M6. Kursi diuji tanpa pengguna.
 
-Judul kerja penelitian adalah **Pengembangan Navigasi Kursi Roda Elektrik Berbasis LiDAR dengan Penanganan Gangguan dan Peralihan Kendali Manual–Otonom**. Penanganan gangguan diuji pada scan, IMU, odometri, TF, Nav2, dan perintah gerak melalui 42 trial pilot M5. Kendali keyboard dan Nav2 dipakai bergantian. Validasi pengalihan otomatis, driver perangkat keras, dan kendali motor serta rem fisik menjadi tahap lanjutan.
+Judul kerja penelitian adalah **Pengembangan Navigasi Kursi Roda Elektrik Berbasis LiDAR dengan Penanganan Gangguan dan Peralihan Kendali Manual–Otonom**. Penanganan gangguan diuji pada scan, IMU, odometri, TF, Nav2, dan perintah gerak melalui pilot M5 dan benchmark F0/F1/F2 lintas seed. Kendali keyboard dan Nav2 dipakai bergantian. Validasi pengalihan otomatis, driver perangkat keras, dan kendali motor serta rem fisik menjadi tahap lanjutan.
 
 ## 1. Model dan arsitektur
 
@@ -86,7 +86,7 @@ Pada trial `nav2_review_2`, Nav2 melaporkan **Succeeded** dan mengirim kecepatan
 
 Perekaman Nav2 menyertakan target asli dari event aksi, jalur `/plan`, pose SLAM `/pose`, pose Gazebo, dan status goal. Skrip `compare-goal.py` menghitung selisih X, Y, jarak 2D, dan yaw untuk satu goal berhasil. [Cara merekam dan menganalisis](../work/tower2_world_plan/ros_nav2/README.md#rekam-target-dan-ukur-posisi-akhir)
 
-## 5. Pilot penanganan gangguan M5
+## 5. Penanganan gangguan M5
 
 Pilot membandingkan F0 dengan proteksi bawaan Nav2, F1 dengan monitor
 pasif, dan F2 dengan supervisor aktif. Enam kelompok eksperimen mencakup
@@ -97,26 +97,65 @@ kejadian fault, keluaran perintah, status misi, dan pose aktual Gazebo.
 Pada dua uji watchdog/deadman F2, perintah nol tercatat **0,35 s**
 setelah injeksi dan kursi berhenti pada **0,45 s**, setelah menempuh
 sekitar **8,3 cm**. F1 mendeteksi gangguan pada **0,60 s** sementara
-kursi tetap bergerak. Audit paket proposal mencakup 42 rosbag pilot dan
-empat rosbag M5-lite. Benchmark lintas seed dan validasi perangkat keras
-masih terbuka. [Hasil per skenario, grafik, dan paket bukti M5](m5-evidence.md)
+kursi tetap bergerak. Audit pilot mencakup 42 rosbag M5 dan empat rosbag
+M5-lite. Uji lanjutan mencakup kehilangan kuorum IMU, lonjakan pose, rearm,
+dan crash proses controller. Benchmark lintas seed menghasilkan
+**129 rosbag sah**, dengan **106 trial memenuhi gate**, **23 trial pembanding**,
+dan **0 kegagalan gate** pada trial yang dinilai. [Laporan dan bukti M5](m5-evidence.md)
 
-## 6. Bukti, replikasi, dan tahap lanjutan
+## 6. Reliabilitas navigasi terintegrasi M6
 
-| Kegiatan | Identitas data |
+Konfigurasi seri M6 memakai SLAM Toolbox untuk localization, RF2O + EKF +
+tiga IMU untuk odometri, encoder OFF, dan supervisor F2. Percobaan
+localization encoder ON dan OFF pada Bagian 3 memakai protokol tersendiri.
+[Konfigurasi dan hasil benchmark M6](m6-rcl-planner-benchmark.md)
+
+| Uji | Protokol | Hasil utama |
+|---|---|---|
+| R1 · Rute panjang nominal | 10 seed berpasangan 311–320 | A* 9/10 dan Dijkstra 9/10. Gate skenario lulus. |
+| R9 · Rute panjang dengan A10 | 10 seed dan start yang sama dengan R1 | A* 1/10 dan Dijkstra 10/10. Error planner 208 turun dari 19 menjadi 0. |
+| R2–R4 · Sekuens goal dan endurance | 12 misi ke empat tujuan, satu stack selama 60 menit waktu nyata | 12/12 lulus. Galat akhir maksimum 8,20 cm dan 0,124 rad. Tidak tercatat kontak eksternal atau restart. |
+| R7–R8 · Gangguan dan goal baru | Scan dropout dan TF hilang, masing-masing tiga seed | 6/6 lulus. Perpindahan aktual tersampel setelah data pulih hingga goal baru adalah 0 mm. |
+
+![Hasil R1 dan R9 per seed untuk NavFn A* dan Dijkstra](assets/ky123-m1-m6/m6-navfn-seeds.png)
+
+*Gambar 5. Hasil gate per seed untuk dua planner NavFn. Setiap sel adalah satu trial
+Gazebo. R1 nominal seed 312 dengan Dijkstra abort di W4 karena gagal progres.*
+
+![Beban CPU, RAM, dan waktu penyelesaian 12 misi endurance](assets/ky123-m1-m6/m6-endurance-cpu-ram.png)
+
+*Gambar 6. CPU dan RSS tree proses pada komputer simulasi selama endurance.
+Setiap titik hijau menandai satu misi yang memenuhi gate.*
+
+Uji endurance berjalan pada RTF 1,000. CPU rata-rata 2,49 core dan p95
+2,64 core. RSS p95 2.807,6 MiB, dengan kenaikan median setelah warm-up
+6,35 MiB. Pada keluaran controller, 27 dari 11.593 interval terekam melewati
+100 ms, yaitu **0,23%** terhadap gate **≤1%**. Pengukuran dilakukan di komputer
+simulasi dengan Gazebo tanpa GUI. [Laporan, metrik, dan cara replay endurance](m6-endurance.md)
+
+## 7. Bukti, replikasi, dan tahap berikutnya
+
+| Tahap | Bukti yang dapat dikutip |
 |---|---|
-| Mapping baseline | `20261216_141104_241199_encoder_on` |
-| Localization ON awal, kasus diagnostik | `20261216_155755_942946_encoder_on` |
-| Localization OFF | `20261216_160703_530158_encoder_off` |
-| Localization ON ulang | `20261216_161925_003936_encoder_on` |
-| Nav2 satu goal | `nav2_review_2` |
-| Penanganan gangguan M5 | [Inventaris pilot dan M5-lite](proposal-data/m5/trials-m5.csv) |
+| P0–M2 · Smoke test, odometri, mapping dan localization | [Status dan angka pilot](progress.md) · [Laporan sprint](ky123-sprint-progress.md) · [CSV localization](proposal-data/localization-encoder.csv) |
+| M3–M4 · Goal nominal, detour dan kondisi jalur tertutup | [Hasil dan cara replay A8/D3](ky123-sprint-progress.md) · [CSV uji A5–A9](assets/ky123-m1-m6/m4-metrics.csv) |
+| M5 · Pilot dan benchmark lintas seed | [Laporan M5](m5-evidence.md) · [CSV dan arsip bukti](proposal-data/README.md) |
+| M6 R1/R9 · Benchmark NavFn | [CSV per seed](proposal-data/m6-rcl-benchmark/planner-comparison.csv) · [ZIP bukti dan konfigurasi](proposal-data/m6-rcl-benchmark/evidence.zip) · [Manifest 40 rosbag](proposal-data/m6-rcl-benchmark/manifest.json) |
+| M6 R2–R4 · Endurance | [CSV 12 misi](proposal-data/m6-endurance/missions.csv) · [Metrik lengkap](proposal-data/m6-endurance/metrics.json) · [ZIP CPU/RAM per proses](proposal-data/m6-endurance/evidence.zip) · [Bukti replay](proposal-data/m6-endurance/replay-verification.json) |
+| M6 R7–R8 · Pemulihan | [Laporan, CSV dan replay](m6-r7-r8.md) · [ZIP bukti](proposal-data/m6-r7-r8/evidence.zip) |
 
-Kode, gambar, CSV ringkasan, dan keluaran pengukuran kecil dapat ikut repository. Rosbag mentah, peta runtime, dan log lokal berada di `outputs/tower2_world_v2/{bags,maps,experiments}/` dan dikecualikan oleh Git. Untuk menjalankan localization atau Nav2 dari klon baru, salin empat file baseline dengan nama dasar yang sama ke `outputs/tower2_world_v2/maps/`, yaitu **`.posegraph`, `.data`, `.pgm`, dan `.yaml`**. Simpan tiap folder bag utuh untuk replay. [Urutan startup dan pemeriksaan](getting-started.md)
+Untuk mereplikasi hasil, ikuti [urutan startup](getting-started.md) dan
+[panduan replay M6](m6-endurance.md#rekaman-dan-replay). Repo memuat
+kode, data olahan, grafik, konfigurasi, metadata bag, dan manifest checksum.
+Rosbag MCAP dan pose graph baseline tersedia di workspace simulator pada
+`outputs/tower2_world_v2/{bags,maps,experiments}/`. Untuk replay atau
+lokalisasi dari klon baru, salin bag utuh, direktori batch yang dirujuk
+manifest, serta empat berkas baseline `.posegraph`, `.data`, `.pgm`, dan `.yaml`.
 
-1. Selesaikan cakupan M5, termasuk kehilangan kuorum IMU, lonjakan pose, dan goal baru setelah gangguan pulih.
-2. Bekukan konfigurasi serta seed benchmark. Ukur konsistensi deteksi, false alarm, galat posisi, dan latensi. Lanjutkan uji rute panjang serta endurance pada M6.
-3. Uji peralihan kendali pada prototipe Raspberry Pi, ESP32, MPU-6050, joystick, dan aktuator fisik. Perbandingan Cartographer dan benchmark Raspberry Pi masih terbuka.
+Uji M6 yang masih terbuka adalah **R5**, generalisasi melalui variasi noise,
+pose dan seed, serta **R6**, beban komputasi terkontrol. Hasil proposal
+berlaku untuk simulasi KY123 tanpa pengguna. Uji pada Raspberry Pi/ESP32 dan
+peralihan kendali manual–otonom pada kursi fisik tetap menjadi tahap lanjutan.
 
 ## Referensi teknis
 

@@ -1,6 +1,6 @@
 # M6 R1/R9 · Pilot rute panjang R-CL
 
-**Benchmark berpasangan sedang ditahan.** Bukti di halaman ini berasal
+**Snapshot sebelum benchmark.** [Perbandingan benchmark A* dan Dijkstra](m6-rcl-planner-benchmark.md). Bukti di halaman ini berasal
 dari pilot seed 301. R-CL mengikuti rute acuan 58,5 m dari koridor timur
 melalui pintu ganda barat, berputar di lobi, lalu kembali ke koridor.
 Pintu dilintasi dua arah. Enam goal Nav2 berada di luar ambang pintu.

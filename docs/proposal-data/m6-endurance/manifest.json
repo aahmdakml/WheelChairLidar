@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "scope": "M6 uji misi berulang dan endurance nominal R2–R4",
+  "trial_count": 1,
+  "mission_count": 12,
+  "wall_s": 3600.0004389660025,
+  "sim_s": 3599.401,
+  "trials": [
+    {
+      "status": "PASS",
+      "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261220_220020_394009_468309/ekf-rf2o-imu3-wheel-off/bag",
+      "metadata": {
+        "path": "outputs/tower2_world_v2/experiments/nav_batch_20261220_220020_394009_468309/ekf-rf2o-imu3-wheel-off/bag/metadata.yaml",
+        "bytes": 17398,
+        "sha256": "049d26effc17f94cfb9dfcd03c5695e991b12aa45656243171673b784b22c8c2"
+      },
+      "payload": [
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261220_220020_394009_468309/ekf-rf2o-imu3-wheel-off/bag/0_bag_2026_12_21-05_00_28.mcap",
+          "bytes": 250684480,
+          "sha256": "bec47953be1cd2316913e23fba09aa6df6616c0c94df04d785419ff0ad94a3f8"
+        },
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261220_220020_394009_468309/ekf-rf2o-imu3-wheel-off/bag/1_bag_2026_12_21-05_31_30.mcap",
+          "bytes": 241913236,
+          "sha256": "d1cea0e2137ca3c2cca6ff630165ee4f0eced119f653499db8fc57e374793b64"
+        }
+      ],
+      "message_count": 5164532,
+      "topic_count": 33
+    }
+  ],
+  "notes": "ZIP memuat data olahan, konfigurasi, log planner/controller, dan metadata. Rosbag mentah tetap di workspace.",
+  "evidence_archive": {
+    "path": "docs/proposal-data/m6-endurance/evidence.zip",
+    "bytes": 1529167,
+    "sha256": "a0194e7293e12610937bdba19d7869d6dd2f85d768488ce2133df1fa6f768ec7"
+  }
+}

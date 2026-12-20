@@ -154,8 +154,10 @@ def prepare(directory, show_self_returns, profile=None):
     for key in ("bt_navigator", "planner_server", "controller_server"):
         nav[key]["ros__parameters"]["use_sim_time"] = True
     nav["bt_navigator"]["ros__parameters"]["default_nav_to_pose_bt_xml"] = str(HERE / "first_goal.xml")
-    if profile.get("route_trial"):
-        nav["bt_navigator"]["ros__parameters"]["default_server_timeout"] = profile["route_trial"]["bt_server_timeout_ms"]
+    if route_trial := profile.get("route_trial"):
+        nav["bt_navigator"]["ros__parameters"]["default_server_timeout"] = route_trial["bt_server_timeout_ms"]
+        if "navfn_use_astar" in route_trial:
+            nav["planner_server"]["ros__parameters"]["GridBased"]["use_astar"] = route_trial["navfn_use_astar"]
     controller = nav["controller_server"]["ros__parameters"]
     if "controller_xy_tolerance" in profile:
         controller["goal"]["xy_goal_tolerance"] = profile["controller_xy_tolerance"]
@@ -304,6 +306,8 @@ def worker(args):
     monitor = profile.get("supervisor")
     comparison = profile.get("m5_comparison")
     route = profile.get("route_trial")
+    endurance = profile.get("endurance")
+    mission_events = []
     if route:
         route_segments = route["segments"]
         route_index = 0
@@ -312,10 +316,14 @@ def worker(args):
 
         def record_segment(event, **details):
             point = route_segments[route_index]
-            route_event.publish(String(data=json.dumps({
+            payload = {
                 "event": event, "name": point["name"], "target": point["map"],
                 "stamp_ns": node.get_clock().now().nanoseconds, **details,
-            })))
+            }
+            route_event.publish(String(data=json.dumps(payload)))
+            if endurance:
+                mission_events.append(payload)
+                write_json(folder / "mission-events.json", mission_events)
     monitor_mode = comparison["mode"] if comparison else "F2"
     imu_fault = profile.get("imu_fault")
     injection_topic = "/batch/inject_imu_fault" if imu_fault else "/batch/inject_scan_dropout"
@@ -417,6 +425,8 @@ def worker(args):
         pose.pose.orientation.z = math.sin(heading / 2)
         pose.pose.orientation.w = math.cos(heading / 2)
         path.poses.append(pose)
+        if endurance and len(path.poses) > 900:
+            del path.poses[:-900]
         publisher.publish(path)
 
     lifecycle = [node.create_client(GetState, f"/{name}/get_state")
@@ -800,6 +810,7 @@ def worker(args):
             record_recovery("first_accepted", goal_id=bytes(goal_handle.goal_id.uuid).hex())
         wall_start = tick = time.monotonic()
         result_seen = None
+        terminal_recorded = False
         last_path_publish = -1_000_000_000
         nav_result_sent = False
         drop_at = monitor.get("drop_at_s") if monitor else None
@@ -817,6 +828,8 @@ def worker(args):
                     state["sim_elapsed_s"] = max(0, (actual[0] - goal_stamp) / 1e9)
                     state["actual"] = actual[1]
                 elapsed = state.get("sim_elapsed_s", 0)
+                if endurance:
+                    state["wall_elapsed_s"] = now - wall_start
                 if drop_at is not None:
                     if elapsed >= drop_at and "injected_ns" not in state:
                         injection.publish(Bool(data=True))
@@ -859,11 +872,12 @@ def worker(args):
                     heading = math.degrees(math.remainder(estimate[2]-ref[2], math.tau))
                     raw = ["", "", ""]
                     raw_error = ""
-                    if comparisons and (not route or stamp-last_path_publish >= 500_000_000):
+                    path_period_ns = 2_000_000_000 if endurance else 500_000_000
+                    if comparisons and (not route or stamp-last_path_publish >= path_period_ns):
                         append_comparison("actual", stamp, ref)
                         append_comparison("localized", stamp, estimate)
                         last_path_publish = stamp
-                    if profile.get("trace_poses"):
+                    if profile.get("trace_poses") and not endurance:
                         state.setdefault("trajectory_xy", []).append([ref[0], ref[1], estimate[0], estimate[1]])
                     if "rf2o" in comparisons:
                         try:
@@ -888,6 +902,8 @@ def worker(args):
                     write_json(state_path, state)
                     tick = now + 0.4
                 if route and not cancel_requested and state.get("supervisor", {}).get("state") == "critical":
+                    if endurance:
+                        record_segment("supervisor_critical", wall_elapsed_s=now-wall_start)
                     goal_handle.cancel_goal_async()
                     cancel_requested = True
                     state["cancel_requested_ns"] = node.get_clock().now().nanoseconds
@@ -953,10 +969,27 @@ def worker(args):
                         nav_status = result.result().status
                         if route:
                             response = result.result().result
-                            record_segment("terminal", nav_status=nav_status,
-                                           error_code=response.error_code, error_msg=response.error_msg)
-                            if (not cancel_requested and nav_status == GoalStatus.STATUS_SUCCEEDED
-                                    and route_index+1 < len(route_segments)):
+                            if not terminal_recorded:
+                                if endurance:
+                                    record_segment("terminal", nav_status=nav_status,
+                                                   error_code=response.error_code, error_msg=response.error_msg,
+                                                   wall_elapsed_s=now-wall_start,
+                                                   actual=actual[1] if actual else None,
+                                                   actual_stamp_ns=actual[0] if actual else None,
+                                                   goal_id=bytes(goal_handle.goal_id.uuid).hex())
+                                else:
+                                    record_segment("terminal", nav_status=nav_status,
+                                                   error_code=response.error_code, error_msg=response.error_msg)
+                                terminal_recorded = True
+                            has_next = route_index + 1 < len(route_segments)
+                            if endurance and not cancel_requested:
+                                next_at = ((route_index + 1) * endurance["mission_interval_s"]
+                                           if has_next else endurance["wall_seconds"])
+                                if now-wall_start < next_at:
+                                    continue
+                            if (not cancel_requested and has_next and
+                                    (nav_status == GoalStatus.STATUS_SUCCEEDED or
+                                     endurance and nav_status == GoalStatus.STATUS_ABORTED)):
                                 route_index += 1
                                 point = route_segments[route_index]
                                 state["segment"] = point["name"]
@@ -965,6 +998,7 @@ def worker(args):
                                 goal_handle, result = dispatch(navigation_goal(point["map"]))
                                 record_segment("accepted", goal_id=bytes(goal_handle.goal_id.uuid).hex())
                                 result_seen = None
+                                terminal_recorded = False
                                 continue
                         if state["navigation_stage"] == "approach" and nav_status == GoalStatus.STATUS_SUCCEEDED:
                             state["approach_completed_sim_s"] = state["sim_elapsed_s"]

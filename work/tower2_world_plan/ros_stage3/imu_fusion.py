@@ -283,7 +283,8 @@ class ImuFusion(Node):
             if self.route_events and event["stamp_ns"] < self.route_events[-1]["stamp_ns"]:
                 self.route_events.clear()
             self.route_events.append(event)
-            self.route_events = self.route_events[-24:]
+            # Twelve endurance missions emit three lifecycle events each.
+            self.route_events = self.route_events[-64:]
 
     def replay_nav_batch(self, batch, profile, metrics):
         clock_s = self.get_clock().now().nanoseconds / 1e9

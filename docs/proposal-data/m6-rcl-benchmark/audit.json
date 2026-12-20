@@ -1,0 +1,71 @@
+{
+  "unique_rosbags": 20,
+  "paired_seeds": [
+    311,
+    312,
+    313,
+    314,
+    315,
+    316,
+    317,
+    318,
+    319,
+    320
+  ],
+  "raw_bytes": 1177267560,
+  "cases": {
+    "nominal": {
+      "outcomes": {
+        "PASS": 9,
+        "FAIL": 1
+      },
+      "contacts_with_walls_or_obstacles": 0,
+      "min_clearance_m": 0.1548462837169602,
+      "median_distance_m_successes": 59.04603378246132,
+      "median_sim_s_successes": 323.976,
+      "max_endpoint_xy_m_successes": 0.02564575435365376,
+      "max_endpoint_yaw_rad_successes": 0.12570411087549754
+    },
+    "A10": {
+      "outcomes": {
+        "PASS": 10
+      },
+      "contacts_with_walls_or_obstacles": 0,
+      "min_clearance_m": 0.17612502925410845,
+      "median_distance_m_successes": 60.07522116412987,
+      "median_sim_s_successes": 328.7935,
+      "max_endpoint_xy_m_successes": 0.025335808964713248,
+      "max_endpoint_yaw_rad_successes": 0.11806774415148813
+    }
+  },
+  "both_pass": 9,
+  "verified_source_hashes": {
+    "run-m6-rcl.py": "b6a8d8a966b3c33e32e297b73d935847f8299fea8ac1137ea107b2d47f0faf8d",
+    "evaluate-m6-rcl.py": "f9a5e2a612cfd0b0a11e641ea856d611868d7273da38767495d9c59ac4058982",
+    "nav_batch.py": "9f01a4a1c0fc6afb8f9ef21d2ba439e5bb9b0a768059d000da21f112dd9eb7a5",
+    "nav2_params.yaml": "3b0ef817c5531b783c70876df53da46296af4375095dec2618ee1650cf8d7426",
+    "bounded_recovery.xml": "bde92dc562a33e510500f8985a69af7f78c861a7006e009a4fd952e1cdc4aee5",
+    "rcl_contact_summary.py": "6e1d799df160e789b488d2cc4802825412367b97732cdf19af3e8bf295e1b6ee"
+  },
+  "baseline_input_hashes": {
+    ".yaml": "5e931c5dcb44a5e120cb780f0f3d53786b1ba6d79de2a4e2ab2da08efa0e3ee0",
+    ".pgm": "d2aaf1f4e320666e6601228b1a5479d4aec5d9a7a3760ea115e6a05b5e1ca092",
+    ".posegraph": "0adad018aca43270c0a8e82e3f39db50af88825143d7fd0e1c024f9f5081abb5",
+    ".data": "76aadf3321dd3ec4a545bb15e093414c2715917d2a134f1a6ca07a19a36df0dd"
+  },
+  "median_a10_minus_nominal_m": 1.0392713081330456,
+  "median_a10_minus_nominal_s": 4.276999999999987,
+  "failing_trials": [
+    {
+      "condition": "nominal",
+      "seed": 312,
+      "failed_checks": [
+        "nav2_success",
+        "waypoints_completed",
+        "unique_nav_goals",
+        "door_both_directions_in_opening",
+        "actual_endpoint"
+      ]
+    }
+  ]
+}
