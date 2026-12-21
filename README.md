@@ -64,6 +64,7 @@ Semua dimensi yang berasal dari sketsa/foto adalah **baseline simulasi**, belum 
 ## Progres simulasi P0–M6
 
 [Status milestone](docs/progress.md) ·
+[Hasil parsial M1 R1 multi-IMU](docs/m1-r1-imu.md) ·
 [Paket bukti dan data proposal](docs/proposal-data/README.md) ·
 [Panduan replay Gazebo, RViz, dan dashboard](docs/ky123-sprint-progress.md).
 

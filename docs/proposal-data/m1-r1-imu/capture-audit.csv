@@ -1,0 +1,9 @@
+seed,bag,planner,lidar_visibility_mask,excluded_chair_visuals,route_gate,first_capture_gate,recaptured,distance_m,mission_duration_s,overlap_fraction,rf2o_scan_messages,rf2o_poses
+351,outputs/tower2_world_v2/experiments/nav_batch_20261221_035226_556097_601887/ekf-rf2o-imu3-wheel-off/bag,Dijkstra,2,91,PASS,PASS,False,59.980193676259844,330.976,1.0,1910,1909
+352,outputs/tower2_world_v2/experiments/nav_batch_20261221_035226_556097_601886/ekf-rf2o-imu3-wheel-off/bag,Dijkstra,2,91,PASS,PASS,False,59.03444940043311,322.401,1.0,1864,1863
+353,outputs/tower2_world_v2/experiments/nav_batch_20261221_035226_556242_601888/ekf-rf2o-imu3-wheel-off/bag,Dijkstra,2,91,PASS,PASS,False,58.855454072722985,320.524,1.0,1853,1852
+354,outputs/tower2_world_v2/experiments/nav_batch_20261221_035226_556245_601889/ekf-rf2o-imu3-wheel-off/bag,Dijkstra,2,91,PASS,PASS,False,59.84325129440518,329.63,1.0,1903,1902
+355,outputs/tower2_world_v2/experiments/nav_batch_20261221_040433_680378_615343/ekf-rf2o-imu3-wheel-off/bag,Dijkstra,2,91,PASS,FAIL,True,60.116195254012524,333.024,1.0,1908,1907
+356,outputs/tower2_world_v2/experiments/nav_batch_20261221_035900_095442_608006/ekf-rf2o-imu3-wheel-off/bag,Dijkstra,2,91,PASS,PASS,False,58.9928721301172,323.099,1.0,1859,1858
+357,outputs/tower2_world_v2/experiments/nav_batch_20261221_035900_094325_608007/ekf-rf2o-imu3-wheel-off/bag,Dijkstra,2,91,PASS,PASS,False,58.859682266534314,322.662,1.0,1865,1864
+358,outputs/tower2_world_v2/experiments/nav_batch_20261221_035910_454301_609841/ekf-rf2o-imu3-wheel-off/bag,Dijkstra,2,91,PASS,PASS,False,59.86316711680844,330.422,1.0,1907,1906

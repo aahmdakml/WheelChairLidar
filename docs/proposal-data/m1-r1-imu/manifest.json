@@ -1,0 +1,304 @@
+{
+  "status": "paused_partial",
+  "suite": "outputs/tower2_world_v2/experiments/ky123_m1_m6/M1-r1-imu/r1-20261221T035226_351043",
+  "planned_seeds": [
+    351,
+    352,
+    353,
+    354,
+    355,
+    356,
+    357,
+    358,
+    359,
+    360
+  ],
+  "evaluated_seeds": [
+    351,
+    352,
+    353,
+    354,
+    355,
+    356,
+    357,
+    358
+  ],
+  "runs": [
+    {
+      "seed": 351,
+      "attempt": "initial",
+      "phase": "succeeded",
+      "last_segment": "W8",
+      "bag_complete": true,
+      "included_in_replay": true,
+      "note": "replay included",
+      "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_035226_556097_601887",
+      "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_035226_556097_601887/ekf-rf2o-imu3-wheel-off/bag",
+      "payload": [
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_035226_556097_601887/ekf-rf2o-imu3-wheel-off/bag/0_bag_2026_12_21-10_52_36.mcap",
+          "bytes": 63387850,
+          "sha256": "6ee51e7972719b0b9dc789bca7972c0e7f9c3afe052591d197996d85bc820672"
+        },
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_035226_556097_601887/ekf-rf2o-imu3-wheel-off/bag/metadata.yaml",
+          "bytes": 18242,
+          "sha256": "0a4a523a58b610f64ab0861e225b1e18cdf6ea5a55396ccc1ec3833d71f11957"
+        }
+      ]
+    },
+    {
+      "seed": 352,
+      "attempt": "initial",
+      "phase": "succeeded",
+      "last_segment": "W8",
+      "bag_complete": true,
+      "included_in_replay": true,
+      "note": "replay included",
+      "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_035226_556097_601886",
+      "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_035226_556097_601886/ekf-rf2o-imu3-wheel-off/bag",
+      "payload": [
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_035226_556097_601886/ekf-rf2o-imu3-wheel-off/bag/0_bag_2026_12_21-10_52_36.mcap",
+          "bytes": 61920870,
+          "sha256": "ab34f87dd35708d799a049269f7c287c5f90cab10223f31763aed01ec0284b03"
+        },
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_035226_556097_601886/ekf-rf2o-imu3-wheel-off/bag/metadata.yaml",
+          "bytes": 29581,
+          "sha256": "ea137efe72e6d62dcb29f7b356c51612b8ba605d54bf70207d243a97552fd6eb"
+        }
+      ]
+    },
+    {
+      "seed": 353,
+      "attempt": "initial",
+      "phase": "succeeded",
+      "last_segment": "W8",
+      "bag_complete": true,
+      "included_in_replay": true,
+      "note": "replay included",
+      "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_035226_556242_601888",
+      "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_035226_556242_601888/ekf-rf2o-imu3-wheel-off/bag",
+      "payload": [
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_035226_556242_601888/ekf-rf2o-imu3-wheel-off/bag/0_bag_2026_12_21-10_52_35.mcap",
+          "bytes": 61276930,
+          "sha256": "aa9bf780d91653d311fed9d88c1c2770a5b2e2b9fbdfaa76404f5c791a280785"
+        },
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_035226_556242_601888/ekf-rf2o-imu3-wheel-off/bag/metadata.yaml",
+          "bytes": 27015,
+          "sha256": "3931fbe470cf64730603ceabc582bcdda6600b455c968a426dd7437306789d93"
+        }
+      ]
+    },
+    {
+      "seed": 354,
+      "attempt": "initial",
+      "phase": "succeeded",
+      "last_segment": "W8",
+      "bag_complete": true,
+      "included_in_replay": true,
+      "note": "replay included",
+      "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_035226_556245_601889",
+      "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_035226_556245_601889/ekf-rf2o-imu3-wheel-off/bag",
+      "payload": [
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_035226_556245_601889/ekf-rf2o-imu3-wheel-off/bag/0_bag_2026_12_21-10_52_39.mcap",
+          "bytes": 63308893,
+          "sha256": "a2d6be382a7842f2e7acfa1134739c75d25ba1055774621c2cf8f9b10fa97cf2"
+        },
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_035226_556245_601889/ekf-rf2o-imu3-wheel-off/bag/metadata.yaml",
+          "bytes": 27997,
+          "sha256": "6f05e07ea4e6b74ffe7bc93578a3f244745e98f8df47cb6545c3fe1017237deb"
+        }
+      ]
+    },
+    {
+      "seed": 355,
+      "attempt": "initial",
+      "phase": "goal_failed",
+      "last_segment": "W4",
+      "bag_complete": true,
+      "included_in_replay": false,
+      "note": "Nav2 aborted W4",
+      "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_035910_448792_609837",
+      "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_035910_448792_609837/ekf-rf2o-imu3-wheel-off/bag",
+      "payload": [
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_035910_448792_609837/ekf-rf2o-imu3-wheel-off/bag/0_bag_2026_12_21-10_59_19.mcap",
+          "bytes": 38011879,
+          "sha256": "3d23ee4f397870f247631fc001213bdc2a54bad9da166ac94806d6cb8ee2cb09"
+        },
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_035910_448792_609837/ekf-rf2o-imu3-wheel-off/bag/metadata.yaml",
+          "bytes": 17176,
+          "sha256": "f2c768a097d1cdec2064fd46a008f49b6a2943ca3ef74fb2df5fd0488a527d77"
+        }
+      ]
+    },
+    {
+      "seed": 356,
+      "attempt": "initial",
+      "phase": "succeeded",
+      "last_segment": "W8",
+      "bag_complete": true,
+      "included_in_replay": true,
+      "note": "replay included",
+      "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_035900_095442_608006",
+      "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_035900_095442_608006/ekf-rf2o-imu3-wheel-off/bag",
+      "payload": [
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_035900_095442_608006/ekf-rf2o-imu3-wheel-off/bag/0_bag_2026_12_21-10_59_08.mcap",
+          "bytes": 62117370,
+          "sha256": "61359c665703432abf460f2a24bd2b2c2522db6530b7d312ee7e34e8acbd860c"
+        },
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_035900_095442_608006/ekf-rf2o-imu3-wheel-off/bag/metadata.yaml",
+          "bytes": 15080,
+          "sha256": "ac54f899c3dd2e982baa3f3beee3a43df55e3b6aa87b61da66549ecb61a63cbd"
+        }
+      ]
+    },
+    {
+      "seed": 357,
+      "attempt": "initial",
+      "phase": "succeeded",
+      "last_segment": "W8",
+      "bag_complete": true,
+      "included_in_replay": true,
+      "note": "replay included",
+      "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_035900_094325_608007",
+      "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_035900_094325_608007/ekf-rf2o-imu3-wheel-off/bag",
+      "payload": [
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_035900_094325_608007/ekf-rf2o-imu3-wheel-off/bag/0_bag_2026_12_21-10_59_08.mcap",
+          "bytes": 62061979,
+          "sha256": "44145cdad4bfa663a8dc57ec45485615e176c1bfd5ed9ff537020cc344be34cd"
+        },
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_035900_094325_608007/ekf-rf2o-imu3-wheel-off/bag/metadata.yaml",
+          "bytes": 18756,
+          "sha256": "cdb6789527ef41f97389466e7df152f534298fa1899d1ffb299b9ef84dcd3103"
+        }
+      ]
+    },
+    {
+      "seed": 358,
+      "attempt": "initial",
+      "phase": "succeeded",
+      "last_segment": "W8",
+      "bag_complete": true,
+      "included_in_replay": true,
+      "note": "replay included",
+      "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_035910_454301_609841",
+      "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_035910_454301_609841/ekf-rf2o-imu3-wheel-off/bag",
+      "payload": [
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_035910_454301_609841/ekf-rf2o-imu3-wheel-off/bag/0_bag_2026_12_21-10_59_20.mcap",
+          "bytes": 63798801,
+          "sha256": "3dc9574762fe1929ac3cf58e701a626bf3dc385a7799b9e575f72ff4464cc58c"
+        },
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_035910_454301_609841/ekf-rf2o-imu3-wheel-off/bag/metadata.yaml",
+          "bytes": 29581,
+          "sha256": "48c56a6c9cedfda81c229f0c2425eb3266d16f06c999baa7826a308511a391df"
+        }
+      ]
+    },
+    {
+      "seed": 359,
+      "attempt": "initial",
+      "phase": "goal_failed",
+      "last_segment": "W4",
+      "bag_complete": true,
+      "included_in_replay": false,
+      "note": "Nav2 aborted W4",
+      "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_040348_149405_614193",
+      "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_040348_149405_614193/ekf-rf2o-imu3-wheel-off/bag",
+      "payload": [
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_040348_149405_614193/ekf-rf2o-imu3-wheel-off/bag/0_bag_2026_12_21-11_03_57.mcap",
+          "bytes": 37018592,
+          "sha256": "ca2681eefc2ae2920cf220b51ae6ce23501bfc9d6297cc5dc40cfb923ba8f87c"
+        },
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_040348_149405_614193/ekf-rf2o-imu3-wheel-off/bag/metadata.yaml",
+          "bytes": 16077,
+          "sha256": "fc86dc64f037926a0074964506f5f295b40a0c50fd6aa9fcfb2b91ec0208049c"
+        }
+      ]
+    },
+    {
+      "seed": 360,
+      "attempt": "initial",
+      "phase": "succeeded",
+      "last_segment": "W8",
+      "bag_complete": true,
+      "included_in_replay": false,
+      "note": "route complete; replay paused",
+      "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_040552_175293_616785",
+      "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_040552_175293_616785/ekf-rf2o-imu3-wheel-off/bag",
+      "payload": [
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_040552_175293_616785/ekf-rf2o-imu3-wheel-off/bag/0_bag_2026_12_21-11_06_01.mcap",
+          "bytes": 60666175,
+          "sha256": "2daca9eab6cdd560bd281997747f1681c283e142fb6805bb60a6e717fffc1fe0"
+        },
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_040552_175293_616785/ekf-rf2o-imu3-wheel-off/bag/metadata.yaml",
+          "bytes": 20225,
+          "sha256": "edb6ec4ef88aae05191395edae0811f2115ad8b5dbd186cd9e1572af78fa0710"
+        }
+      ]
+    },
+    {
+      "seed": 355,
+      "attempt": "recapture",
+      "phase": "succeeded",
+      "last_segment": "W8",
+      "bag_complete": true,
+      "included_in_replay": true,
+      "note": "replay included",
+      "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_040433_680378_615343",
+      "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_040433_680378_615343/ekf-rf2o-imu3-wheel-off/bag",
+      "payload": [
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_040433_680378_615343/ekf-rf2o-imu3-wheel-off/bag/0_bag_2026_12_21-11_04_43.mcap",
+          "bytes": 62734277,
+          "sha256": "04e74c7eeb063442f6616272645ee7713be7fb201bfd44cb21447284af2b0223"
+        },
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_040433_680378_615343/ekf-rf2o-imu3-wheel-off/bag/metadata.yaml",
+          "bytes": 19766,
+          "sha256": "27841a41ed1f171ea1ebb110ec346eba25ac4b6a99001526af26b73b72a31855"
+        }
+      ]
+    },
+    {
+      "seed": 359,
+      "attempt": "recapture",
+      "phase": "failed",
+      "last_segment": "W8",
+      "bag_complete": true,
+      "included_in_replay": false,
+      "note": "stopped at user request during W8",
+      "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_040919_803067_618899",
+      "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_040919_803067_618899/ekf-rf2o-imu3-wheel-off/bag",
+      "payload": [
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_040919_803067_618899/ekf-rf2o-imu3-wheel-off/bag/0_bag_2026_12_21-11_09_26.mcap",
+          "bytes": 43178141,
+          "sha256": "94b1b3000560385e673eee7daab692a68708d0c821237fd6fa0e857b35afb23e"
+        },
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_040919_803067_618899/ekf-rf2o-imu3-wheel-off/bag/metadata.yaml",
+          "bytes": 21860,
+          "sha256": "36dc1d492232e3043d743a05b8444cba37899f1f41561d7c68f8b50471c89c69"
+        }
+      ]
+    }
+  ]
+}

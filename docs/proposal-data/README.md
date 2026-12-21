@@ -2,6 +2,7 @@
 
 | Tahap | Status | Ringkasan | Arsip dan audit |
 | --- | --- | --- | --- |
+| M1 R1 · Jumlah IMU | Hasil parsial, 8/10 seed dengan replay berpasangan | [Metode dan grafik](../m1-r1-imu.md) · [Metrik per seed](m1-r1-imu/metrics-per-seed.csv) | [Audit capture](m1-r1-imu/capture-audit.csv) · [ZIP](m1-r1-imu/evidence.zip) · [Manifest 12 rosbag](m1-r1-imu/manifest.json) |
 | M5-lite dan pilot M5 | 46 rosbag diaudit | [Laporan M5](../m5-evidence.md#bukti-dan-reproduksi) · [CSV trial](m5/trials-m5.csv) | [ZIP](m5/evidence-m5.zip) · [Manifest payload](m5/manifest-m5.json) |
 | M5 lanjutan | 10 trial, termasuk kuorum IMU, pose jump, rearm, dan crash controller | [Hasil dan metode](../m5-evidence.md#hasil-numerik-lanjutan) · [CSV trial](m5-followups/trials.csv) | [ZIP](m5-followups/evidence.zip) · [Manifest payload](m5-followups/manifest.json) |
 | M5 lintas seed | 129 bag sah, 106 gate lulus, 23 pembanding | [Ringkasan](m5-seeds/summary.csv) · [Selisih berpasangan](m5-seeds/paired-deltas.csv) · [CSV trial](m5-seeds/trials.csv) | [Protokol](m5-seeds/protocol.json) · [Audit](m5-seeds/audit.json) · [ZIP](m5-seeds/evidence.zip) · [Manifest payload](m5-seeds/manifest.json) |

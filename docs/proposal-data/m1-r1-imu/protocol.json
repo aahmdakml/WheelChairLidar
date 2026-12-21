@@ -1,0 +1,173 @@
+{
+  "milestone": "M1",
+  "route": "R1 nominal",
+  "seeds": [
+    351,
+    352,
+    353,
+    354,
+    355,
+    356,
+    357,
+    358,
+    359,
+    360
+  ],
+  "planner": "Dijkstra",
+  "capture_variant": "ekf-rf2o-imu3-wheel-off",
+  "lidar_self_returns": false,
+  "stationary_wall_s": 14,
+  "calibration_sim_s": 10.0,
+  "rpe_interval_sim_s": 2.0,
+  "imu_subsets": {
+    "351": {
+      "ekf1": [
+        1
+      ],
+      "ekf2": [
+        1,
+        2
+      ],
+      "ekf3": [
+        1,
+        2,
+        3
+      ]
+    },
+    "352": {
+      "ekf1": [
+        2
+      ],
+      "ekf2": [
+        2,
+        3
+      ],
+      "ekf3": [
+        1,
+        2,
+        3
+      ]
+    },
+    "353": {
+      "ekf1": [
+        3
+      ],
+      "ekf2": [
+        3,
+        1
+      ],
+      "ekf3": [
+        1,
+        2,
+        3
+      ]
+    },
+    "354": {
+      "ekf1": [
+        1
+      ],
+      "ekf2": [
+        1,
+        2
+      ],
+      "ekf3": [
+        1,
+        2,
+        3
+      ]
+    },
+    "355": {
+      "ekf1": [
+        2
+      ],
+      "ekf2": [
+        2,
+        3
+      ],
+      "ekf3": [
+        1,
+        2,
+        3
+      ]
+    },
+    "356": {
+      "ekf1": [
+        3
+      ],
+      "ekf2": [
+        3,
+        1
+      ],
+      "ekf3": [
+        1,
+        2,
+        3
+      ]
+    },
+    "357": {
+      "ekf1": [
+        1
+      ],
+      "ekf2": [
+        1,
+        2
+      ],
+      "ekf3": [
+        1,
+        2,
+        3
+      ]
+    },
+    "358": {
+      "ekf1": [
+        2
+      ],
+      "ekf2": [
+        2,
+        3
+      ],
+      "ekf3": [
+        1,
+        2,
+        3
+      ]
+    },
+    "359": {
+      "ekf1": [
+        3
+      ],
+      "ekf2": [
+        3,
+        1
+      ],
+      "ekf3": [
+        1,
+        2,
+        3
+      ]
+    },
+    "360": {
+      "ekf1": [
+        1
+      ],
+      "ekf2": [
+        1,
+        2
+      ],
+      "ekf3": [
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "source_sha256": {
+    "run-m1-r1.py": "48965b434bdf9627f135f7541b5f616e3f7c34f47ca4b10b5a5b3b2a20de3bc0",
+    "run-m6-rcl.py": "cde78455f80bc3ec0438339d8828a608d066d843682b907656b33e24dfa62776",
+    "nav_batch.py": "8128515fd3ddbcb84c24cc9565748b14caed732bbabfa315552dd12450909d33",
+    "evaluate-m6-rcl.py": "f9a5e2a612cfd0b0a11e641ea856d611868d7273da38767495d9c59ac4058982",
+    "nav2_params.yaml": "3b0ef817c5531b783c70876df53da46296af4375095dec2618ee1650cf8d7426",
+    "bounded_recovery.xml": "bde92dc562a33e510500f8985a69af7f78c861a7006e009a4fd952e1cdc4aee5",
+    "rcl_contact_summary.py": "6e1d799df160e789b488d2cc4802825412367b97732cdf19af3e8bf295e1b6ee"
+  }
+}

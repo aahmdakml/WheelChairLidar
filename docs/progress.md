@@ -23,6 +23,7 @@ Kelulusan di tabel berlaku untuk simulator. [Indeks paket bukti dan keterangan o
 
 | Lingkup | Status dan pekerjaan tersisa |
 |---|---|
+| M1 · R1 multi-IMU | [Hasil parsial 8/10 seed](m1-r1-imu.md). Seed 359 perlu capture ulang hingga W8. Bag seed 360 siap direplay. |
 | Gate M6 R6 | Seluruh 20 trial telah direkam. Seluruh gate dipenuhi pada 8/10 baseline dan 1/10 trial berbeban. Investigasi deadline controller, perbaiki bila diperlukan, dan ulangi benchmark berpasangan sebelum menutup gate M6. |
 | Kasus diagnostik simulator | R1 seed 312 gagal progres di W4. R5 gabungan seed 338 gagal yaw di W8. Kedua gate skenario sudah lulus dan kedua kasus tersedia untuk pemeriksaan per trial. |
 | Target komputasi dan sensor | Benchmark pada Raspberry Pi 4 8 GB, konfirmasi revisi RPLIDAR A1M8 fisik, kalibrasi beberapa MPU-6050, serta validasi encoder roda pada unit KY123. |
