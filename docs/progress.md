@@ -7,7 +7,7 @@ Diperbarui 21 Desember 2026. [Laporan sprint dan panduan replay](ky123-sprint-pr
 | Tahap | Status | Output utama |
 |---|---|---|
 | P0 | Lulus operasional | Smoke test sensor, TF, ground truth Gazebo, dan rosbag. |
-| M1 · Odometri | Lulus operasional | Replay tanpa encoder. RMSE XY pilot 6,2 mm untuk RF2O dan 8,4 mm untuk RF2O + EKF + gyro 1 IMU. [Grafik](assets/ky123-m1-m6/m1-odometry.png) |
+| M1 · Odometri | Lulus operasional | Replay tanpa encoder. RMSE XY pilot 6,2 mm untuk RF2O dan 8,4 mm untuk RF2O + EKF + gyro 1 IMU. [Grafik pilot](assets/ky123-m1-m6/m1-odometry.png) · [Benchmark R1 multi-IMU, 10 seed](m1-r1-imu.md) |
 | M2 · Mapping dan localization | Lulus operasional | Peta pilot 5 cm, pose graph termuat ulang, dan RMSE XY localization sekitar 1,1 cm pada pilot. |
 | M3 · Goal nominal | Lulus operasional | Goal 1,50 m dengan galat akhir aktual 3,0 cm dan 0,0095 rad. [Grafik](assets/ky123-m1-m6/m3-nominal.png) |
 | M4 · Obstacle avoidance | Lulus operasional | A8 replan memutari obstacle, galat akhir 1,0 cm dan 0,107 rad dengan clearance 17,0 cm. A9 abort sesuai skenario jalur tertutup. [Grafik A8](assets/ky123-m1-m6/a8-replan-axle.png) |
@@ -23,7 +23,6 @@ Kelulusan di tabel berlaku untuk simulator. [Indeks paket bukti dan keterangan o
 
 | Lingkup | Status dan pekerjaan tersisa |
 |---|---|
-| M1 · R1 multi-IMU | [Hasil parsial 8/10 seed](m1-r1-imu.md). Seed 359 perlu capture ulang hingga W8. Bag seed 360 siap direplay. |
 | Gate M6 R6 | Seluruh 20 trial telah direkam. Seluruh gate dipenuhi pada 8/10 baseline dan 1/10 trial berbeban. Investigasi deadline controller, perbaiki bila diperlukan, dan ulangi benchmark berpasangan sebelum menutup gate M6. |
 | Kasus diagnostik simulator | R1 seed 312 gagal progres di W4. R5 gabungan seed 338 gagal yaw di W8. Kedua gate skenario sudah lulus dan kedua kasus tersedia untuk pemeriksaan per trial. |
 | Target komputasi dan sensor | Benchmark pada Raspberry Pi 4 8 GB, konfirmasi revisi RPLIDAR A1M8 fisik, kalibrasi beberapa MPU-6050, serta validasi encoder roda pada unit KY123. |

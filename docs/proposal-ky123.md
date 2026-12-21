@@ -152,6 +152,7 @@ R6. Garis putus-putus menandai batas deadline miss 1% per trial.*
 | Tahap | Bukti yang dapat dikutip |
 |---|---|
 | P0–M2 · Smoke test, odometri, mapping dan localization | [Status dan angka pilot](progress.md) · [CSV localization](proposal-data/localization-encoder.csv) · [ZIP data dan peta pilot](proposal-data/p0-m4/evidence.zip) |
+| M1 R1 · RF2O dan EKF multi-IMU | [Metode dan hasil 10 seed](m1-r1-imu.md) · [CSV per seed](proposal-data/m1-r1-imu/metrics-per-seed.csv) · [Grafik PDF](proposal-data/m1-r1-imu/metrics-per-seed.pdf) |
 | M3–M4 · Goal nominal, detour dan kondisi jalur tertutup | [Hasil dan cara replay A8/D3](ky123-sprint-progress.md) · [CSV uji A5–A9](assets/ky123-m1-m6/m4-metrics.csv) |
 | M5 · Pilot dan benchmark lintas seed | [Laporan M5](m5-evidence.md) · [CSV dan arsip bukti](proposal-data/README.md) |
 | M6 R1/R9 · Benchmark NavFn | [CSV per seed](proposal-data/m6-rcl-benchmark/planner-comparison.csv) · [ZIP bukti dan konfigurasi](proposal-data/m6-rcl-benchmark/evidence.zip) · [Manifest 40 rosbag](proposal-data/m6-rcl-benchmark/manifest.json) |

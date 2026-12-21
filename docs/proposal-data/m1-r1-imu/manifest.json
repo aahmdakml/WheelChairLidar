@@ -1,5 +1,5 @@
 {
-  "status": "paused_partial",
+  "status": "complete",
   "suite": "outputs/tower2_world_v2/experiments/ky123_m1_m6/M1-r1-imu/r1-20261221T035226_351043",
   "planned_seeds": [
     351,
@@ -21,7 +21,9 @@
     355,
     356,
     357,
-    358
+    358,
+    359,
+    360
   ],
   "runs": [
     {
@@ -237,8 +239,8 @@
       "phase": "succeeded",
       "last_segment": "W8",
       "bag_complete": true,
-      "included_in_replay": false,
-      "note": "route complete; replay paused",
+      "included_in_replay": true,
+      "note": "replay included",
       "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_040552_175293_616785",
       "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_040552_175293_616785/ekf-rf2o-imu3-wheel-off/bag",
       "payload": [
@@ -297,6 +299,29 @@
           "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_040919_803067_618899/ekf-rf2o-imu3-wheel-off/bag/metadata.yaml",
           "bytes": 21860,
           "sha256": "36dc1d492232e3043d743a05b8444cba37899f1f41561d7c68f8b50471c89c69"
+        }
+      ]
+    },
+    {
+      "seed": 359,
+      "attempt": "recapture",
+      "phase": "succeeded",
+      "last_segment": "W8",
+      "bag_complete": true,
+      "included_in_replay": true,
+      "note": "replay included",
+      "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_041805_655696_622046",
+      "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_041805_655696_622046/ekf-rf2o-imu3-wheel-off/bag",
+      "payload": [
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_041805_655696_622046/ekf-rf2o-imu3-wheel-off/bag/0_bag_2026_12_21-11_18_13.mcap",
+          "bytes": 60807496,
+          "sha256": "b4652e9e067b7c4fb97d29aef9d9d87099fe954fb88d6b324aa1e8b83258ed53"
+        },
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_041805_655696_622046/ekf-rf2o-imu3-wheel-off/bag/metadata.yaml",
+          "bytes": 16645,
+          "sha256": "8cbff8b6f319ec94904592aab2aeed795c963dac3797c61f40a3bf31425fdfc7"
         }
       ]
     }

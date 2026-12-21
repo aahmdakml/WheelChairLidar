@@ -7,3 +7,5 @@ seed,bag,planner,lidar_visibility_mask,excluded_chair_visuals,route_gate,first_c
 356,outputs/tower2_world_v2/experiments/nav_batch_20261221_035900_095442_608006/ekf-rf2o-imu3-wheel-off/bag,Dijkstra,2,91,PASS,PASS,False,58.9928721301172,323.099,1.0,1859,1858
 357,outputs/tower2_world_v2/experiments/nav_batch_20261221_035900_094325_608007/ekf-rf2o-imu3-wheel-off/bag,Dijkstra,2,91,PASS,PASS,False,58.859682266534314,322.662,1.0,1865,1864
 358,outputs/tower2_world_v2/experiments/nav_batch_20261221_035910_454301_609841/ekf-rf2o-imu3-wheel-off/bag,Dijkstra,2,91,PASS,PASS,False,59.86316711680844,330.422,1.0,1907,1906
+359,outputs/tower2_world_v2/experiments/nav_batch_20261221_041805_655696_622046/ekf-rf2o-imu3-wheel-off/bag,Dijkstra,2,91,PASS,FAIL,True,59.272191202437924,325.1,1.0,1875,1874
+360,outputs/tower2_world_v2/experiments/nav_batch_20261221_040552_175293_616785/ekf-rf2o-imu3-wheel-off/bag,Dijkstra,2,91,PASS,PASS,False,59.039379361499556,323.431,1.0,1864,1863
