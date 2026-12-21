@@ -1,0 +1,525 @@
+{
+  "schema": 1,
+  "scope": "M6 R6 pada seed 331–340",
+  "trial_count": 20,
+  "raw_payload_bytes": 1232479962,
+  "evidence_archive": {
+    "path": "docs/proposal-data/m6-r6/evidence.zip",
+    "bytes": 17615545,
+    "sha256": "160d51b0caaebae74cbf7e8abef1b193753aab95aaac0b34c872e2f04e55f342"
+  },
+  "notes": "ZIP berisi keluaran olahan dan metadata. Path workspace pada salinan teks direlatifkan ke akar repo. Payload mentah dirujuk dan diverifikasi dengan checksum.",
+  "trials": [
+    {
+      "trial": "baseline-331",
+      "condition": "baseline",
+      "seed": 331,
+      "status": "PASS",
+      "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_015028_052040_565103",
+      "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_015028_052040_565103/ekf-rf2o-imu3-wheel-off/bag",
+      "metadata": {
+        "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_015028_052040_565103/ekf-rf2o-imu3-wheel-off/bag/metadata.yaml",
+        "bytes": 21390,
+        "sha256": "8ccb7155bd237095c063cddd0b6c225b25d1ba1f7fb1669d782b0d10dd847d11"
+      },
+      "payload": [
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_015028_052040_565103/ekf-rf2o-imu3-wheel-off/bag/0_bag_2026_12_21-08_50_37.mcap",
+          "bytes": 60740453,
+          "sha256": "4346411af36e8e82175239842b39eb04d43975095aec1f0115ccbaadf917097e"
+        }
+      ],
+      "storage_id": "mcap",
+      "duration_ns": 334067000000,
+      "message_count": 509372,
+      "topics_with_messages": 33,
+      "navigation_status": "PASS"
+    },
+    {
+      "trial": "baseline-332",
+      "condition": "baseline",
+      "seed": 332,
+      "status": "PASS",
+      "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_015028_052039_565104",
+      "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_015028_052039_565104/ekf-rf2o-imu3-wheel-off/bag",
+      "metadata": {
+        "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_015028_052039_565104/ekf-rf2o-imu3-wheel-off/bag/metadata.yaml",
+        "bytes": 28115,
+        "sha256": "8934e60ae363fae090a1e7f1b4697cad1f2de26fab68110f7bbd2bd021150308"
+      },
+      "payload": [
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_015028_052039_565104/ekf-rf2o-imu3-wheel-off/bag/0_bag_2026_12_21-08_50_37.mcap",
+          "bytes": 61171093,
+          "sha256": "0fa066a3e1ef07cb39d656e16e36eb25dbdb149c82f559478c3ebb3eca8dc79a"
+        }
+      ],
+      "storage_id": "mcap",
+      "duration_ns": 337147000000,
+      "message_count": 515131,
+      "topics_with_messages": 33,
+      "navigation_status": "PASS"
+    },
+    {
+      "trial": "baseline-333",
+      "condition": "baseline",
+      "seed": 333,
+      "status": "PASS",
+      "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_021002_370210_573134",
+      "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_021002_370210_573134/ekf-rf2o-imu3-wheel-off/bag",
+      "metadata": {
+        "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_021002_370210_573134/ekf-rf2o-imu3-wheel-off/bag/metadata.yaml",
+        "bytes": 22390,
+        "sha256": "1fc2877ef28cf2dfc98f64b19985d16f9af11cffdcc03382d34be36b992991e3"
+      },
+      "payload": [
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_021002_370210_573134/ekf-rf2o-imu3-wheel-off/bag/0_bag_2026_12_21-09_10_12.mcap",
+          "bytes": 60314971,
+          "sha256": "3a72676f2567c3fb01246caf29a207e21f76733eefd620f05ce40599cb1c5457"
+        }
+      ],
+      "storage_id": "mcap",
+      "duration_ns": 335642000000,
+      "message_count": 512748,
+      "topics_with_messages": 33,
+      "navigation_status": "PASS"
+    },
+    {
+      "trial": "baseline-334",
+      "condition": "baseline",
+      "seed": 334,
+      "status": "FAIL",
+      "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_021002_370248_573133",
+      "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_021002_370248_573133/ekf-rf2o-imu3-wheel-off/bag",
+      "metadata": {
+        "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_021002_370248_573133/ekf-rf2o-imu3-wheel-off/bag/metadata.yaml",
+        "bytes": 26951,
+        "sha256": "6647aa7f6b72ea0301c773c54b31d5a877ee8390ea2544954e5e2ce5bbc0778d"
+      },
+      "payload": [
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_021002_370248_573133/ekf-rf2o-imu3-wheel-off/bag/0_bag_2026_12_21-09_10_15.mcap",
+          "bytes": 60212953,
+          "sha256": "1aeae47fd397c010da274b5038b69669dae028b11d3e3fdd6a198ef7e45eb22a"
+        }
+      ],
+      "storage_id": "mcap",
+      "duration_ns": 335697000000,
+      "message_count": 512049,
+      "topics_with_messages": 33,
+      "navigation_status": "PASS"
+    },
+    {
+      "trial": "baseline-335",
+      "condition": "baseline",
+      "seed": 335,
+      "status": "FAIL",
+      "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_021612_881304_575540",
+      "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_021612_881304_575540/ekf-rf2o-imu3-wheel-off/bag",
+      "metadata": {
+        "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_021612_881304_575540/ekf-rf2o-imu3-wheel-off/bag/metadata.yaml",
+        "bytes": 22392,
+        "sha256": "0ec639dd27081439aeb05f3a58762d413aaf6769a590c868ae04688958c2e101"
+      },
+      "payload": [
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_021612_881304_575540/ekf-rf2o-imu3-wheel-off/bag/0_bag_2026_12_21-09_16_25.mcap",
+          "bytes": 60928639,
+          "sha256": "9ec327780adc08ca134a3a90d8c0b614bdfb0e91ab994937cff4f5102f0c4d77"
+        }
+      ],
+      "storage_id": "mcap",
+      "duration_ns": 338346000000,
+      "message_count": 516109,
+      "topics_with_messages": 33,
+      "navigation_status": "PASS"
+    },
+    {
+      "trial": "baseline-336",
+      "condition": "baseline",
+      "seed": 336,
+      "status": "PASS",
+      "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_021612_881306_575539",
+      "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_021612_881306_575539/ekf-rf2o-imu3-wheel-off/bag",
+      "metadata": {
+        "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_021612_881306_575539/ekf-rf2o-imu3-wheel-off/bag/metadata.yaml",
+        "bytes": 23492,
+        "sha256": "d88719c9dc0ba26a010cc03de35bf8c3074b4174adaa58bc9610c6b5784ec480"
+      },
+      "payload": [
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_021612_881306_575539/ekf-rf2o-imu3-wheel-off/bag/0_bag_2026_12_21-09_16_21.mcap",
+          "bytes": 60296843,
+          "sha256": "b409285531bd3609536493000b3d963c70dfa9f3727f0a38cc3d826278173b61"
+        }
+      ],
+      "storage_id": "mcap",
+      "duration_ns": 336754000000,
+      "message_count": 513686,
+      "topics_with_messages": 33,
+      "navigation_status": "PASS"
+    },
+    {
+      "trial": "baseline-337",
+      "condition": "baseline",
+      "seed": 337,
+      "status": "PASS",
+      "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_023553_622023_583116",
+      "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_023553_622023_583116/ekf-rf2o-imu3-wheel-off/bag",
+      "metadata": {
+        "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_023553_622023_583116/ekf-rf2o-imu3-wheel-off/bag/metadata.yaml",
+        "bytes": 24847,
+        "sha256": "c4d64962c482055fe6e53d31c6227898f08385dd9790b0be00a241bb3de8f86c"
+      },
+      "payload": [
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_023553_622023_583116/ekf-rf2o-imu3-wheel-off/bag/0_bag_2026_12_21-09_36_06.mcap",
+          "bytes": 60760137,
+          "sha256": "4dfd777c77b719c0baf7fb5ae69de5e9a2748e08fa6929b822d329206f87fdab"
+        }
+      ],
+      "storage_id": "mcap",
+      "duration_ns": 337603000000,
+      "message_count": 515606,
+      "topics_with_messages": 33,
+      "navigation_status": "PASS"
+    },
+    {
+      "trial": "baseline-338",
+      "condition": "baseline",
+      "seed": 338,
+      "status": "PASS",
+      "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_023553_622023_583117",
+      "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_023553_622023_583117/ekf-rf2o-imu3-wheel-off/bag",
+      "metadata": {
+        "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_023553_622023_583117/ekf-rf2o-imu3-wheel-off/bag/metadata.yaml",
+        "bytes": 21350,
+        "sha256": "ab0b03c3b686faf5e62dc015265bd4f7c04c6cbb12c3469482a069003a61254d"
+      },
+      "payload": [
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_023553_622023_583117/ekf-rf2o-imu3-wheel-off/bag/0_bag_2026_12_21-09_36_03.mcap",
+          "bytes": 60916128,
+          "sha256": "82228b57bb1d6c5d955a18f37abb3a39cedd1826ae2ad669e53e2b038bbd7b6f"
+        }
+      ],
+      "storage_id": "mcap",
+      "duration_ns": 338769000000,
+      "message_count": 517315,
+      "topics_with_messages": 33,
+      "navigation_status": "PASS"
+    },
+    {
+      "trial": "baseline-339",
+      "condition": "baseline",
+      "seed": 339,
+      "status": "PASS",
+      "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_024206_172382_585539",
+      "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_024206_172382_585539/ekf-rf2o-imu3-wheel-off/bag",
+      "metadata": {
+        "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_024206_172382_585539/ekf-rf2o-imu3-wheel-off/bag/metadata.yaml",
+        "bytes": 28527,
+        "sha256": "294037d32a6c27c32e26bdfabca41d4536c270b15c5a7d97e717175236ab7c8f"
+      },
+      "payload": [
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_024206_172382_585539/ekf-rf2o-imu3-wheel-off/bag/0_bag_2026_12_21-09_42_15.mcap",
+          "bytes": 60578291,
+          "sha256": "edc2f8291e6022c6b9c30fc5a4b47aacf931546079b6df89b4aeec6ab3850e56"
+        }
+      ],
+      "storage_id": "mcap",
+      "duration_ns": 336396000000,
+      "message_count": 513427,
+      "topics_with_messages": 33,
+      "navigation_status": "PASS"
+    },
+    {
+      "trial": "baseline-340",
+      "condition": "baseline",
+      "seed": 340,
+      "status": "PASS",
+      "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_024206_172379_585540",
+      "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_024206_172379_585540/ekf-rf2o-imu3-wheel-off/bag",
+      "metadata": {
+        "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_024206_172379_585540/ekf-rf2o-imu3-wheel-off/bag/metadata.yaml",
+        "bytes": 29051,
+        "sha256": "d9895cdd7bd18e0186800581522269a95ae3360e35156f682f40da2b88877063"
+      },
+      "payload": [
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_024206_172379_585540/ekf-rf2o-imu3-wheel-off/bag/0_bag_2026_12_21-09_42_18.mcap",
+          "bytes": 64699141,
+          "sha256": "fbef991465c12acf0421ba9bf3f1c0622ec2d1401e7ff98cb1a505792609e7e6"
+        }
+      ],
+      "storage_id": "mcap",
+      "duration_ns": 356865000000,
+      "message_count": 545187,
+      "topics_with_messages": 33,
+      "navigation_status": "PASS"
+    },
+    {
+      "trial": "loaded-331",
+      "condition": "loaded",
+      "seed": 331,
+      "status": "FAIL",
+      "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_015638_239913_567771",
+      "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_015638_239913_567771/ekf-rf2o-imu3-wheel-off/bag",
+      "metadata": {
+        "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_015638_239913_567771/ekf-rf2o-imu3-wheel-off/bag/metadata.yaml",
+        "bytes": 24376,
+        "sha256": "c9545e374ea664dd4e8168726aac591e92c7d59c704f0ddf8da52a703e2491a8"
+      },
+      "payload": [
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_015638_239913_567771/ekf-rf2o-imu3-wheel-off/bag/0_bag_2026_12_21-08_56_50.mcap",
+          "bytes": 62234493,
+          "sha256": "14684ace48aec8ced69b1c21635cfea602c873110de6466ceeb5efc2584bdc85"
+        }
+      ],
+      "storage_id": "mcap",
+      "duration_ns": 336145000000,
+      "message_count": 518480,
+      "topics_with_messages": 33,
+      "navigation_status": "PASS"
+    },
+    {
+      "trial": "loaded-332",
+      "condition": "loaded",
+      "seed": 332,
+      "status": "FAIL",
+      "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_015638_228664_567766",
+      "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_015638_228664_567766/ekf-rf2o-imu3-wheel-off/bag",
+      "metadata": {
+        "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_015638_228664_567766/ekf-rf2o-imu3-wheel-off/bag/metadata.yaml",
+        "bytes": 21394,
+        "sha256": "80376a45cdbfd1ef69975500213a881ad096f910c670dbf98c4df2d2c6ba4d20"
+      },
+      "payload": [
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_015638_228664_567766/ekf-rf2o-imu3-wheel-off/bag/0_bag_2026_12_21-08_56_51.mcap",
+          "bytes": 61924696,
+          "sha256": "b8999e66e0c9d60d8edf6a3dcff7a70a63a8fdb2d5a8a6645dba95ee852140a7"
+        }
+      ],
+      "storage_id": "mcap",
+      "duration_ns": 335561000000,
+      "message_count": 517726,
+      "topics_with_messages": 33,
+      "navigation_status": "PASS"
+    },
+    {
+      "trial": "loaded-333",
+      "condition": "loaded",
+      "seed": 333,
+      "status": "PASS",
+      "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_020321_153320_570376",
+      "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_020321_153320_570376/ekf-rf2o-imu3-wheel-off/bag",
+      "metadata": {
+        "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_020321_153320_570376/ekf-rf2o-imu3-wheel-off/bag/metadata.yaml",
+        "bytes": 29583,
+        "sha256": "33bfa0df7819c378936c3ba2c27a00da1813a07250edda5fa631f65e26e31cbc"
+      },
+      "payload": [
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_020321_153320_570376/ekf-rf2o-imu3-wheel-off/bag/0_bag_2026_12_21-09_03_35.mcap",
+          "bytes": 61751894,
+          "sha256": "708509d97f7542c74ca0c6d0e221576aa434b1dd758d08621ab08a17a6c5c461"
+        }
+      ],
+      "storage_id": "mcap",
+      "duration_ns": 334652000000,
+      "message_count": 516583,
+      "topics_with_messages": 33,
+      "navigation_status": "PASS"
+    },
+    {
+      "trial": "loaded-334",
+      "condition": "loaded",
+      "seed": 334,
+      "status": "FAIL",
+      "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_020321_157048_570377",
+      "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_020321_157048_570377/ekf-rf2o-imu3-wheel-off/bag",
+      "metadata": {
+        "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_020321_157048_570377/ekf-rf2o-imu3-wheel-off/bag/metadata.yaml",
+        "bytes": 29581,
+        "sha256": "96ca7a349091ac5b211bbe430847ae29db05ac63ba85b1f5257f555e6faab833"
+      },
+      "payload": [
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_020321_157048_570377/ekf-rf2o-imu3-wheel-off/bag/0_bag_2026_12_21-09_03_31.mcap",
+          "bytes": 62176195,
+          "sha256": "4409ffa39ea0262d7a3760e297487a0daad988671634b11d8b01193d8d944e2f"
+        }
+      ],
+      "storage_id": "mcap",
+      "duration_ns": 339021000000,
+      "message_count": 522722,
+      "topics_with_messages": 33,
+      "navigation_status": "PASS"
+    },
+    {
+      "trial": "loaded-335",
+      "condition": "loaded",
+      "seed": 335,
+      "status": "FAIL",
+      "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_022227_069726_578126",
+      "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_022227_069726_578126/ekf-rf2o-imu3-wheel-off/bag",
+      "metadata": {
+        "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_022227_069726_578126/ekf-rf2o-imu3-wheel-off/bag/metadata.yaml",
+        "bytes": 19808,
+        "sha256": "b7e187c63879d0d349001548952a71c1afe72aa12714a0e7889f0900a9060486"
+      },
+      "payload": [
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_022227_069726_578126/ekf-rf2o-imu3-wheel-off/bag/0_bag_2026_12_21-09_22_39.mcap",
+          "bytes": 62396555,
+          "sha256": "0a5cdaafd3cee0bb02257b1defb4757fa203fa0e99108aba3f13297f63efc0f2"
+        }
+      ],
+      "storage_id": "mcap",
+      "duration_ns": 341841000000,
+      "message_count": 526892,
+      "topics_with_messages": 33,
+      "navigation_status": "PASS"
+    },
+    {
+      "trial": "loaded-336",
+      "condition": "loaded",
+      "seed": 336,
+      "status": "FAIL",
+      "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_022227_081472_578127",
+      "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_022227_081472_578127/ekf-rf2o-imu3-wheel-off/bag",
+      "metadata": {
+        "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_022227_081472_578127/ekf-rf2o-imu3-wheel-off/bag/metadata.yaml",
+        "bytes": 29581,
+        "sha256": "9ee1a117e891abc8f04e24d5570ff2d179780b23b83753996b06deaf82fe9389"
+      },
+      "payload": [
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_022227_081472_578127/ekf-rf2o-imu3-wheel-off/bag/0_bag_2026_12_21-09_22_36.mcap",
+          "bytes": 61981095,
+          "sha256": "cba5c72583ceafdbac3760020834b23c3fbfdd485569eb81f14b8a14d959d345"
+        }
+      ],
+      "storage_id": "mcap",
+      "duration_ns": 335248000000,
+      "message_count": 517363,
+      "topics_with_messages": 33,
+      "navigation_status": "PASS"
+    },
+    {
+      "trial": "loaded-337",
+      "condition": "loaded",
+      "seed": 337,
+      "status": "FAIL",
+      "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_022913_479675_580682",
+      "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_022913_479675_580682/ekf-rf2o-imu3-wheel-off/bag",
+      "metadata": {
+        "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_022913_479675_580682/ekf-rf2o-imu3-wheel-off/bag/metadata.yaml",
+        "bytes": 21862,
+        "sha256": "1a871b391b78acaffd65ff7353b977c0f93abc7fcbad34a16b4b5cc83fde58ab"
+      },
+      "payload": [
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_022913_479675_580682/ekf-rf2o-imu3-wheel-off/bag/0_bag_2026_12_21-09_29_22.mcap",
+          "bytes": 62984584,
+          "sha256": "c16dff4cd44e5277e04f4ecba14fa5ca74e5b61a0c5bf67156f2588298edb55f"
+        }
+      ],
+      "storage_id": "mcap",
+      "duration_ns": 334665000000,
+      "message_count": 517197,
+      "topics_with_messages": 33,
+      "navigation_status": "PASS"
+    },
+    {
+      "trial": "loaded-338",
+      "condition": "loaded",
+      "seed": 338,
+      "status": "FAIL",
+      "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_022913_478087_580683",
+      "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_022913_478087_580683/ekf-rf2o-imu3-wheel-off/bag",
+      "metadata": {
+        "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_022913_478087_580683/ekf-rf2o-imu3-wheel-off/bag/metadata.yaml",
+        "bytes": 28533,
+        "sha256": "a9635eddf53f8b0db711006b461d3822f4ad84264828831ceaf7b304ea854971"
+      },
+      "payload": [
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_022913_478087_580683/ekf-rf2o-imu3-wheel-off/bag/0_bag_2026_12_21-09_29_22.mcap",
+          "bytes": 63150988,
+          "sha256": "abf259d9e686124d1f02efb62c25c8c2be205fd6b8a0b8591cec198022a65d11"
+        }
+      ],
+      "storage_id": "mcap",
+      "duration_ns": 335217000000,
+      "message_count": 518090,
+      "topics_with_messages": 33,
+      "navigation_status": "PASS"
+    },
+    {
+      "trial": "loaded-339",
+      "condition": "loaded",
+      "seed": 339,
+      "status": "FAIL",
+      "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_024838_501139_587769",
+      "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_024838_501139_587769/ekf-rf2o-imu3-wheel-off/bag",
+      "metadata": {
+        "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_024838_501139_587769/ekf-rf2o-imu3-wheel-off/bag/metadata.yaml",
+        "bytes": 21386,
+        "sha256": "07743957037c7742ded6f10691870bfd17c4d80483177bce1dd2cd118a71bdaa"
+      },
+      "payload": [
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_024838_501139_587769/ekf-rf2o-imu3-wheel-off/bag/0_bag_2026_12_21-09_48_48.mcap",
+          "bytes": 61687916,
+          "sha256": "7dc5d16a23cd69031980ab0206c16785e2e799244ded82b9328848c8130defad"
+        }
+      ],
+      "storage_id": "mcap",
+      "duration_ns": 336196000000,
+      "message_count": 518522,
+      "topics_with_messages": 33,
+      "navigation_status": "PASS"
+    },
+    {
+      "trial": "loaded-340",
+      "condition": "loaded",
+      "seed": 340,
+      "status": "FAIL",
+      "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_024838_509380_587768",
+      "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_024838_509380_587768/ekf-rf2o-imu3-wheel-off/bag",
+      "metadata": {
+        "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_024838_509380_587768/ekf-rf2o-imu3-wheel-off/bag/metadata.yaml",
+        "bytes": 25954,
+        "sha256": "2c1322cae28c10d92951e3fcda309ee5750d27c192b028266e729113c58c9faa"
+      },
+      "payload": [
+        {
+          "path": "outputs/tower2_world_v2/experiments/nav_batch_20261221_024838_509380_587768/ekf-rf2o-imu3-wheel-off/bag/0_bag_2026_12_21-09_48_48.mcap",
+          "bytes": 61572897,
+          "sha256": "fba2db697fad33176e6572238f32f88e72d745792130f7f2fd8b9d9ad7e25b75"
+        }
+      ],
+      "storage_id": "mcap",
+      "duration_ns": 334650000000,
+      "message_count": 516425,
+      "topics_with_messages": 33,
+      "navigation_status": "PASS"
+    }
+  ],
+  "suite": "outputs/tower2_world_v2/experiments/ky123_m1_m6/M6-R6/final-20261221T015027_879424",
+  "suite_gate": "FAIL",
+  "gate_counts": {
+    "PASS": 9,
+    "FAIL": 11
+  },
+  "verified_replays": [
+    "R6-baseline-331",
+    "R6-loaded-331",
+    "R6-baseline-334"
+  ]
+}

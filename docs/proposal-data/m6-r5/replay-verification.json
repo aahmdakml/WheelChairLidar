@@ -1,0 +1,147 @@
+{
+  "timestamp_utc": "2026-12-21T01:41:40.691583+00:00",
+  "recordings_audited": [
+    "baseline-331",
+    "baseline-332",
+    "baseline-333",
+    "baseline-334",
+    "baseline-335",
+    "baseline-336",
+    "baseline-337",
+    "baseline-338",
+    "baseline-339",
+    "baseline-340",
+    "combined-331",
+    "combined-332",
+    "combined-333",
+    "combined-334",
+    "combined-335",
+    "combined-336",
+    "combined-337",
+    "combined-338",
+    "combined-339",
+    "combined-340",
+    "noise-331",
+    "noise-332",
+    "noise-333",
+    "noise-334",
+    "noise-335",
+    "noise-336",
+    "noise-337",
+    "noise-338",
+    "noise-339",
+    "noise-340",
+    "pose-331",
+    "pose-332",
+    "pose-333",
+    "pose-334",
+    "pose-335",
+    "pose-336",
+    "pose-337",
+    "pose-338",
+    "pose-339",
+    "pose-340"
+  ],
+  "replays": [
+    {
+      "alias": "R5-baseline-331",
+      "terminal": {
+        "event": "terminal",
+        "name": "W8",
+        "target": [
+          5.623754692542311,
+          -0.2631219453187657,
+          -0.005
+        ],
+        "stamp_ns": 341516000000,
+        "nav_status": 4,
+        "error_code": 0,
+        "error_msg": ""
+      },
+      "gazebo_pose_error_m": 1.1799971145975262e-05,
+      "rviz_map_loaded": true,
+      "dashboard_terminal_and_route_displayed": true,
+      "snapshots": 208
+    },
+    {
+      "alias": "R5-noise-331",
+      "terminal": {
+        "event": "terminal",
+        "name": "W8",
+        "target": [
+          5.623754692542311,
+          -0.2631219453187657,
+          -0.005
+        ],
+        "stamp_ns": 342289000000,
+        "nav_status": 4,
+        "error_code": 0,
+        "error_msg": ""
+      },
+      "gazebo_pose_error_m": 4.2036062306471704e-05,
+      "rviz_map_loaded": true,
+      "dashboard_terminal_and_route_displayed": true,
+      "snapshots": 207
+    },
+    {
+      "alias": "R5-pose-331",
+      "terminal": {
+        "event": "terminal",
+        "name": "W8",
+        "target": [
+          5.623754692542311,
+          -0.2631219453187657,
+          -0.005
+        ],
+        "stamp_ns": 344559000000,
+        "nav_status": 4,
+        "error_code": 0,
+        "error_msg": ""
+      },
+      "gazebo_pose_error_m": 1.8921321564500322e-05,
+      "rviz_map_loaded": true,
+      "dashboard_terminal_and_route_displayed": true,
+      "snapshots": 210
+    },
+    {
+      "alias": "R5-combined-331",
+      "terminal": {
+        "event": "terminal",
+        "name": "W8",
+        "target": [
+          5.623754692542311,
+          -0.2631219453187657,
+          -0.005
+        ],
+        "stamp_ns": 339720000000,
+        "nav_status": 4,
+        "error_code": 0,
+        "error_msg": ""
+      },
+      "gazebo_pose_error_m": 7.083869700037708e-06,
+      "rviz_map_loaded": true,
+      "dashboard_terminal_and_route_displayed": true,
+      "snapshots": 207
+    },
+    {
+      "alias": "R5-combined-338",
+      "terminal": {
+        "event": "terminal",
+        "name": "W8",
+        "target": [
+          5.623754692542311,
+          -0.2631219453187657,
+          -0.005
+        ],
+        "stamp_ns": 340034000000,
+        "nav_status": 4,
+        "error_code": 0,
+        "error_msg": ""
+      },
+      "gazebo_pose_error_m": 4.6419694240328396e-05,
+      "rviz_map_loaded": true,
+      "dashboard_terminal_and_route_displayed": true,
+      "snapshots": 414
+    }
+  ]
+}

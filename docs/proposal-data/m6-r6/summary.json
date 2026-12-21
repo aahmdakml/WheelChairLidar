@@ -1,0 +1,129 @@
+{
+  "status": "FAIL",
+  "seeds": [
+    331,
+    332,
+    333,
+    334,
+    335,
+    336,
+    337,
+    338,
+    339,
+    340
+  ],
+  "conditions": {
+    "baseline": {
+      "valid": 10,
+      "mission_pass": 10,
+      "full_pass": 8,
+      "gate": false,
+      "external_contact_pairs": 0,
+      "gate_failures": {
+        "navigation": [],
+        "recording_complete": [],
+        "load_delivered": [],
+        "timing_coverage": [],
+        "callback_wall_deadline": [
+          334,
+          335
+        ],
+        "recorded_sim_deadline": [
+          334,
+          335
+        ]
+      },
+      "medians": {
+        "controller_dds_callback_p95_ms": 0.8467625000000001,
+        "scan_dds_callback_p95_ms": 1.50255705,
+        "odom_dds_callback_p95_ms": 1.0861410249999999,
+        "goal_accept_wall_p95_ms": 2.05694825,
+        "callback_wall_jitter_p95_ms": 11.035446916666668,
+        "recorded_sim_jitter_p95_ms": 9.5,
+        "callback_wall_miss_pct": 0.30797101449275366,
+        "recorded_sim_miss_pct": 0.24003623188405798,
+        "rtf_mean": 0.9881591544508579,
+        "stack_cpu_core_pct_p95": 324.3482750771651,
+        "stack_rss_mib_p95": 2922.3759765625
+      },
+      "callback_wall_pooled": {
+        "misses": 277,
+        "intervals": 48884,
+        "pct": 0.5666475738482939
+      },
+      "recorded_sim_pooled": {
+        "misses": 225,
+        "intervals": 48884,
+        "pct": 0.46027330005727846
+      }
+    },
+    "loaded": {
+      "valid": 10,
+      "mission_pass": 10,
+      "full_pass": 1,
+      "gate": false,
+      "external_contact_pairs": 0,
+      "gate_failures": {
+        "navigation": [],
+        "recording_complete": [],
+        "load_delivered": [],
+        "timing_coverage": [],
+        "callback_wall_deadline": [
+          331,
+          332,
+          334,
+          335,
+          336,
+          337,
+          338,
+          339,
+          340
+        ],
+        "recorded_sim_deadline": [
+          331,
+          338,
+          340
+        ]
+      },
+      "medians": {
+        "controller_dds_callback_p95_ms": 1.26075465,
+        "scan_dds_callback_p95_ms": 2.3388969,
+        "odom_dds_callback_p95_ms": 1.6243032,
+        "goal_accept_wall_p95_ms": 4.12650975,
+        "callback_wall_jitter_p95_ms": 26.145246008333327,
+        "recorded_sim_jitter_p95_ms": 17.749999999999996,
+        "callback_wall_miss_pct": 2.1494834728399153,
+        "recorded_sim_miss_pct": 0.6285298541176134,
+        "rtf_mean": 0.9097576022549583,
+        "stack_cpu_core_pct_p95": 273.4078477565124,
+        "stack_rss_mib_p95": 2922.15390625
+      },
+      "callback_wall_pooled": {
+        "misses": 1065,
+        "intervals": 48660,
+        "pct": 2.18865598027127
+      },
+      "recorded_sim_pooled": {
+        "misses": 303,
+        "intervals": 48657,
+        "pct": 0.6227264319625131
+      }
+    }
+  },
+  "recordings": 20,
+  "matched_pairs": 10,
+  "recorded_bytes": 1232479962,
+  "paired_median_delta": {
+    "controller_dds_callback_p95_ms": 0.39474175,
+    "scan_dds_callback_p95_ms": 0.846266875,
+    "odom_dds_callback_p95_ms": 0.5372700250000001,
+    "goal_accept_wall_p95_ms": 1.932419125,
+    "callback_wall_jitter_p95_ms": 14.896189516666666,
+    "recorded_sim_jitter_p95_ms": 2.3333333333333286,
+    "callback_wall_miss_pct": 1.5885035866266413,
+    "recorded_sim_miss_pct": 0.19776053548429834,
+    "rtf_mean": -0.07843814954555095,
+    "stack_cpu_core_pct_p95": -49.09853385549559,
+    "stack_rss_mib_p95": 0.19619140625013642
+  }
+}

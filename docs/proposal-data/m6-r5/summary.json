@@ -1,0 +1,175 @@
+{
+  "status": "PASS",
+  "seeds": [
+    331,
+    332,
+    333,
+    334,
+    335,
+    336,
+    337,
+    338,
+    339,
+    340
+  ],
+  "conditions": {
+    "baseline": {
+      "valid": 10,
+      "pass": 10,
+      "gate": true,
+      "paired_success_count": 10,
+      "success_to_fail": [],
+      "fail_to_success": [],
+      "contact_pairs": 0,
+      "failed_checks": {},
+      "paired_median_delta": {
+        "sim_elapsed_s": 0.0,
+        "distance_m": 0.0,
+        "min_clearance_m": 0.0,
+        "endpoint_xy_m": 0.0,
+        "endpoint_yaw_rad": 0.0,
+        "rmse_xy_m": 0.0,
+        "rmse_yaw_deg": 0.0
+      },
+      "success_median": {
+        "sim_elapsed_s": 328.421,
+        "distance_m": 60.06055178824225,
+        "min_clearance_m": 0.18762100558660155,
+        "endpoint_xy_m": 0.012881929504857467,
+        "endpoint_yaw_rad": 0.09876572181462565,
+        "rmse_xy_m": 0.07640504401612411,
+        "rmse_yaw_deg": 0.21031077382033891
+      },
+      "lidar_beam_temporal_stddev_median_m": 0.0,
+      "gyro_z_temporal_stddev_median_rad_s": 0.010065881294021532,
+      "accel_x_temporal_stddev_median_m_s2": 0.10157984887549781,
+      "imu_fusion_samples": 71118,
+      "imu_safe_action_advisory_samples": 1
+    },
+    "noise": {
+      "valid": 10,
+      "pass": 10,
+      "gate": true,
+      "paired_success_count": 10,
+      "success_to_fail": [],
+      "fail_to_success": [],
+      "contact_pairs": 0,
+      "failed_checks": {},
+      "paired_median_delta": {
+        "sim_elapsed_s": 0.7940000000000111,
+        "distance_m": 0.20284264297427868,
+        "min_clearance_m": 0.003827687180394168,
+        "endpoint_xy_m": -0.002273150477451939,
+        "endpoint_yaw_rad": 0.0010023625536466907,
+        "rmse_xy_m": 0.0005309836014288291,
+        "rmse_yaw_deg": 0.007403241563606944
+      },
+      "success_median": {
+        "sim_elapsed_s": 329.224,
+        "distance_m": 60.256447196219,
+        "min_clearance_m": 0.19117546280225117,
+        "endpoint_xy_m": 0.013850790386735512,
+        "endpoint_yaw_rad": 0.09622152712615231,
+        "rmse_xy_m": 0.07679469888222543,
+        "rmse_yaw_deg": 0.21952792727121667
+      },
+      "lidar_beam_temporal_stddev_median_m": 0.019514095969498158,
+      "gyro_z_temporal_stddev_median_rad_s": 0.02003935065672871,
+      "accel_x_temporal_stddev_median_m_s2": 0.1990000340927688,
+      "imu_fusion_samples": 71371,
+      "imu_safe_action_advisory_samples": 1
+    },
+    "pose": {
+      "valid": 10,
+      "pass": 10,
+      "gate": true,
+      "paired_success_count": 10,
+      "success_to_fail": [],
+      "fail_to_success": [],
+      "contact_pairs": 0,
+      "failed_checks": {},
+      "paired_median_delta": {
+        "sim_elapsed_s": -0.22099999999997522,
+        "distance_m": -0.14222082292986826,
+        "min_clearance_m": -0.0015049637644994202,
+        "endpoint_xy_m": -0.001341365351302473,
+        "endpoint_yaw_rad": 0.007473473603019164,
+        "rmse_xy_m": -8.306045748251306e-05,
+        "rmse_yaw_deg": -0.003031718045479942
+      },
+      "success_median": {
+        "sim_elapsed_s": 328.6315,
+        "distance_m": 59.90922564430279,
+        "min_clearance_m": 0.1855859156432253,
+        "endpoint_xy_m": 0.012327533131716618,
+        "endpoint_yaw_rad": 0.10530488104637578,
+        "rmse_xy_m": 0.07647970829774442,
+        "rmse_yaw_deg": 0.2107745470580577
+      },
+      "lidar_beam_temporal_stddev_median_m": 0.0,
+      "gyro_z_temporal_stddev_median_rad_s": 0.010020557092203616,
+      "accel_x_temporal_stddev_median_m_s2": 0.10104990877061287,
+      "imu_fusion_samples": 71345,
+      "imu_safe_action_advisory_samples": 0
+    },
+    "combined": {
+      "valid": 10,
+      "pass": 9,
+      "gate": true,
+      "paired_success_count": 9,
+      "success_to_fail": [
+        338
+      ],
+      "fail_to_success": [],
+      "contact_pairs": 0,
+      "failed_checks": {
+        "actual_endpoint": 1
+      },
+      "paired_median_delta": {
+        "sim_elapsed_s": 1.3689999999999714,
+        "distance_m": 0.17888122012061558,
+        "min_clearance_m": 0.0026523066537459394,
+        "endpoint_xy_m": 0.002888350667589263,
+        "endpoint_yaw_rad": 0.007837173374450376,
+        "rmse_xy_m": -0.0006747927220322747,
+        "rmse_yaw_deg": 0.01033954124043826
+      },
+      "success_median": {
+        "sim_elapsed_s": 330.391,
+        "distance_m": 60.2946237422725,
+        "min_clearance_m": 0.19072661895571358,
+        "endpoint_xy_m": 0.018545810775160966,
+        "endpoint_yaw_rad": 0.11177195990353013,
+        "rmse_xy_m": 0.07636732048293052,
+        "rmse_yaw_deg": 0.21977078543568684
+      },
+      "lidar_beam_temporal_stddev_median_m": 0.019580350257456303,
+      "gyro_z_temporal_stddev_median_rad_s": 0.019746819609721307,
+      "accel_x_temporal_stddev_median_m_s2": 0.19798047589833045,
+      "imu_fusion_samples": 71492,
+      "imu_safe_action_advisory_samples": 1
+    }
+  },
+  "recordings": 40,
+  "recordings_expected": 40,
+  "sensor_stress_observed": true,
+  "archived_A10_dijkstra": {
+    "pass": 10,
+    "valid": 10,
+    "seeds": [
+      311,
+      312,
+      313,
+      314,
+      315,
+      316,
+      317,
+      318,
+      319,
+      320
+    ]
+  },
+  "fixed_config_matches_archived_dijkstra": true,
+  "recording_bytes": 2516825099,
+  "protocol_sha256": "fbc8c457591f50573a32392bac91077d268cf5a4d836d7d98a657bfa44d22154"
+}

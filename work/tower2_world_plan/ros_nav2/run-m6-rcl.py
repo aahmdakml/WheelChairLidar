@@ -92,10 +92,10 @@ def measure_resources(proc, path):
     proc.wait()
 
 
-def run_one(suite, seed, condition, slot, smoke, planner="dijkstra"):
+def run_one(suite, seed, condition, slot, smoke, planner="dijkstra", *, trial_profile=None, observe=0):
     folder = suite / f"{condition}-{seed}"
     folder.mkdir(exist_ok=True)
-    cfg = profile(seed, condition, planner)
+    cfg = profile(seed, condition, planner) if trial_profile is None else trial_profile
     default_domain, default_port = (194, 8920) if smoke else (196, 8940)
     domain_base = int(os.environ.get("KY123_RCL_DOMAIN_BASE", default_domain))
     port_base = int(os.environ.get("KY123_RCL_PORT_BASE", default_port))
@@ -107,7 +107,7 @@ def run_one(suite, seed, condition, slot, smoke, planner="dijkstra"):
                        "--profile",folder/"profile.json","--variants",VARIANT,"--jobs","1",
                        "--domain",str(domain_base+slot),"--port",str(port_base+slot),
                        "--goal",*map(str,cfg["goal"]),"--seed",str(seed),
-                       "--timeout",str(GATE["nav_timeout_s"]),"--exit-when-done"]
+                       "--timeout",str(GATE["nav_timeout_s"]),"--observe",str(observe),"--exit-when-done"]
             proc = subprocess.Popen(command,stdout=out,stderr=subprocess.STDOUT)
             measure_resources(proc, folder/f"resources-{attempt}.csv")
         matches = re.findall(r"^Batch: (.*)$", log.read_text(), re.M)
@@ -131,7 +131,10 @@ def evaluate(folder,batch):
             return {"gate_result":"RECORDED"}
         return None
     with (folder/f"eval-{batch.name}.log").open("w") as out:
-        evaluated = subprocess.run([sys.executable,program,folder,batch],stdout=out, stderr=subprocess.STDOUT)
+        evaluated = subprocess.run(
+            ["bash", "-c", 'source /opt/ros/lyrical/setup.bash && exec "$@"',
+             "rcl-evaluator", sys.executable, program, folder, batch],
+            stdout=out, stderr=subprocess.STDOUT)
     if evaluated.returncode == 0:
         (folder/"batch.txt").write_text(str(batch)+"\n")
         return json.loads((folder/"metrics.json").read_text())

@@ -1,0 +1,60 @@
+{
+  "experiment": "M6 R6",
+  "seeds": [
+    331,
+    332,
+    333,
+    334,
+    335,
+    336,
+    337,
+    338,
+    339,
+    340
+  ],
+  "conditions": [
+    "baseline",
+    "loaded"
+  ],
+  "route": "R-CL A10",
+  "gates": {
+    "xy_m": 0.1,
+    "yaw_rad": 0.2,
+    "min_success": 0.9,
+    "wall_clearance_m": 0.03,
+    "idle_v_m_s": 0.015,
+    "idle_w_rad_s": 0.035,
+    "idle_hold_s": 0.5,
+    "max_pose_gap_s": 0.35,
+    "nav_timeout_s": 620
+  },
+  "deadline_ms": 100,
+  "max_deadline_miss_fraction": 0.01,
+  "lanes": [
+    [
+      0,
+      1,
+      2,
+      3
+    ],
+    [
+      4,
+      5,
+      6,
+      7
+    ]
+  ],
+  "cpu_workers_per_loaded_lane": 2,
+  "cpu_duty": 0.75,
+  "ram_working_set_mib_per_loaded_lane": 1024,
+  "min_host_available_mib": 1536,
+  "source_sha256": {
+    "run-m6-r6.py": "22322db454e756f1cf59e08ea53380dd174a870f6a1cfe4c7818f7464e23db7e",
+    "r6_timing_probe.py": "d62278d2f20f902c0722a9817c33b6bc8061d6351c537ceacf5271ee150539c4",
+    "run-m6-rcl.py": "cde78455f80bc3ec0438339d8828a608d066d843682b907656b33e24dfa62776",
+    "nav_batch.py": "8128515fd3ddbcb84c24cc9565748b14caed732bbabfa315552dd12450909d33",
+    "evaluate-m6-rcl.py": "f9a5e2a612cfd0b0a11e641ea856d611868d7273da38767495d9c59ac4058982",
+    "nav2_params.yaml": "3b0ef817c5531b783c70876df53da46296af4375095dec2618ee1650cf8d7426",
+    "bounded_recovery.xml": "bde92dc562a33e510500f8985a69af7f78c861a7006e009a4fd952e1cdc4aee5"
+  }
+}

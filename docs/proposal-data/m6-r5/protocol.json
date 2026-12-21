@@ -1,0 +1,60 @@
+{
+  "experiment": "M6 R5",
+  "seeds": [
+    331,
+    332,
+    333,
+    334,
+    335,
+    336,
+    337,
+    338,
+    339,
+    340
+  ],
+  "conditions": [
+    "baseline",
+    "noise",
+    "pose",
+    "combined"
+  ],
+  "route": "R-CL A10",
+  "archived_dijkstra_suite": "outputs/tower2_world_v2/experiments/ky123_m1_m6/M6-R1-R9/final-20261220T212138_539873",
+  "gates": {
+    "xy_m": 0.1,
+    "yaw_rad": 0.2,
+    "min_success": 0.9,
+    "wall_clearance_m": 0.03,
+    "idle_v_m_s": 0.015,
+    "idle_w_rad_s": 0.035,
+    "idle_hold_s": 0.5,
+    "max_pose_gap_s": 0.35,
+    "nav_timeout_s": 620
+  },
+  "noise": {
+    "lidar_range_stddev_m": 0.02,
+    "gyro_stddev_rad_s": 0.02,
+    "accel_stddev_m_s2": 0.2
+  },
+  "imu_baseline_stddev": {
+    "gyro_rad_s": 0.01,
+    "accel_m_s2": 0.1
+  },
+  "spawn_offset_limits_m_m_rad": [
+    0.35,
+    0.22,
+    0.10471975511965978
+  ],
+  "spawn_offset_rng": "Python Random(50000 + Gazebo seed)",
+  "map_pose_prior": "Exact simulated spawn transformed to fixed map origin",
+  "stationary_wall_seconds": 4,
+  "source_sha256": {
+    "run-m6-r5.py": "84a21ee5124ccb305a1625a79e9d1bb7bbe6072a8bbb2fe9bae7868fca3864c9",
+    "run-m6-rcl.py": "423e1aef965064f5584f8e3359d51567b7d6c0cbfd0c1628c1353a04fcb2458c",
+    "nav_batch.py": "e3908e85747df8ff16428d3493b90ca74dcc1d1261379a7b6f0c98f792c719d9",
+    "evaluate-m6-rcl.py": "f9a5e2a612cfd0b0a11e641ea856d611868d7273da38767495d9c59ac4058982",
+    "nav2_params.yaml": "3b0ef817c5531b783c70876df53da46296af4375095dec2618ee1650cf8d7426",
+    "bounded_recovery.xml": "bde92dc562a33e510500f8985a69af7f78c861a7006e009a4fd952e1cdc4aee5",
+    "rcl_contact_summary.py": "6e1d799df160e789b488d2cc4802825412367b97732cdf19af3e8bf295e1b6ee"
+  }
+}

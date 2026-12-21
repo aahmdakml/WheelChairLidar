@@ -1,0 +1,21 @@
+{
+  "cpu_model": "Intel(R) Core(TM) Ultra 7 255HX",
+  "logical_cpus": 20,
+  "physical_cpus": 20,
+  "host_ram_mib": 22915.61328125,
+  "kernel": "7.0.0-48-generic",
+  "lanes": [
+    [
+      0,
+      1,
+      2,
+      3
+    ],
+    [
+      4,
+      5,
+      6,
+      7
+    ]
+  ]
+}

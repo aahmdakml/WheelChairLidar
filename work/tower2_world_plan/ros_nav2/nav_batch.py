@@ -96,6 +96,17 @@ def prepare(directory, show_self_returns, profile=None):
     fourth.find("pose").text = "-0.14 0.0 0.34 0 0 0"
     fourth.find("topic").text = "/wheelchair/imu/4"
     base.append(fourth)
+    if sensor_noise := profile.get("sensor_noise"):
+        ray = chair.find(".//sensor[@name='front_lidar']/ray")
+        noise = ET.SubElement(ray, "noise")
+        ET.SubElement(noise, "type").text = "gaussian"
+        ET.SubElement(noise, "mean").text = "0"
+        ET.SubElement(noise, "stddev").text = str(sensor_noise["lidar_range_stddev_m"])
+        for imu in base.findall("sensor[@type='imu']/imu"):
+            for quantity, field in (("angular_velocity", "gyro_stddev_rad_s"),
+                                    ("linear_acceleration", "accel_stddev_m_s2")):
+                for axis in ("x", "y", "z"):
+                    imu.find(f"{quantity}/{axis}/noise/stddev").text = str(sensor_noise[field])
     spawn = list(map(float, chair.findtext("pose").split()))
     if "spawn" in profile:
         spawn[0], spawn[1], spawn[-1] = profile["spawn"]
@@ -320,6 +331,9 @@ def worker(args):
                 "event": event, "name": point["name"], "target": point["map"],
                 "stamp_ns": node.get_clock().now().nanoseconds, **details,
             }
+            if profile.get("r6_timing"):
+                payload["wall_ns"] = time.time_ns()
+                payload["monotonic_ns"] = time.monotonic_ns()
             route_event.publish(String(data=json.dumps(payload)))
             if endurance:
                 mission_events.append(payload)
@@ -730,6 +744,12 @@ def worker(args):
                        for topic in required_topics)
 
         wait_for(recorder_ready, 30, "Recorder belum berlangganan input utama.")
+        if profile.get("r6_timing"):
+            timing_probe = start("r6_timing", [sys.executable, HERE/"r6_timing_probe.py", folder/"timing.csv"])
+            wait_for(lambda: all(any(info.node_name == "ky123_r6_timing_probe"
+                                    for info in node.get_subscriptions_info_by_topic(topic))
+                                for topic in ("/batch/nav_cmd_vel", "/scan", "/odom")),
+                     15, "Probe timing R6 belum siap.")
         if comparison and (not navigation_fault or stall):
             wait_for(lambda: any(info.node_name == injection_node
                                  for info in node.get_subscriptions_info_by_topic(injection_topic)),

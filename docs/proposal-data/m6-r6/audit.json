@@ -1,0 +1,5122 @@
+[
+  {
+    "condition": "baseline",
+    "seed": 331,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_015028_052040_565103/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_015028_052040_565103",
+    "gate_result": "PASS",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 326.356,
+    "distance_m": 59.9235043489906,
+    "min_clearance_m": 0.18667781101547312,
+    "wall_clearance_m": 0.18876030413968314,
+    "a10_clearance_m": 0.18667781101547312,
+    "endpoint_xy_m": 0.018340495926707355,
+    "endpoint_yaw_rad": 0.0920594342455098,
+    "rmse_xy_m": 0.07664282194711941,
+    "rmse_yaw_deg": 0.20408355073071907,
+    "rtf_mean": 0.9860118929263462,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.756133767874566,
+        "stamp_ns": 123183451070
+      },
+      {
+        "direction": "east",
+        "world_y": 8.740573468483499,
+        "stamp_ns": 243834338131
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.29356153220675,
+          "stamp_ns": 45657813032
+        },
+        {
+          "direction": "east",
+          "world_y": 9.299243051436722,
+          "stamp_ns": 321368443164
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.15304432539603,
+          "stamp_ns": 95145174886
+        },
+        {
+          "direction": "east",
+          "world_y": 8.15568314453398,
+          "stamp_ns": 271994062216
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.593019644370752,
+          "stamp_ns": 153610142743
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "navigation_gate": "PASS",
+    "r6_gates": {
+      "navigation": true,
+      "recording_complete": true,
+      "load_delivered": true,
+      "timing_coverage": true,
+      "callback_wall_deadline": true,
+      "recorded_sim_deadline": true
+    },
+    "r6_timing": {
+      "topics": {
+        "/batch/nav_cmd_vel": {
+          "samples": 4836,
+          "dds_source_to_callback_ms": {
+            "count": 4836,
+            "mean": 0.3731637346980976,
+            "p95": 0.9639647499999999,
+            "max": 6.302085
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 0,
+            "mean": null,
+            "p95": null,
+            "max": null
+          }
+        },
+        "/scan": {
+          "samples": 1803,
+          "dds_source_to_callback_ms": {
+            "count": 1803,
+            "mean": 0.7564766583471991,
+            "p95": 1.5452915000000003,
+            "max": 3.223654
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 1803,
+            "mean": 3.452024403771492,
+            "p95": 7.0,
+            "max": 12.0
+          }
+        },
+        "/odom": {
+          "samples": 6856,
+          "dds_source_to_callback_ms": {
+            "count": 6856,
+            "mean": 0.5584272179113186,
+            "p95": 1.139032,
+            "max": 8.204118
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 6856,
+            "mean": 28.370770128354724,
+            "p95": 47.0,
+            "max": 58.0
+          }
+        }
+      },
+      "controller": {
+        "callback_wall": {
+          "period_ms": {
+            "count": 4830,
+            "mean": 67.61214097060041,
+            "p95": 76.91154485000001,
+            "max": 125.296448
+          },
+          "jitter_abs_ms": {
+            "count": 4830,
+            "mean": 2.987195575707383,
+            "p95": 18.33573698333333,
+            "max": 59.43560166666667
+          },
+          "misses": 11,
+          "intervals": 4830,
+          "miss_fraction": 0.002277432712215321
+        },
+        "publisher_wall": {
+          "period_ms": {
+            "count": 4830,
+            "mean": 67.6122599989648,
+            "p95": 76.95657245000001,
+            "max": 125.080332
+          },
+          "jitter_abs_ms": {
+            "count": 4830,
+            "mean": 2.9336591078674936,
+            "p95": 18.257698283333333,
+            "max": 59.59911866666667
+          },
+          "misses": 11,
+          "intervals": 4830,
+          "miss_fraction": 0.002277432712215321
+        },
+        "recorded_sim": {
+          "period_ms": {
+            "count": 4830,
+            "mean": 66.66604554865424,
+            "p95": 70.0,
+            "max": 125.0
+          },
+          "jitter_abs_ms": {
+            "count": 4830,
+            "mean": 2.2522429261559687,
+            "p95": 17.66666666666667,
+            "max": 59.66666666666667
+          },
+          "misses": 11,
+          "intervals": 4830,
+          "miss_fraction": 0.002277432712215321
+        }
+      },
+      "goal_request_to_accept_wall_ms": {
+        "count": 6,
+        "mean": 1.2658876666666667,
+        "p95": 2.11825375,
+        "max": 2.303487
+      }
+    },
+    "r6_resources": {
+      "sample_count": 331,
+      "cpu_core_pct": {
+        "count": 331,
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "ram_worker_rss_mib": {
+        "count": 331,
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "host_available_mib_min": 8354.84375,
+      "host_swap_used_mib_change": -0.2265625,
+      "all_load_workers_observed": true,
+      "stack": {
+        "cpu_core_pct": {
+          "count": 358,
+          "mean": 292.3974236572107,
+          "p95": 329.3842922142192,
+          "max": 357.4930029363942
+        },
+        "rss_mib": {
+          "count": 358,
+          "mean": 2797.1759012744415,
+          "p95": 2923.3734375,
+          "max": 2924.0078125
+        }
+      }
+    },
+    "spawn_world": [
+      30.01678497408774,
+      8.73747817837436,
+      0.01,
+      0.0,
+      0.0,
+      3.131729944674305
+    ],
+    "r6_load": {
+      "cpus": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "workers": 0,
+      "cpu_workers": 0,
+      "cpu_worker_duty": 0,
+      "ram_working_set_mib": 0
+    },
+    "native_controller_rate_warnings": 0,
+    "recording_bytes": 60740453
+  },
+  {
+    "condition": "baseline",
+    "seed": 332,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_015028_052039_565104/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_015028_052039_565104",
+    "gate_result": "PASS",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 329.083,
+    "distance_m": 60.02485045520489,
+    "min_clearance_m": 0.19655785880982227,
+    "wall_clearance_m": 0.20341921443091865,
+    "a10_clearance_m": 0.19655785880982227,
+    "endpoint_xy_m": 0.018621223915883566,
+    "endpoint_yaw_rad": 0.11179992429511992,
+    "rmse_xy_m": 0.07750528023378073,
+    "rmse_yaw_deg": 0.21651807222055972,
+    "rtf_mean": 0.9880136736995557,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.74780248267685,
+        "stamp_ns": 125397794576
+      },
+      {
+        "direction": "east",
+        "world_y": 8.741047135105637,
+        "stamp_ns": 249111301906
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.300391678840294,
+          "stamp_ns": 47842923383
+        },
+        {
+          "direction": "east",
+          "world_y": 9.299978537039975,
+          "stamp_ns": 326449270475
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.14353700549898,
+          "stamp_ns": 97380185216
+        },
+        {
+          "direction": "east",
+          "world_y": 8.145142500111058,
+          "stamp_ns": 277290334122
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.593908751898947,
+          "stamp_ns": 155821308754
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "navigation_gate": "PASS",
+    "r6_gates": {
+      "navigation": true,
+      "recording_complete": true,
+      "load_delivered": true,
+      "timing_coverage": true,
+      "callback_wall_deadline": true,
+      "recorded_sim_deadline": true
+    },
+    "r6_timing": {
+      "topics": {
+        "/batch/nav_cmd_vel": {
+          "samples": 4876,
+          "dds_source_to_callback_ms": {
+            "count": 4876,
+            "mean": 0.33872431214109927,
+            "p95": 0.84268275,
+            "max": 4.049391
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 0,
+            "mean": null,
+            "p95": null,
+            "max": null
+          }
+        },
+        "/scan": {
+          "samples": 1818,
+          "dds_source_to_callback_ms": {
+            "count": 1818,
+            "mean": 0.7648136853685369,
+            "p95": 1.5364113499999998,
+            "max": 3.489817
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 1818,
+            "mean": 3.388338833883388,
+            "p95": 7.0,
+            "max": 11.0
+          }
+        },
+        "/odom": {
+          "samples": 7301,
+          "dds_source_to_callback_ms": {
+            "count": 7301,
+            "mean": 0.5436724039172716,
+            "p95": 1.096169,
+            "max": 7.568596
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 7301,
+            "mean": 28.47308587864676,
+            "p95": 46.0,
+            "max": 65.0
+          }
+        }
+      },
+      "controller": {
+        "callback_wall": {
+          "period_ms": {
+            "count": 4870,
+            "mean": 67.47690170164272,
+            "p95": 72.12949834999999,
+            "max": 97.764057
+          },
+          "jitter_abs_ms": {
+            "count": 4870,
+            "mean": 1.3707748813826133,
+            "p95": 6.096173983333333,
+            "max": 31.097390333333323
+          },
+          "misses": 0,
+          "intervals": 4870,
+          "miss_fraction": 0.0
+        },
+        "publisher_wall": {
+          "period_ms": {
+            "count": 4870,
+            "mean": 67.4771406349076,
+            "p95": 72.09574309999999,
+            "max": 97.67935
+          },
+          "jitter_abs_ms": {
+            "count": 4870,
+            "mean": 1.3183517581108815,
+            "p95": 5.922280333333332,
+            "max": 31.012683333333328
+          },
+          "misses": 0,
+          "intervals": 4870,
+          "miss_fraction": 0.0
+        },
+        "recorded_sim": {
+          "period_ms": {
+            "count": 4870,
+            "mean": 66.66694045174538,
+            "p95": 68.0,
+            "max": 95.0
+          },
+          "jitter_abs_ms": {
+            "count": 4870,
+            "mean": 0.7611225188227231,
+            "p95": 1.6666666666666714,
+            "max": 28.66666666666667
+          },
+          "misses": 0,
+          "intervals": 4870,
+          "miss_fraction": 0.0
+        }
+      },
+      "goal_request_to_accept_wall_ms": {
+        "count": 6,
+        "mean": 2.1687651666666667,
+        "p95": 4.0030735,
+        "max": 4.473177
+      }
+    },
+    "r6_resources": {
+      "sample_count": 333,
+      "cpu_core_pct": {
+        "count": 333,
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "ram_worker_rss_mib": {
+        "count": 333,
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "host_available_mib_min": 8346.4609375,
+      "host_swap_used_mib_change": -0.2265625,
+      "all_load_workers_observed": true,
+      "stack": {
+        "cpu_core_pct": {
+          "count": 362,
+          "mean": 290.4005243378422,
+          "p95": 331.4010282850761,
+          "max": 355.202064796302
+        },
+        "rss_mib": {
+          "count": 362,
+          "mean": 2809.5599533839777,
+          "p95": 2929.375,
+          "max": 2929.515625
+        }
+      }
+    },
+    "spawn_world": [
+      29.987441753790208,
+      8.752001775082832,
+      0.01,
+      0.0,
+      0.0,
+      3.1439776008492957
+    ],
+    "r6_load": {
+      "cpus": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "workers": 0,
+      "cpu_workers": 0,
+      "cpu_worker_duty": 0,
+      "ram_working_set_mib": 0
+    },
+    "native_controller_rate_warnings": 0,
+    "recording_bytes": 61171093
+  },
+  {
+    "condition": "baseline",
+    "seed": 333,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_021002_370210_573134/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_021002_370210_573134",
+    "gate_result": "PASS",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 326.075,
+    "distance_m": 59.92746163727782,
+    "min_clearance_m": 0.18352857174386694,
+    "wall_clearance_m": 0.18942178471494164,
+    "a10_clearance_m": 0.18352857174386694,
+    "endpoint_xy_m": 0.016568198793742557,
+    "endpoint_yaw_rad": 0.1240973193660146,
+    "rmse_xy_m": 0.07666322281441618,
+    "rmse_yaw_deg": 0.20670473598772876,
+    "rtf_mean": 0.9873425538796315,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.757487872962074,
+        "stamp_ns": 126277057954
+      },
+      {
+        "direction": "east",
+        "world_y": 8.745380734714063,
+        "stamp_ns": 248119619310
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.296467733083059,
+          "stamp_ns": 48715652604
+        },
+        {
+          "direction": "east",
+          "world_y": 9.305330158789063,
+          "stamp_ns": 325601094193
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.155631123261557,
+          "stamp_ns": 98223849190
+        },
+        {
+          "direction": "east",
+          "world_y": 8.157252365570603,
+          "stamp_ns": 276276207452
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.592982981631408,
+          "stamp_ns": 156980966617
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "navigation_gate": "PASS",
+    "r6_gates": {
+      "navigation": true,
+      "recording_complete": true,
+      "load_delivered": true,
+      "timing_coverage": true,
+      "callback_wall_deadline": true,
+      "recorded_sim_deadline": true
+    },
+    "r6_timing": {
+      "topics": {
+        "/batch/nav_cmd_vel": {
+          "samples": 4831,
+          "dds_source_to_callback_ms": {
+            "count": 4831,
+            "mean": 0.35753994411095014,
+            "p95": 0.8891605000000001,
+            "max": 4.973018
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 0,
+            "mean": null,
+            "p95": null,
+            "max": null
+          }
+        },
+        "/scan": {
+          "samples": 1802,
+          "dds_source_to_callback_ms": {
+            "count": 1802,
+            "mean": 0.7499485110987791,
+            "p95": 1.5058541500000002,
+            "max": 3.122983
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 1802,
+            "mean": 3.314095449500555,
+            "p95": 7.0,
+            "max": 12.0
+          }
+        },
+        "/odom": {
+          "samples": 7267,
+          "dds_source_to_callback_ms": {
+            "count": 7267,
+            "mean": 0.5386537704692446,
+            "p95": 1.1090619000000002,
+            "max": 9.162373
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 7267,
+            "mean": 28.387642768680337,
+            "p95": 47.0,
+            "max": 66.0
+          }
+        }
+      },
+      "controller": {
+        "callback_wall": {
+          "period_ms": {
+            "count": 4825,
+            "mean": 67.52160717886011,
+            "p95": 72.4466524,
+            "max": 103.774636
+          },
+          "jitter_abs_ms": {
+            "count": 4825,
+            "mean": 1.5584600718480124,
+            "p95": 6.595125533333325,
+            "max": 37.10796933333333
+          },
+          "misses": 3,
+          "intervals": 4825,
+          "miss_fraction": 0.000621761658031088
+        },
+        "publisher_wall": {
+          "period_ms": {
+            "count": 4825,
+            "mean": 67.52161594134715,
+            "p95": 72.5683758,
+            "max": 103.538889
+          },
+          "jitter_abs_ms": {
+            "count": 4825,
+            "mean": 1.5148046273575115,
+            "p95": 6.639167533333324,
+            "max": 36.872222333333326
+          },
+          "misses": 3,
+          "intervals": 4825,
+          "miss_fraction": 0.000621761658031088
+        },
+        "recorded_sim": {
+          "period_ms": {
+            "count": 4825,
+            "mean": 66.66611398963731,
+            "p95": 68.0,
+            "max": 99.0
+          },
+          "jitter_abs_ms": {
+            "count": 4825,
+            "mean": 0.889810017271156,
+            "p95": 1.6666666666666714,
+            "max": 33.66666666666667
+          },
+          "misses": 0,
+          "intervals": 4825,
+          "miss_fraction": 0.0
+        }
+      },
+      "goal_request_to_accept_wall_ms": {
+        "count": 6,
+        "mean": 1.0196828333333334,
+        "p95": 1.31366275,
+        "max": 1.34414
+      }
+    },
+    "r6_resources": {
+      "sample_count": 330,
+      "cpu_core_pct": {
+        "count": 330,
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "ram_worker_rss_mib": {
+        "count": 330,
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "host_available_mib_min": 8484.0625,
+      "host_swap_used_mib_change": -0.31640625,
+      "all_load_workers_observed": true,
+      "stack": {
+        "cpu_core_pct": {
+          "count": 360,
+          "mean": 290.1354964799824,
+          "p95": 321.95673055731794,
+          "max": 350.59810729462185
+        },
+        "rss_mib": {
+          "count": 360,
+          "mean": 2795.6335503472224,
+          "p95": 2922.488671875,
+          "max": 2922.86328125
+        }
+      }
+    },
+    "spawn_world": [
+      30.00274177281216,
+      8.739719432183378,
+      0.01,
+      0.0,
+      0.0,
+      3.1560845109704516
+    ],
+    "r6_load": {
+      "cpus": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "workers": 0,
+      "cpu_workers": 0,
+      "cpu_worker_duty": 0,
+      "ram_working_set_mib": 0
+    },
+    "native_controller_rate_warnings": 0,
+    "recording_bytes": 60314971
+  },
+  {
+    "condition": "baseline",
+    "seed": 334,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_021002_370248_573133/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_021002_370248_573133",
+    "gate_result": "FAIL",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 329.195,
+    "distance_m": 60.189731527411844,
+    "min_clearance_m": 0.18552116724551768,
+    "wall_clearance_m": 0.1902085552202637,
+    "a10_clearance_m": 0.18552116724551768,
+    "endpoint_xy_m": 0.011333959327110068,
+    "endpoint_yaw_rad": 0.11020448534959157,
+    "rmse_xy_m": 0.052079077740331305,
+    "rmse_yaw_deg": 0.20986876025480675,
+    "rtf_mean": 0.987917641115049,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.755211336675632,
+        "stamp_ns": 127050913765
+      },
+      {
+        "direction": "east",
+        "world_y": 8.742298011165063,
+        "stamp_ns": 251650476897
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.296110297598833,
+          "stamp_ns": 49548754267
+        },
+        {
+          "direction": "east",
+          "world_y": 9.299895192674366,
+          "stamp_ns": 328937399911
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.160840864313316,
+          "stamp_ns": 99022809262
+        },
+        {
+          "direction": "east",
+          "world_y": 8.157090701285012,
+          "stamp_ns": 279814446611
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.594731653695387,
+          "stamp_ns": 157696521304
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "navigation_gate": "PASS",
+    "r6_gates": {
+      "navigation": true,
+      "recording_complete": true,
+      "load_delivered": true,
+      "timing_coverage": true,
+      "callback_wall_deadline": false,
+      "recorded_sim_deadline": false
+    },
+    "r6_timing": {
+      "topics": {
+        "/batch/nav_cmd_vel": {
+          "samples": 4878,
+          "dds_source_to_callback_ms": {
+            "count": 4878,
+            "mean": 0.32725540446904466,
+            "p95": 0.8392664000000001,
+            "max": 3.767458
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 0,
+            "mean": null,
+            "p95": null,
+            "max": null
+          }
+        },
+        "/scan": {
+          "samples": 1819,
+          "dds_source_to_callback_ms": {
+            "count": 1819,
+            "mean": 0.7397593496426608,
+            "p95": 1.515762,
+            "max": 2.824977
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 1819,
+            "mean": 3.350192413413964,
+            "p95": 7.0,
+            "max": 16.0
+          }
+        },
+        "/odom": {
+          "samples": 6784,
+          "dds_source_to_callback_ms": {
+            "count": 6784,
+            "mean": 0.5355761695165094,
+            "p95": 1.0885589500000001,
+            "max": 8.413106
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 6784,
+            "mean": 28.33608490566038,
+            "p95": 50.0,
+            "max": 58.0
+          }
+        }
+      },
+      "controller": {
+        "callback_wall": {
+          "period_ms": {
+            "count": 4872,
+            "mean": 67.48243360119048,
+            "p95": 84.93413575000001,
+            "max": 123.022132
+          },
+          "jitter_abs_ms": {
+            "count": 4872,
+            "mean": 4.460597735290092,
+            "p95": 28.303463083333327,
+            "max": 56.35546533333333
+          },
+          "misses": 92,
+          "intervals": 4872,
+          "miss_fraction": 0.018883415435139574
+        },
+        "publisher_wall": {
+          "period_ms": {
+            "count": 4872,
+            "mean": 67.48249921736453,
+            "p95": 84.8674646,
+            "max": 123.116506
+          },
+          "jitter_abs_ms": {
+            "count": 4872,
+            "mean": 4.412228399356868,
+            "p95": 28.21956173333334,
+            "max": 56.44983933333333
+          },
+          "misses": 92,
+          "intervals": 4872,
+          "miss_fraction": 0.018883415435139574
+        },
+        "recorded_sim": {
+          "period_ms": {
+            "count": 4872,
+            "mean": 66.66995073891626,
+            "p95": 77.0,
+            "max": 118.0
+          },
+          "jitter_abs_ms": {
+            "count": 4872,
+            "mean": 3.823207443897098,
+            "p95": 27.96666666666667,
+            "max": 51.66666666666667
+          },
+          "misses": 73,
+          "intervals": 4872,
+          "miss_fraction": 0.014983579638752053
+        }
+      },
+      "goal_request_to_accept_wall_ms": {
+        "count": 6,
+        "mean": 1.7003106666666665,
+        "p95": 4.077763999999999,
+        "max": 4.539044
+      }
+    },
+    "r6_resources": {
+      "sample_count": 334,
+      "cpu_core_pct": {
+        "count": 334,
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "ram_worker_rss_mib": {
+        "count": 334,
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "host_available_mib_min": 8484.0625,
+      "host_swap_used_mib_change": -0.31640625,
+      "all_load_workers_observed": true,
+      "stack": {
+        "cpu_core_pct": {
+          "count": 363,
+          "mean": 286.9239650169371,
+          "p95": 319.34570305478644,
+          "max": 353.09493528682736
+        },
+        "rss_mib": {
+          "count": 363,
+          "mean": 2798.01772339876,
+          "p95": 2922.03125,
+          "max": 2922.5234375
+        }
+      }
+    },
+    "spawn_world": [
+      30.021239136996293,
+      8.753833073271336,
+      0.01,
+      0.0,
+      0.0,
+      3.1535139401835584
+    ],
+    "r6_load": {
+      "cpus": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "workers": 0,
+      "cpu_workers": 0,
+      "cpu_worker_duty": 0,
+      "ram_working_set_mib": 0
+    },
+    "native_controller_rate_warnings": 0,
+    "recording_bytes": 60212953
+  },
+  {
+    "condition": "baseline",
+    "seed": 335,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_021612_881304_575540/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_021612_881304_575540",
+    "gate_result": "FAIL",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 328.998,
+    "distance_m": 60.05779351030597,
+    "min_clearance_m": 0.18918824425040953,
+    "wall_clearance_m": 0.19775168497528045,
+    "a10_clearance_m": 0.18918824425040953,
+    "endpoint_xy_m": 0.030561276938793472,
+    "endpoint_yaw_rad": 0.11327960753660697,
+    "rmse_xy_m": 0.07653385084429004,
+    "rmse_yaw_deg": 0.220639561539902,
+    "rtf_mean": 0.987660144294318,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.749309648164804,
+        "stamp_ns": 129446490566
+      },
+      {
+        "direction": "east",
+        "world_y": 8.742330613886372,
+        "stamp_ns": 252934122969
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.298366436935327,
+          "stamp_ns": 51766255325
+        },
+        {
+          "direction": "east",
+          "world_y": 9.297957547956598,
+          "stamp_ns": 330214889047
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.147441897354824,
+          "stamp_ns": 101396066853
+        },
+        {
+          "direction": "east",
+          "world_y": 8.163289206454946,
+          "stamp_ns": 281120761035
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.593059760393965,
+          "stamp_ns": 159945377295
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "navigation_gate": "PASS",
+    "r6_gates": {
+      "navigation": true,
+      "recording_complete": true,
+      "load_delivered": true,
+      "timing_coverage": true,
+      "callback_wall_deadline": false,
+      "recorded_sim_deadline": false
+    },
+    "r6_timing": {
+      "topics": {
+        "/batch/nav_cmd_vel": {
+          "samples": 4875,
+          "dds_source_to_callback_ms": {
+            "count": 4875,
+            "mean": 0.3466504281025641,
+            "p95": 0.8517598000000001,
+            "max": 4.286774
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 0,
+            "mean": null,
+            "p95": null,
+            "max": null
+          }
+        },
+        "/scan": {
+          "samples": 1818,
+          "dds_source_to_callback_ms": {
+            "count": 1818,
+            "mean": 0.7023174752475247,
+            "p95": 1.4281811500000001,
+            "max": 2.599356
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 1818,
+            "mean": 3.2634763476347635,
+            "p95": 6.0,
+            "max": 10.0
+          }
+        },
+        "/odom": {
+          "samples": 7126,
+          "dds_source_to_callback_ms": {
+            "count": 7126,
+            "mean": 0.537143602020769,
+            "p95": 1.07416075,
+            "max": 7.411998
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 7126,
+            "mean": 28.131069323603704,
+            "p95": 46.0,
+            "max": 66.0
+          }
+        }
+      },
+      "controller": {
+        "callback_wall": {
+          "period_ms": {
+            "count": 4869,
+            "mean": 67.50182779133293,
+            "p95": 76.8305022,
+            "max": 121.803129
+          },
+          "jitter_abs_ms": {
+            "count": 4869,
+            "mean": 3.520377327856506,
+            "p95": 19.208249933333335,
+            "max": 55.13646233333333
+          },
+          "misses": 81,
+          "intervals": 4869,
+          "miss_fraction": 0.0166358595194085
+        },
+        "publisher_wall": {
+          "period_ms": {
+            "count": 4869,
+            "mean": 67.50193567549805,
+            "p95": 76.86102720000001,
+            "max": 121.037355
+          },
+          "jitter_abs_ms": {
+            "count": 4869,
+            "mean": 3.466932507427944,
+            "p95": 19.254611066666662,
+            "max": 54.370688333333334
+          },
+          "misses": 81,
+          "intervals": 4869,
+          "miss_fraction": 0.0166358595194085
+        },
+        "recorded_sim": {
+          "period_ms": {
+            "count": 4869,
+            "mean": 66.66646128568495,
+            "p95": 76.0,
+            "max": 118.0
+          },
+          "jitter_abs_ms": {
+            "count": 4869,
+            "mean": 2.893612651468473,
+            "p95": 18.533333333333335,
+            "max": 51.33333333333333
+          },
+          "misses": 74,
+          "intervals": 4869,
+          "miss_fraction": 0.015198192647360855
+        }
+      },
+      "goal_request_to_accept_wall_ms": {
+        "count": 6,
+        "mean": 1.6738023333333332,
+        "p95": 4.0246535,
+        "max": 4.775637
+      }
+    },
+    "r6_resources": {
+      "sample_count": 333,
+      "cpu_core_pct": {
+        "count": 333,
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "ram_worker_rss_mib": {
+        "count": 333,
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "host_available_mib_min": 8236.18359375,
+      "host_swap_used_mib_change": -2.515625,
+      "all_load_workers_observed": true,
+      "stack": {
+        "cpu_core_pct": {
+          "count": 366,
+          "mean": 290.39007685421507,
+          "p95": 320.3045662882678,
+          "max": 350.3267321296109
+        },
+        "rss_mib": {
+          "count": 366,
+          "mean": 2792.4347570867485,
+          "p95": 2916.65625,
+          "max": 2916.85546875
+        }
+      }
+    },
+    "spawn_world": [
+      29.982227502391105,
+      8.769004550587075,
+      0.01,
+      0.0,
+      0.0,
+      3.142646535847536
+    ],
+    "r6_load": {
+      "cpus": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "workers": 0,
+      "cpu_workers": 0,
+      "cpu_worker_duty": 0,
+      "ram_working_set_mib": 0
+    },
+    "native_controller_rate_warnings": 0,
+    "recording_bytes": 60928639
+  },
+  {
+    "condition": "baseline",
+    "seed": 336,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_021612_881306_575539/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_021612_881306_575539",
+    "gate_result": "PASS",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 328.615,
+    "distance_m": 60.00447981726032,
+    "min_clearance_m": 0.18691912161794044,
+    "wall_clearance_m": 0.18691912161794044,
+    "a10_clearance_m": 0.19452875238019848,
+    "endpoint_xy_m": 0.012679756128722597,
+    "endpoint_yaw_rad": 0.10370533261071765,
+    "rmse_xy_m": 0.05339614428354171,
+    "rmse_yaw_deg": 0.20262330350482124,
+    "rtf_mean": 0.9887386221608819,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.754526597038986,
+        "stamp_ns": 125372796236
+      },
+      {
+        "direction": "east",
+        "world_y": 8.742121914315335,
+        "stamp_ns": 248729124143
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.297285527902543,
+          "stamp_ns": 47809240207
+        },
+        {
+          "direction": "east",
+          "world_y": 9.296024040391284,
+          "stamp_ns": 326018719397
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.144483860359422,
+          "stamp_ns": 97350377868
+        },
+        {
+          "direction": "east",
+          "world_y": 8.160006515725776,
+          "stamp_ns": 276885564951
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.592077512372469,
+          "stamp_ns": 156398642565
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "navigation_gate": "PASS",
+    "r6_gates": {
+      "navigation": true,
+      "recording_complete": true,
+      "load_delivered": true,
+      "timing_coverage": true,
+      "callback_wall_deadline": true,
+      "recorded_sim_deadline": true
+    },
+    "r6_timing": {
+      "topics": {
+        "/batch/nav_cmd_vel": {
+          "samples": 4869,
+          "dds_source_to_callback_ms": {
+            "count": 4869,
+            "mean": 0.33060267385500103,
+            "p95": 0.8158021999999999,
+            "max": 3.857464
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 0,
+            "mean": null,
+            "p95": null,
+            "max": null
+          }
+        },
+        "/scan": {
+          "samples": 1815,
+          "dds_source_to_callback_ms": {
+            "count": 1815,
+            "mean": 0.7442606352617079,
+            "p95": 1.4911966,
+            "max": 3.993799
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 1815,
+            "mean": 3.41267217630854,
+            "p95": 7.0,
+            "max": 10.0
+          }
+        },
+        "/odom": {
+          "samples": 7059,
+          "dds_source_to_callback_ms": {
+            "count": 7059,
+            "mean": 0.5434415520611985,
+            "p95": 1.0880623,
+            "max": 6.694548
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 7059,
+            "mean": 28.157812721348634,
+            "p95": 50.0,
+            "max": 67.0
+          }
+        }
+      },
+      "controller": {
+        "callback_wall": {
+          "period_ms": {
+            "count": 4863,
+            "mean": 67.42940731215299,
+            "p95": 71.7873771,
+            "max": 101.342631
+          },
+          "jitter_abs_ms": {
+            "count": 4863,
+            "mean": 1.4456157471382534,
+            "p95": 5.795627866666658,
+            "max": 34.675964333333326
+          },
+          "misses": 2,
+          "intervals": 4863,
+          "miss_fraction": 0.00041126876413736374
+        },
+        "publisher_wall": {
+          "period_ms": {
+            "count": 4863,
+            "mean": 67.4293928840222,
+            "p95": 71.66620219999999,
+            "max": 101.410292
+          },
+          "jitter_abs_ms": {
+            "count": 4863,
+            "mean": 1.3890485360888325,
+            "p95": 5.703286333333331,
+            "max": 34.74362533333333
+          },
+          "misses": 2,
+          "intervals": 4863,
+          "miss_fraction": 0.00041126876413736374
+        },
+        "recorded_sim": {
+          "period_ms": {
+            "count": 4863,
+            "mean": 66.66687230104874,
+            "p95": 68.0,
+            "max": 97.0
+          },
+          "jitter_abs_ms": {
+            "count": 4863,
+            "mean": 0.8387826444581522,
+            "p95": 1.6666666666666714,
+            "max": 30.66666666666667
+          },
+          "misses": 0,
+          "intervals": 4863,
+          "miss_fraction": 0.0
+        }
+      },
+      "goal_request_to_accept_wall_ms": {
+        "count": 6,
+        "mean": 0.8895426666666666,
+        "p95": 1.053628,
+        "max": 1.072428
+      }
+    },
+    "r6_resources": {
+      "sample_count": 332,
+      "cpu_core_pct": {
+        "count": 332,
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "ram_worker_rss_mib": {
+        "count": 332,
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "host_available_mib_min": 8236.18359375,
+      "host_swap_used_mib_change": -2.49609375,
+      "all_load_workers_observed": true,
+      "stack": {
+        "cpu_core_pct": {
+          "count": 362,
+          "mean": 287.75720500089915,
+          "p95": 317.81642654045896,
+          "max": 343.97577886141664
+        },
+        "rss_mib": {
+          "count": 362,
+          "mean": 2795.1822341160223,
+          "p95": 2920.401953125,
+          "max": 2920.54296875
+        }
+      }
+    },
+    "spawn_world": [
+      29.975316314315357,
+      8.767499276901324,
+      0.01,
+      0.0,
+      0.0,
+      3.154040096790776
+    ],
+    "r6_load": {
+      "cpus": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "workers": 0,
+      "cpu_workers": 0,
+      "cpu_worker_duty": 0,
+      "ram_working_set_mib": 0
+    },
+    "native_controller_rate_warnings": 0,
+    "recording_bytes": 60296843
+  },
+  {
+    "condition": "baseline",
+    "seed": 337,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_023553_622023_583116/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_023553_622023_583116",
+    "gate_result": "PASS",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 329.742,
+    "distance_m": 60.0699890211801,
+    "min_clearance_m": 0.19063129105477974,
+    "wall_clearance_m": 0.19595308715757614,
+    "a10_clearance_m": 0.19063129105477974,
+    "endpoint_xy_m": 0.00945051215794565,
+    "endpoint_yaw_rad": 0.08002062305578782,
+    "rmse_xy_m": 0.05275501398629831,
+    "rmse_yaw_deg": 0.20817674196253672,
+    "rtf_mean": 0.988505057421304,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.756404925901714,
+        "stamp_ns": 128607372971
+      },
+      {
+        "direction": "east",
+        "world_y": 8.745561757626225,
+        "stamp_ns": 253075414823
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.29889239877309,
+          "stamp_ns": 51019540483
+        },
+        {
+          "direction": "east",
+          "world_y": 9.300869694779754,
+          "stamp_ns": 330341290763
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.13041310004049,
+          "stamp_ns": 100556421278
+        },
+        {
+          "direction": "east",
+          "world_y": 8.15668686337351,
+          "stamp_ns": 281231107016
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.593274764532962,
+          "stamp_ns": 159170944000
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "navigation_gate": "PASS",
+    "r6_gates": {
+      "navigation": true,
+      "recording_complete": true,
+      "load_delivered": true,
+      "timing_coverage": true,
+      "callback_wall_deadline": true,
+      "recorded_sim_deadline": true
+    },
+    "r6_timing": {
+      "topics": {
+        "/batch/nav_cmd_vel": {
+          "samples": 4886,
+          "dds_source_to_callback_ms": {
+            "count": 4886,
+            "mean": 0.3330476573884568,
+            "p95": 0.8065694999999999,
+            "max": 2.481661
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 0,
+            "mean": null,
+            "p95": null,
+            "max": null
+          }
+        },
+        "/scan": {
+          "samples": 1822,
+          "dds_source_to_callback_ms": {
+            "count": 1822,
+            "mean": 0.7511139039517014,
+            "p95": 1.4992599499999997,
+            "max": 3.901046
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 1822,
+            "mean": 2.9604829857299673,
+            "p95": 5.0,
+            "max": 10.0
+          }
+        },
+        "/odom": {
+          "samples": 7209,
+          "dds_source_to_callback_ms": {
+            "count": 7209,
+            "mean": 0.5466784627548897,
+            "p95": 1.0813544,
+            "max": 8.991136
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 7209,
+            "mean": 28.376889998612846,
+            "p95": 47.0,
+            "max": 64.0
+          }
+        }
+      },
+      "controller": {
+        "callback_wall": {
+          "period_ms": {
+            "count": 4880,
+            "mean": 67.4402385420082,
+            "p95": 74.11798615000001,
+            "max": 122.803244
+          },
+          "jitter_abs_ms": {
+            "count": 4880,
+            "mean": 2.3578800761612007,
+            "p95": 10.442625700000006,
+            "max": 56.136577333333335
+          },
+          "misses": 27,
+          "intervals": 4880,
+          "miss_fraction": 0.005532786885245901
+        },
+        "publisher_wall": {
+          "period_ms": {
+            "count": 4880,
+            "mean": 67.4404986807377,
+            "p95": 74.10748240000001,
+            "max": 122.753601
+          },
+          "jitter_abs_ms": {
+            "count": 4880,
+            "mean": 2.309008211065572,
+            "p95": 10.275301883333325,
+            "max": 56.08693433333333
+          },
+          "misses": 27,
+          "intervals": 4880,
+          "miss_fraction": 0.005532786885245901
+        },
+        "recorded_sim": {
+          "period_ms": {
+            "count": 4880,
+            "mean": 66.66680327868852,
+            "p95": 68.0,
+            "max": 118.0
+          },
+          "jitter_abs_ms": {
+            "count": 4880,
+            "mean": 1.7719945355191247,
+            "p95": 3.3333333333333286,
+            "max": 51.66666666666667
+          },
+          "misses": 22,
+          "intervals": 4880,
+          "miss_fraction": 0.004508196721311476
+        }
+      },
+      "goal_request_to_accept_wall_ms": {
+        "count": 6,
+        "mean": 1.2384166666666667,
+        "p95": 1.771857,
+        "max": 1.846857
+      }
+    },
+    "r6_resources": {
+      "sample_count": 333,
+      "cpu_core_pct": {
+        "count": 333,
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "ram_worker_rss_mib": {
+        "count": 333,
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "host_available_mib_min": 8305.67578125,
+      "host_swap_used_mib_change": -0.07421875,
+      "all_load_workers_observed": true,
+      "stack": {
+        "cpu_core_pct": {
+          "count": 365,
+          "mean": 291.3090244438239,
+          "p95": 325.37962146168763,
+          "max": 340.64276952645645
+        },
+        "rss_mib": {
+          "count": 365,
+          "mean": 2799.003296232877,
+          "p95": 2922.26328125,
+          "max": 2922.5859375
+        }
+      }
+    },
+    "spawn_world": [
+      29.985092954896345,
+      8.773736900883774,
+      0.01,
+      0.0,
+      0.0,
+      3.1374003608413896
+    ],
+    "r6_load": {
+      "cpus": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "workers": 0,
+      "cpu_workers": 0,
+      "cpu_worker_duty": 0,
+      "ram_working_set_mib": 0
+    },
+    "native_controller_rate_warnings": 0,
+    "recording_bytes": 60760137
+  },
+  {
+    "condition": "baseline",
+    "seed": 338,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_023553_622023_583117/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_023553_622023_583117",
+    "gate_result": "PASS",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 329.046,
+    "distance_m": 60.16266913653959,
+    "min_clearance_m": 0.18374982479190505,
+    "wall_clearance_m": 0.18374982479190505,
+    "a10_clearance_m": 0.192972528626203,
+    "endpoint_xy_m": 0.01823981628762073,
+    "endpoint_yaw_rad": 0.09435119562149055,
+    "rmse_xy_m": 0.07628836639005687,
+    "rmse_yaw_deg": 0.20493857670943297,
+    "rtf_mean": 0.9883046352021599,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.757684526327237,
+        "stamp_ns": 126243376468
+      },
+      {
+        "direction": "east",
+        "world_y": 8.74124581865118,
+        "stamp_ns": 249449094485
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.297033244552141,
+          "stamp_ns": 48698900111
+        },
+        {
+          "direction": "east",
+          "world_y": 9.30254085476961,
+          "stamp_ns": 326866359046
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.153073436508407,
+          "stamp_ns": 98189317735
+        },
+        {
+          "direction": "east",
+          "world_y": 8.159981208150501,
+          "stamp_ns": 277596523418
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.5913730313527035,
+          "stamp_ns": 156781151267
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "navigation_gate": "PASS",
+    "r6_gates": {
+      "navigation": true,
+      "recording_complete": true,
+      "load_delivered": true,
+      "timing_coverage": true,
+      "callback_wall_deadline": true,
+      "recorded_sim_deadline": true
+    },
+    "r6_timing": {
+      "topics": {
+        "/batch/nav_cmd_vel": {
+          "samples": 4875,
+          "dds_source_to_callback_ms": {
+            "count": 4875,
+            "mean": 0.37345514276923075,
+            "p95": 0.928369,
+            "max": 7.473133
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 0,
+            "mean": null,
+            "p95": null,
+            "max": null
+          }
+        },
+        "/scan": {
+          "samples": 1816,
+          "dds_source_to_callback_ms": {
+            "count": 1816,
+            "mean": 0.7392002009911894,
+            "p95": 1.47740725,
+            "max": 3.954693
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 1816,
+            "mean": 2.9520925110132157,
+            "p95": 5.0,
+            "max": 11.0
+          }
+        },
+        "/odom": {
+          "samples": 7270,
+          "dds_source_to_callback_ms": {
+            "count": 7270,
+            "mean": 0.5335363053645117,
+            "p95": 1.0409709999999999,
+            "max": 7.646248
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 7270,
+            "mean": 28.342365887207702,
+            "p95": 49.0,
+            "max": 65.0
+          }
+        }
+      },
+      "controller": {
+        "callback_wall": {
+          "period_ms": {
+            "count": 4869,
+            "mean": 67.46068175539125,
+            "p95": 76.01945900000001,
+            "max": 106.977149
+          },
+          "jitter_abs_ms": {
+            "count": 4869,
+            "mean": 2.4335856281919614,
+            "p95": 11.62826813333333,
+            "max": 40.310482333333326
+          },
+          "misses": 5,
+          "intervals": 4869,
+          "miss_fraction": 0.0010269049086054631
+        },
+        "publisher_wall": {
+          "period_ms": {
+            "count": 4869,
+            "mean": 67.46055696919285,
+            "p95": 75.99757619999998,
+            "max": 107.018618
+          },
+          "jitter_abs_ms": {
+            "count": 4869,
+            "mean": 2.34854465304306,
+            "p95": 11.605200733333332,
+            "max": 40.35195133333333
+          },
+          "misses": 5,
+          "intervals": 4869,
+          "miss_fraction": 0.0010269049086054631
+        },
+        "recorded_sim": {
+          "period_ms": {
+            "count": 4869,
+            "mean": 66.66687204764838,
+            "p95": 68.0,
+            "max": 107.0
+          },
+          "jitter_abs_ms": {
+            "count": 4869,
+            "mean": 1.7642910933114249,
+            "p95": 9.666666666666671,
+            "max": 40.33333333333333
+          },
+          "misses": 1,
+          "intervals": 4869,
+          "miss_fraction": 0.00020538098172109262
+        }
+      },
+      "goal_request_to_accept_wall_ms": {
+        "count": 6,
+        "mean": 1.1876229999999999,
+        "p95": 1.8640839999999996,
+        "max": 1.88015
+      }
+    },
+    "r6_resources": {
+      "sample_count": 333,
+      "cpu_core_pct": {
+        "count": 333,
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "ram_worker_rss_mib": {
+        "count": 333,
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "host_available_mib_min": 8328.58984375,
+      "host_swap_used_mib_change": -0.07421875,
+      "all_load_workers_observed": true,
+      "stack": {
+        "cpu_core_pct": {
+          "count": 362,
+          "mean": 289.2420660010811,
+          "p95": 323.7737914825591,
+          "max": 347.06093570531084
+        },
+        "rss_mib": {
+          "count": 362,
+          "mean": 2804.615914191989,
+          "p95": 2922.7369140625,
+          "max": 2922.8984375
+        }
+      }
+    },
+    "spawn_world": [
+      29.980476724882504,
+      8.734636135791906,
+      0.01,
+      0.0,
+      0.0,
+      3.141475409808053
+    ],
+    "r6_load": {
+      "cpus": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "workers": 0,
+      "cpu_workers": 0,
+      "cpu_worker_duty": 0,
+      "ram_working_set_mib": 0
+    },
+    "native_controller_rate_warnings": 0,
+    "recording_bytes": 60916128
+  },
+  {
+    "condition": "baseline",
+    "seed": 339,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_024206_172382_585539/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_024206_172382_585539",
+    "gate_result": "PASS",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 328.027,
+    "distance_m": 59.951794712675834,
+    "min_clearance_m": 0.17813279441554153,
+    "wall_clearance_m": 0.17813279441554153,
+    "a10_clearance_m": 0.21767121996758768,
+    "endpoint_xy_m": 0.02794716793356803,
+    "endpoint_yaw_rad": 0.11139298563905972,
+    "rmse_xy_m": 0.07691435076668474,
+    "rmse_yaw_deg": 0.20251936195643322,
+    "rtf_mean": 0.9886484432483744,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.76085320583929,
+        "stamp_ns": 125434167482
+      },
+      {
+        "direction": "east",
+        "world_y": 8.742346583209986,
+        "stamp_ns": 248220198355
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.296884401419424,
+          "stamp_ns": 47791469215
+        },
+        {
+          "direction": "east",
+          "world_y": 9.29876946545045,
+          "stamp_ns": 325546384472
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.121280706010815,
+          "stamp_ns": 97360169261
+        },
+        {
+          "direction": "east",
+          "world_y": 8.152440162322742,
+          "stamp_ns": 276386927621
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.594251809462735,
+          "stamp_ns": 155843967032
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "navigation_gate": "PASS",
+    "r6_gates": {
+      "navigation": true,
+      "recording_complete": true,
+      "load_delivered": true,
+      "timing_coverage": true,
+      "callback_wall_deadline": true,
+      "recorded_sim_deadline": true
+    },
+    "r6_timing": {
+      "topics": {
+        "/batch/nav_cmd_vel": {
+          "samples": 4860,
+          "dds_source_to_callback_ms": {
+            "count": 4860,
+            "mean": 0.35413171522633746,
+            "p95": 0.84061365,
+            "max": 5.498138
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 0,
+            "mean": null,
+            "p95": null,
+            "max": null
+          }
+        },
+        "/scan": {
+          "samples": 1813,
+          "dds_source_to_callback_ms": {
+            "count": 1813,
+            "mean": 0.7411955179260894,
+            "p95": 1.5066814,
+            "max": 3.247604
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 1813,
+            "mean": 3.2360728075013787,
+            "p95": 7.0,
+            "max": 10.0
+          }
+        },
+        "/odom": {
+          "samples": 7056,
+          "dds_source_to_callback_ms": {
+            "count": 7056,
+            "mean": 0.535278443877551,
+            "p95": 1.08421975,
+            "max": 6.833594
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 7056,
+            "mean": 27.921201814058957,
+            "p95": 45.0,
+            "max": 68.0
+          }
+        }
+      },
+      "controller": {
+        "callback_wall": {
+          "period_ms": {
+            "count": 4854,
+            "mean": 67.441175789452,
+            "p95": 74.40626594999999,
+            "max": 116.71514
+          },
+          "jitter_abs_ms": {
+            "count": 4854,
+            "mean": 2.430310192143935,
+            "p95": 10.131154400000002,
+            "max": 50.46376066666667
+          },
+          "misses": 36,
+          "intervals": 4854,
+          "miss_fraction": 0.007416563658838072
+        },
+        "publisher_wall": {
+          "period_ms": {
+            "count": 4854,
+            "mean": 67.4411272420684,
+            "p95": 74.5769119,
+            "max": 116.241133
+          },
+          "jitter_abs_ms": {
+            "count": 4854,
+            "mean": 2.3778156790962766,
+            "p95": 10.058000150000003,
+            "max": 50.14687366666667
+          },
+          "misses": 36,
+          "intervals": 4854,
+          "miss_fraction": 0.007416563658838072
+        },
+        "recorded_sim": {
+          "period_ms": {
+            "count": 4854,
+            "mean": 66.67284713638236,
+            "p95": 68.0,
+            "max": 116.0
+          },
+          "jitter_abs_ms": {
+            "count": 4854,
+            "mean": 1.865403103969234,
+            "p95": 9.333333333333329,
+            "max": 49.66666666666667
+          },
+          "misses": 31,
+          "intervals": 4854,
+          "miss_fraction": 0.00638648537288834
+        }
+      },
+      "goal_request_to_accept_wall_ms": {
+        "count": 6,
+        "mean": 1.3003371666666665,
+        "p95": 1.9956427499999998,
+        "max": 2.137898
+      }
+    },
+    "r6_resources": {
+      "sample_count": 332,
+      "cpu_core_pct": {
+        "count": 332,
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "ram_worker_rss_mib": {
+        "count": 332,
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "host_available_mib_min": 8201.7109375,
+      "host_swap_used_mib_change": -0.0078125,
+      "all_load_workers_observed": true,
+      "stack": {
+        "cpu_core_pct": {
+          "count": 360,
+          "mean": 291.2819678873064,
+          "p95": 327.04285515474965,
+          "max": 341.0777443766602
+        },
+        "rss_mib": {
+          "count": 360,
+          "mean": 2801.41640625,
+          "p95": 2919.3556640625,
+          "max": 2919.52734375
+        }
+      }
+    },
+    "spawn_world": [
+      29.98206185319771,
+      8.783519898337262,
+      0.01,
+      0.0,
+      0.0,
+      3.1458063916869627
+    ],
+    "r6_load": {
+      "cpus": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "workers": 0,
+      "cpu_workers": 0,
+      "cpu_worker_duty": 0,
+      "ram_working_set_mib": 0
+    },
+    "native_controller_rate_warnings": 0,
+    "recording_bytes": 60578291
+  },
+  {
+    "condition": "baseline",
+    "seed": 340,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_024206_172379_585540/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_024206_172379_585540",
+    "gate_result": "PASS",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 347.901,
+    "distance_m": 62.591353247700084,
+    "min_clearance_m": 0.18685117184409503,
+    "wall_clearance_m": 0.19602821280984717,
+    "a10_clearance_m": 0.18685117184409503,
+    "endpoint_xy_m": 0.011819464465455383,
+    "endpoint_yaw_rad": 0.10905749558761875,
+    "rmse_xy_m": 0.07612223558827262,
+    "rmse_yaw_deg": 0.20710378245937705,
+    "rtf_mean": 0.9886863173625337,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.753389389544344,
+        "stamp_ns": 128815671913
+      },
+      {
+        "direction": "east",
+        "world_y": 8.743779740699255,
+        "stamp_ns": 271728722463
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.300990729321576,
+          "stamp_ns": 51220880906
+        },
+        {
+          "direction": "east",
+          "world_y": 9.303194136210683,
+          "stamp_ns": 349113334407
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.137077431238096,
+          "stamp_ns": 100759379905
+        },
+        {
+          "direction": "east",
+          "world_y": 8.15618600036285,
+          "stamp_ns": 299932760609
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.593111912949318,
+          "stamp_ns": 159317286515
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "navigation_gate": "PASS",
+    "r6_gates": {
+      "navigation": true,
+      "recording_complete": true,
+      "load_delivered": true,
+      "timing_coverage": true,
+      "callback_wall_deadline": true,
+      "recorded_sim_deadline": true
+    },
+    "r6_timing": {
+      "topics": {
+        "/batch/nav_cmd_vel": {
+          "samples": 5158,
+          "dds_source_to_callback_ms": {
+            "count": 5158,
+            "mean": 0.3521644406746801,
+            "p95": 0.85084225,
+            "max": 7.980421
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 0,
+            "mean": null,
+            "p95": null,
+            "max": null
+          }
+        },
+        "/scan": {
+          "samples": 1922,
+          "dds_source_to_callback_ms": {
+            "count": 1922,
+            "mean": 0.7375101821019772,
+            "p95": 1.43862645,
+            "max": 2.790541
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 1922,
+            "mean": 3.284599375650364,
+            "p95": 7.0,
+            "max": 9.0
+          }
+        },
+        "/odom": {
+          "samples": 7727,
+          "dds_source_to_callback_ms": {
+            "count": 7727,
+            "mean": 0.5351844772874337,
+            "p95": 1.0656170999999999,
+            "max": 5.248085
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 7727,
+            "mean": 28.36611880419309,
+            "p95": 46.7,
+            "max": 70.0
+          }
+        }
+      },
+      "controller": {
+        "callback_wall": {
+          "period_ms": {
+            "count": 5152,
+            "mean": 67.42886099262422,
+            "p95": 79.00885020000001,
+            "max": 108.233918
+          },
+          "jitter_abs_ms": {
+            "count": 5152,
+            "mean": 3.638731755564181,
+            "p95": 20.361267583333333,
+            "max": 41.56725133333333
+          },
+          "misses": 20,
+          "intervals": 5152,
+          "miss_fraction": 0.0038819875776397515
+        },
+        "publisher_wall": {
+          "period_ms": {
+            "count": 5152,
+            "mean": 67.42890645361025,
+            "p95": 79.16873785,
+            "max": 108.072812
+          },
+          "jitter_abs_ms": {
+            "count": 5152,
+            "mean": 3.603617237642338,
+            "p95": 20.39431863333333,
+            "max": 41.48177466666667
+          },
+          "misses": 20,
+          "intervals": 5152,
+          "miss_fraction": 0.0038819875776397515
+        },
+        "recorded_sim": {
+          "period_ms": {
+            "count": 5152,
+            "mean": 66.66653726708074,
+            "p95": 77.0,
+            "max": 108.0
+          },
+          "jitter_abs_ms": {
+            "count": 5152,
+            "mean": 3.101966873706003,
+            "p95": 20.33333333333333,
+            "max": 41.33333333333333
+          },
+          "misses": 13,
+          "intervals": 5152,
+          "miss_fraction": 0.0025232919254658385
+        }
+      },
+      "goal_request_to_accept_wall_ms": {
+        "count": 6,
+        "mean": 1.349271,
+        "p95": 2.5525555,
+        "max": 2.812701
+      }
+    },
+    "r6_resources": {
+      "sample_count": 352,
+      "cpu_core_pct": {
+        "count": 352,
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "ram_worker_rss_mib": {
+        "count": 352,
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "host_available_mib_min": 8201.7109375,
+      "host_swap_used_mib_change": -0.0078125,
+      "all_load_workers_observed": true,
+      "stack": {
+        "cpu_core_pct": {
+          "count": 383,
+          "mean": 288.4437650084427,
+          "p95": 324.92275867177113,
+          "max": 351.5399936663512
+        },
+        "rss_mib": {
+          "count": 383,
+          "mean": 2805.1116391971277,
+          "p95": 2924.351171875,
+          "max": 2924.44921875
+        }
+      }
+    },
+    "spawn_world": [
+      29.994999832129135,
+      8.721643334099383,
+      0.01,
+      0.0,
+      0.0,
+      3.142436893821275
+    ],
+    "r6_load": {
+      "cpus": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "workers": 0,
+      "cpu_workers": 0,
+      "cpu_worker_duty": 0,
+      "ram_working_set_mib": 0
+    },
+    "native_controller_rate_warnings": 0,
+    "recording_bytes": 64699141
+  },
+  {
+    "condition": "loaded",
+    "seed": 331,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_015638_239913_567771/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_015638_239913_567771",
+    "gate_result": "FAIL",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 328.325,
+    "distance_m": 60.08671863877396,
+    "min_clearance_m": 0.18457509036020792,
+    "wall_clearance_m": 0.18457509036020792,
+    "a10_clearance_m": 0.18976354923896593,
+    "endpoint_xy_m": 0.01930848503697883,
+    "endpoint_yaw_rad": 0.09530307485641225,
+    "rmse_xy_m": 0.0762437244948013,
+    "rmse_yaw_deg": 0.19681379605668686,
+    "rtf_mean": 0.905952769607525,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.755236767500188,
+        "stamp_ns": 127884593260
+      },
+      {
+        "direction": "east",
+        "world_y": 8.740642561319074,
+        "stamp_ns": 250819098518
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.297602240338758,
+          "stamp_ns": 50318481689
+        },
+        {
+          "direction": "east",
+          "world_y": 9.299252573173048,
+          "stamp_ns": 328110365661
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.165619618422154,
+          "stamp_ns": 99827764445
+        },
+        {
+          "direction": "east",
+          "world_y": 8.159480230326771,
+          "stamp_ns": 278975561514
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.59565685084685,
+          "stamp_ns": 158409929402
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "navigation_gate": "PASS",
+    "r6_gates": {
+      "navigation": true,
+      "recording_complete": true,
+      "load_delivered": true,
+      "timing_coverage": true,
+      "callback_wall_deadline": false,
+      "recorded_sim_deadline": false
+    },
+    "r6_timing": {
+      "topics": {
+        "/batch/nav_cmd_vel": {
+          "samples": 4869,
+          "dds_source_to_callback_ms": {
+            "count": 4869,
+            "mean": 0.5117801491065928,
+            "p95": 1.2818648000000001,
+            "max": 5.519553
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 0,
+            "mean": null,
+            "p95": null,
+            "max": null
+          }
+        },
+        "/scan": {
+          "samples": 1814,
+          "dds_source_to_callback_ms": {
+            "count": 1814,
+            "mean": 1.047511006615215,
+            "p95": 2.35083425,
+            "max": 5.071876
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 1814,
+            "mean": 4.029217199558985,
+            "p95": 8.0,
+            "max": 17.0
+          }
+        },
+        "/odom": {
+          "samples": 7252,
+          "dds_source_to_callback_ms": {
+            "count": 7252,
+            "mean": 0.7083147722007722,
+            "p95": 1.6206364,
+            "max": 9.265687
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 7252,
+            "mean": 29.033645890788748,
+            "p95": 49.0,
+            "max": 59.0
+          }
+        }
+      },
+      "controller": {
+        "callback_wall": {
+          "period_ms": {
+            "count": 4863,
+            "mean": 73.594235641168,
+            "p95": 93.08019090000002,
+            "max": 167.557843
+          },
+          "jitter_abs_ms": {
+            "count": 4863,
+            "mean": 9.01259948762766,
+            "p95": 30.500165166666676,
+            "max": 100.89117633333332
+          },
+          "misses": 167,
+          "intervals": 4863,
+          "miss_fraction": 0.03434094180546987
+        },
+        "publisher_wall": {
+          "period_ms": {
+            "count": 4863,
+            "mean": 73.59446057762698,
+            "p95": 93.1076439,
+            "max": 167.402116
+          },
+          "jitter_abs_ms": {
+            "count": 4863,
+            "mean": 8.995638524984573,
+            "p95": 30.51887703333333,
+            "max": 100.73544933333334
+          },
+          "misses": 165,
+          "intervals": 4863,
+          "miss_fraction": 0.03392967304133251
+        },
+        "recorded_sim": {
+          "period_ms": {
+            "count": 4861,
+            "mean": 66.68751285743674,
+            "p95": 76.0,
+            "max": 140.0
+          },
+          "jitter_abs_ms": {
+            "count": 4861,
+            "mean": 3.3523966262085985,
+            "p95": 20.66666666666667,
+            "max": 73.33333333333333
+          },
+          "misses": 51,
+          "intervals": 4861,
+          "miss_fraction": 0.010491668380991566
+        }
+      },
+      "goal_request_to_accept_wall_ms": {
+        "count": 6,
+        "mean": 3.230697833333333,
+        "p95": 4.59122325,
+        "max": 4.954482
+      }
+    },
+    "r6_resources": {
+      "sample_count": 362,
+      "cpu_core_pct": {
+        "count": 362,
+        "mean": 118.26050879460178,
+        "p95": 123.95173823858666,
+        "max": 126.95011507861076
+      },
+      "ram_worker_rss_mib": {
+        "count": 362,
+        "mean": 1049.65625,
+        "p95": 1049.65625,
+        "max": 1049.65625
+      },
+      "host_available_mib_min": 6267.2421875,
+      "host_swap_used_mib_change": -1.10546875,
+      "all_load_workers_observed": true,
+      "stack": {
+        "cpu_core_pct": {
+          "count": 391,
+          "mean": 250.87850340590361,
+          "p95": 273.1050633947729,
+          "max": 284.659118501017
+        },
+        "rss_mib": {
+          "count": 391,
+          "mean": 2802.628166959719,
+          "p95": 2920.359375,
+          "max": 2920.55859375
+        }
+      }
+    },
+    "spawn_world": [
+      30.01678497408774,
+      8.73747817837436,
+      0.01,
+      0.0,
+      0.0,
+      3.131729944674305
+    ],
+    "r6_load": {
+      "cpus": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "workers": 3,
+      "cpu_workers": 2,
+      "cpu_worker_duty": 0.75,
+      "ram_working_set_mib": 1024
+    },
+    "native_controller_rate_warnings": 1,
+    "recording_bytes": 62234493
+  },
+  {
+    "condition": "loaded",
+    "seed": 332,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_015638_228664_567766/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_015638_228664_567766",
+    "gate_result": "FAIL",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 327.914,
+    "distance_m": 59.95526847053619,
+    "min_clearance_m": 0.17918770527131223,
+    "wall_clearance_m": 0.17918770527131223,
+    "a10_clearance_m": 0.1801341763028969,
+    "endpoint_xy_m": 0.019174422356261323,
+    "endpoint_yaw_rad": 0.10641701311379693,
+    "rmse_xy_m": 0.07678488662324477,
+    "rmse_yaw_deg": 0.20695482916356298,
+    "rtf_mean": 0.9105714590712287,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.761869843456651,
+        "stamp_ns": 127736855136
+      },
+      {
+        "direction": "east",
+        "world_y": 8.741073986278709,
+        "stamp_ns": 250239072785
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.300304890032942,
+          "stamp_ns": 50218484825
+        },
+        {
+          "direction": "east",
+          "world_y": 9.301006023793361,
+          "stamp_ns": 327610014306
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.163451236218918,
+          "stamp_ns": 99698745852
+        },
+        {
+          "direction": "east",
+          "world_y": 8.155758800678903,
+          "stamp_ns": 278396283998
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.591801626432288,
+          "stamp_ns": 158185763051
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "navigation_gate": "PASS",
+    "r6_gates": {
+      "navigation": true,
+      "recording_complete": true,
+      "load_delivered": true,
+      "timing_coverage": true,
+      "callback_wall_deadline": false,
+      "recorded_sim_deadline": true
+    },
+    "r6_timing": {
+      "topics": {
+        "/batch/nav_cmd_vel": {
+          "samples": 4862,
+          "dds_source_to_callback_ms": {
+            "count": 4862,
+            "mean": 0.529003757301522,
+            "p95": 1.2973031,
+            "max": 7.981203
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 0,
+            "mean": null,
+            "p95": null,
+            "max": null
+          }
+        },
+        "/scan": {
+          "samples": 1811,
+          "dds_source_to_callback_ms": {
+            "count": 1811,
+            "mean": 1.0583990590833794,
+            "p95": 2.3449964999999997,
+            "max": 6.522237
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 1811,
+            "mean": 4.259525124240751,
+            "p95": 9.0,
+            "max": 14.0
+          }
+        },
+        "/odom": {
+          "samples": 7587,
+          "dds_source_to_callback_ms": {
+            "count": 7587,
+            "mean": 0.7212577317780414,
+            "p95": 1.6518018,
+            "max": 8.355665
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 7587,
+            "mean": 29.096876235666272,
+            "p95": 47.0,
+            "max": 65.0
+          }
+        }
+      },
+      "controller": {
+        "callback_wall": {
+          "period_ms": {
+            "count": 4856,
+            "mean": 73.23395637355848,
+            "p95": 87.07968525,
+            "max": 165.387273
+          },
+          "jitter_abs_ms": {
+            "count": 4856,
+            "mean": 7.118562137012626,
+            "p95": 21.17075608333333,
+            "max": 98.72060633333332
+          },
+          "misses": 57,
+          "intervals": 4856,
+          "miss_fraction": 0.011738056013179572
+        },
+        "publisher_wall": {
+          "period_ms": {
+            "count": 4856,
+            "mean": 73.23363030189456,
+            "p95": 87.1229275,
+            "max": 165.427079
+          },
+          "jitter_abs_ms": {
+            "count": 4856,
+            "mean": 7.103529210598568,
+            "p95": 21.07868058333333,
+            "max": 98.76041233333332
+          },
+          "misses": 57,
+          "intervals": 4856,
+          "miss_fraction": 0.011738056013179572
+        },
+        "recorded_sim": {
+          "period_ms": {
+            "count": 4856,
+            "mean": 66.666392092257,
+            "p95": 69.0,
+            "max": 118.0
+          },
+          "jitter_abs_ms": {
+            "count": 4856,
+            "mean": 1.5847062053816579,
+            "p95": 3.3333333333333286,
+            "max": 51.33333333333333
+          },
+          "misses": 7,
+          "intervals": 4856,
+          "miss_fraction": 0.001441515650741351
+        }
+      },
+      "goal_request_to_accept_wall_ms": {
+        "count": 6,
+        "mean": 3.2626021666666665,
+        "p95": 4.213422,
+        "max": 4.462461
+      }
+    },
+    "r6_resources": {
+      "sample_count": 360,
+      "cpu_core_pct": {
+        "count": 360,
+        "mean": 119.33916362397864,
+        "p95": 124.95365407815707,
+        "max": 127.9558504973905
+      },
+      "ram_worker_rss_mib": {
+        "count": 360,
+        "mean": 1049.55859375,
+        "p95": 1049.55859375,
+        "max": 1049.55859375
+      },
+      "host_available_mib_min": 6267.2421875,
+      "host_swap_used_mib_change": -1.10546875,
+      "all_load_workers_observed": true,
+      "stack": {
+        "cpu_core_pct": {
+          "count": 389,
+          "mean": 251.79220004112537,
+          "p95": 273.46562615122986,
+          "max": 291.7587784897939
+        },
+        "rss_mib": {
+          "count": 389,
+          "mean": 2802.4882209993575,
+          "p95": 2920.671875,
+          "max": 2921.08984375
+        }
+      }
+    },
+    "spawn_world": [
+      29.987441753790208,
+      8.752001775082832,
+      0.01,
+      0.0,
+      0.0,
+      3.1439776008492957
+    ],
+    "r6_load": {
+      "cpus": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "workers": 3,
+      "cpu_workers": 2,
+      "cpu_worker_duty": 0.75,
+      "ram_working_set_mib": 1024
+    },
+    "native_controller_rate_warnings": 0,
+    "recording_bytes": 61924696
+  },
+  {
+    "condition": "loaded",
+    "seed": 333,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_020321_153320_570376/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_020321_153320_570376",
+    "gate_result": "PASS",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 327.119,
+    "distance_m": 59.95088410298308,
+    "min_clearance_m": 0.18845132121344405,
+    "wall_clearance_m": 0.20127007263368474,
+    "a10_clearance_m": 0.18845132121344405,
+    "endpoint_xy_m": 0.005609747263273313,
+    "endpoint_yaw_rad": 0.10175785481822193,
+    "rmse_xy_m": 0.07689902413417729,
+    "rmse_yaw_deg": 0.2143847121695918,
+    "rtf_mean": 0.9111971897105047,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.751020412080807,
+        "stamp_ns": 130079459694
+      },
+      {
+        "direction": "east",
+        "world_y": 8.740682911913442,
+        "stamp_ns": 251711697369
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.298119867009383,
+          "stamp_ns": 52522829947
+        },
+        {
+          "direction": "east",
+          "world_y": 9.305227202160477,
+          "stamp_ns": 329193217519
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.157631158056459,
+          "stamp_ns": 102032312700
+        },
+        {
+          "direction": "east",
+          "world_y": 8.15789033786719,
+          "stamp_ns": 279861467071
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.59632817127889,
+          "stamp_ns": 160631711886
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "navigation_gate": "PASS",
+    "r6_gates": {
+      "navigation": true,
+      "recording_complete": true,
+      "load_delivered": true,
+      "timing_coverage": true,
+      "callback_wall_deadline": true,
+      "recorded_sim_deadline": true
+    },
+    "r6_timing": {
+      "topics": {
+        "/batch/nav_cmd_vel": {
+          "samples": 4850,
+          "dds_source_to_callback_ms": {
+            "count": 4850,
+            "mean": 0.5131318195876289,
+            "p95": 1.2630957,
+            "max": 6.187599
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 0,
+            "mean": null,
+            "p95": null,
+            "max": null
+          }
+        },
+        "/scan": {
+          "samples": 1807,
+          "dds_source_to_callback_ms": {
+            "count": 1807,
+            "mean": 1.0659344798007748,
+            "p95": 2.4216362,
+            "max": 5.462184
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 1807,
+            "mean": 4.087437742114001,
+            "p95": 8.0,
+            "max": 13.0
+          }
+        },
+        "/odom": {
+          "samples": 7609,
+          "dds_source_to_callback_ms": {
+            "count": 7609,
+            "mean": 0.6984119798922329,
+            "p95": 1.5930068,
+            "max": 11.313741
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 7609,
+            "mean": 29.09475620975161,
+            "p95": 49.0,
+            "max": 63.0
+          }
+        }
+      },
+      "controller": {
+        "callback_wall": {
+          "period_ms": {
+            "count": 4844,
+            "mean": 73.17726309640793,
+            "p95": 88.04240874999999,
+            "max": 145.60656
+          },
+          "jitter_abs_ms": {
+            "count": 4844,
+            "mean": 7.564416172515823,
+            "p95": 21.80213893333333,
+            "max": 78.93989333333333
+          },
+          "misses": 41,
+          "intervals": 4844,
+          "miss_fraction": 0.008464079273327828
+        },
+        "publisher_wall": {
+          "period_ms": {
+            "count": 4844,
+            "mean": 73.17724886560694,
+            "p95": 87.94716075000001,
+            "max": 145.775304
+          },
+          "jitter_abs_ms": {
+            "count": 4844,
+            "mean": 7.558319660266993,
+            "p95": 21.892523583333332,
+            "max": 79.10863733333333
+          },
+          "misses": 41,
+          "intervals": 4844,
+          "miss_fraction": 0.008464079273327828
+        },
+        "recorded_sim": {
+          "period_ms": {
+            "count": 4844,
+            "mean": 66.66680429397192,
+            "p95": 71.0,
+            "max": 111.0
+          },
+          "jitter_abs_ms": {
+            "count": 4844,
+            "mean": 2.31833195706028,
+            "p95": 10.666666666666671,
+            "max": 44.33333333333333
+          },
+          "misses": 1,
+          "intervals": 4844,
+          "miss_fraction": 0.00020644095788604458
+        }
+      },
+      "goal_request_to_accept_wall_ms": {
+        "count": 6,
+        "mean": 2.4216755,
+        "p95": 5.2471517500000004,
+        "max": 5.440568
+      }
+    },
+    "r6_resources": {
+      "sample_count": 359,
+      "cpu_core_pct": {
+        "count": 359,
+        "mean": 117.52162041697234,
+        "p95": 124.75096851514776,
+        "max": 128.94595436666714
+      },
+      "ram_worker_rss_mib": {
+        "count": 359,
+        "mean": 1049.49609375,
+        "p95": 1049.49609375,
+        "max": 1049.49609375
+      },
+      "host_available_mib_min": 5828.640625,
+      "host_swap_used_mib_change": 9.57421875,
+      "all_load_workers_observed": true,
+      "stack": {
+        "cpu_core_pct": {
+          "count": 390,
+          "mean": 251.28778545059453,
+          "p95": 272.97737518510803,
+          "max": 289.4391688464669
+        },
+        "rss_mib": {
+          "count": 390,
+          "mean": 2809.7277443910257,
+          "p95": 2923.3927734375,
+          "max": 2923.53515625
+        }
+      }
+    },
+    "spawn_world": [
+      30.00274177281216,
+      8.739719432183378,
+      0.01,
+      0.0,
+      0.0,
+      3.1560845109704516
+    ],
+    "r6_load": {
+      "cpus": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "workers": 3,
+      "cpu_workers": 2,
+      "cpu_worker_duty": 0.75,
+      "ram_working_set_mib": 1024
+    },
+    "native_controller_rate_warnings": 0,
+    "recording_bytes": 61751894
+  },
+  {
+    "condition": "loaded",
+    "seed": 334,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_020321_157048_570377/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_020321_157048_570377",
+    "gate_result": "FAIL",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 329.465,
+    "distance_m": 60.18593669696192,
+    "min_clearance_m": 0.18218464333517836,
+    "wall_clearance_m": 0.18218464333517836,
+    "a10_clearance_m": 0.19728184301843046,
+    "endpoint_xy_m": 0.01412582386203211,
+    "endpoint_yaw_rad": 0.09948537654570963,
+    "rmse_xy_m": 0.07840570199311153,
+    "rmse_yaw_deg": 0.21283795333622785,
+    "rtf_mean": 0.9121686673083054,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.75687545351195,
+        "stamp_ns": 127459991101
+      },
+      {
+        "direction": "east",
+        "world_y": 8.743995564748932,
+        "stamp_ns": 251026137411
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.301991429923456,
+          "stamp_ns": 49821805279
+        },
+        {
+          "direction": "east",
+          "world_y": 9.29801206872649,
+          "stamp_ns": 328314306525
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.133408577914102,
+          "stamp_ns": 99406805032
+        },
+        {
+          "direction": "east",
+          "world_y": 8.155054421064879,
+          "stamp_ns": 279182920731
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.594057420875263,
+          "stamp_ns": 157798234249
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "navigation_gate": "PASS",
+    "r6_gates": {
+      "navigation": true,
+      "recording_complete": true,
+      "load_delivered": true,
+      "timing_coverage": true,
+      "callback_wall_deadline": false,
+      "recorded_sim_deadline": true
+    },
+    "r6_timing": {
+      "topics": {
+        "/batch/nav_cmd_vel": {
+          "samples": 4885,
+          "dds_source_to_callback_ms": {
+            "count": 4885,
+            "mean": 0.5120672362333675,
+            "p95": 1.2553818,
+            "max": 7.282007
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 0,
+            "mean": null,
+            "p95": null,
+            "max": null
+          }
+        },
+        "/scan": {
+          "samples": 1821,
+          "dds_source_to_callback_ms": {
+            "count": 1821,
+            "mean": 1.0537737957166393,
+            "p95": 2.308255,
+            "max": 6.24315
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 1821,
+            "mean": 4.250411861614498,
+            "p95": 9.0,
+            "max": 16.0
+          }
+        },
+        "/odom": {
+          "samples": 7513,
+          "dds_source_to_callback_ms": {
+            "count": 7513,
+            "mean": 0.7267789270597631,
+            "p95": 1.6074662000000002,
+            "max": 10.633291
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 7513,
+            "mean": 29.120191667775856,
+            "p95": 50.0,
+            "max": 64.0
+          }
+        }
+      },
+      "controller": {
+        "callback_wall": {
+          "period_ms": {
+            "count": 4879,
+            "mean": 73.11739609571633,
+            "p95": 87.8811085,
+            "max": 151.475888
+          },
+          "jitter_abs_ms": {
+            "count": 4879,
+            "mean": 7.601274506456237,
+            "p95": 22.37314823333333,
+            "max": 84.80922133333333
+          },
+          "misses": 58,
+          "intervals": 4879,
+          "miss_fraction": 0.011887681902029105
+        },
+        "publisher_wall": {
+          "period_ms": {
+            "count": 4879,
+            "mean": 73.11731115884403,
+            "p95": 87.9590202,
+            "max": 151.919018
+          },
+          "jitter_abs_ms": {
+            "count": 4879,
+            "mean": 7.583193141764019,
+            "p95": 22.401281233333336,
+            "max": 85.25235133333332
+          },
+          "misses": 60,
+          "intervals": 4879,
+          "miss_fraction": 0.012297601967616315
+        },
+        "recorded_sim": {
+          "period_ms": {
+            "count": 4879,
+            "mean": 66.66591514654642,
+            "p95": 70.0,
+            "max": 118.0
+          },
+          "jitter_abs_ms": {
+            "count": 4879,
+            "mean": 2.289745166359226,
+            "p95": 10.333333333333329,
+            "max": 52.66666666666667
+          },
+          "misses": 10,
+          "intervals": 4879,
+          "miss_fraction": 0.0020496003279360524
+        }
+      },
+      "goal_request_to_accept_wall_ms": {
+        "count": 6,
+        "mean": 2.7304861666666667,
+        "p95": 4.0395975,
+        "max": 4.12647
+      }
+    },
+    "r6_resources": {
+      "sample_count": 361,
+      "cpu_core_pct": {
+        "count": 361,
+        "mean": 118.51700974598637,
+        "p95": 124.92878347202569,
+        "max": 131.94909483054087
+      },
+      "ram_worker_rss_mib": {
+        "count": 361,
+        "mean": 1049.57421875,
+        "p95": 1049.57421875,
+        "max": 1049.57421875
+      },
+      "host_available_mib_min": 5830.98828125,
+      "host_swap_used_mib_change": 9.5703125,
+      "all_load_workers_observed": true,
+      "stack": {
+        "cpu_core_pct": {
+          "count": 389,
+          "mean": 252.44092021910325,
+          "p95": 273.35006936179497,
+          "max": 298.49443824047495
+        },
+        "rss_mib": {
+          "count": 389,
+          "mean": 2810.4939146850897,
+          "p95": 2921.51953125,
+          "max": 2921.86328125
+        }
+      }
+    },
+    "spawn_world": [
+      30.021239136996293,
+      8.753833073271336,
+      0.01,
+      0.0,
+      0.0,
+      3.1535139401835584
+    ],
+    "r6_load": {
+      "cpus": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "workers": 3,
+      "cpu_workers": 2,
+      "cpu_worker_duty": 0.75,
+      "ram_working_set_mib": 1024
+    },
+    "native_controller_rate_warnings": 0,
+    "recording_bytes": 62176195
+  },
+  {
+    "condition": "loaded",
+    "seed": 335,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_022227_069726_578126/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_022227_069726_578126",
+    "gate_result": "FAIL",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 333.934,
+    "distance_m": 60.89106490831346,
+    "min_clearance_m": 0.19102788917103009,
+    "wall_clearance_m": 0.19397482275480815,
+    "a10_clearance_m": 0.19102788917103009,
+    "endpoint_xy_m": 0.020500866674350735,
+    "endpoint_yaw_rad": 0.10168994724807433,
+    "rmse_xy_m": 0.07712470208780377,
+    "rmse_yaw_deg": 0.20424267148195416,
+    "rtf_mean": 0.9100255661812836,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.750452102993293,
+        "stamp_ns": 127534952942
+      },
+      {
+        "direction": "east",
+        "world_y": 8.742953825554581,
+        "stamp_ns": 255833895140
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.291831100395903,
+          "stamp_ns": 49903801787
+        },
+        {
+          "direction": "east",
+          "world_y": 9.30340958507167,
+          "stamp_ns": 333385064741
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.131454406638245,
+          "stamp_ns": 99487365330
+        },
+        {
+          "direction": "east",
+          "world_y": 8.158368448202735,
+          "stamp_ns": 283989792335
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.593990883969822,
+          "stamp_ns": 158102194734
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "navigation_gate": "PASS",
+    "r6_gates": {
+      "navigation": true,
+      "recording_complete": true,
+      "load_delivered": true,
+      "timing_coverage": true,
+      "callback_wall_deadline": false,
+      "recorded_sim_deadline": true
+    },
+    "r6_timing": {
+      "topics": {
+        "/batch/nav_cmd_vel": {
+          "samples": 4952,
+          "dds_source_to_callback_ms": {
+            "count": 4952,
+            "mean": 0.5007712883683361,
+            "p95": 1.21320785,
+            "max": 5.533746
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 0,
+            "mean": null,
+            "p95": null,
+            "max": null
+          }
+        },
+        "/scan": {
+          "samples": 1845,
+          "dds_source_to_callback_ms": {
+            "count": 1845,
+            "mean": 1.0419604146341463,
+            "p95": 2.299958,
+            "max": 5.025283
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 1845,
+            "mean": 3.638482384823848,
+            "p95": 7.0,
+            "max": 12.0
+          }
+        },
+        "/odom": {
+          "samples": 7338,
+          "dds_source_to_callback_ms": {
+            "count": 7338,
+            "mean": 0.685426063913873,
+            "p95": 1.5555114,
+            "max": 7.208518
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 7338,
+            "mean": 28.951076587626055,
+            "p95": 47.0,
+            "max": 57.0
+          }
+        }
+      },
+      "controller": {
+        "callback_wall": {
+          "period_ms": {
+            "count": 4946,
+            "mean": 73.28282199090174,
+            "p95": 89.86761,
+            "max": 144.254254
+          },
+          "jitter_abs_ms": {
+            "count": 4946,
+            "mean": 8.072785054117801,
+            "p95": 25.056186333333326,
+            "max": 77.58758733333333
+          },
+          "misses": 79,
+          "intervals": 4946,
+          "miss_fraction": 0.01597250303275374
+        },
+        "publisher_wall": {
+          "period_ms": {
+            "count": 4946,
+            "mean": 73.2835497167408,
+            "p95": 89.9543165,
+            "max": 143.349538
+          },
+          "jitter_abs_ms": {
+            "count": 4946,
+            "mean": 8.065627734937319,
+            "p95": 25.174926833333323,
+            "max": 76.68287133333332
+          },
+          "misses": 86,
+          "intervals": 4946,
+          "miss_fraction": 0.017387788111605337
+        },
+        "recorded_sim": {
+          "period_ms": {
+            "count": 4946,
+            "mean": 66.66255560048523,
+            "p95": 71.0,
+            "max": 109.0
+          },
+          "jitter_abs_ms": {
+            "count": 4946,
+            "mean": 2.6413937188300305,
+            "p95": 17.166666666666664,
+            "max": 42.33333333333333
+          },
+          "misses": 17,
+          "intervals": 4946,
+          "miss_fraction": 0.0034371209057824505
+        }
+      },
+      "goal_request_to_accept_wall_ms": {
+        "count": 6,
+        "mean": 2.7179638333333336,
+        "p95": 5.29387125,
+        "max": 5.951393
+      }
+    },
+    "r6_resources": {
+      "sample_count": 367,
+      "cpu_core_pct": {
+        "count": 367,
+        "mean": 118.90757600392683,
+        "p95": 124.95684823901975,
+        "max": 129.95338377023535
+      },
+      "ram_worker_rss_mib": {
+        "count": 367,
+        "mean": 1049.44140625,
+        "p95": 1049.44140625,
+        "max": 1049.44140625
+      },
+      "host_available_mib_min": 6287.5625,
+      "host_swap_used_mib_change": -0.1796875,
+      "all_load_workers_observed": true,
+      "stack": {
+        "cpu_core_pct": {
+          "count": 395,
+          "mean": 251.49316366211644,
+          "p95": 273.5499499559569,
+          "max": 285.2564261034104
+        },
+        "rss_mib": {
+          "count": 395,
+          "mean": 2808.6993769778483,
+          "p95": 2923.1875,
+          "max": 2923.30859375
+        }
+      }
+    },
+    "spawn_world": [
+      29.982227502391105,
+      8.769004550587075,
+      0.01,
+      0.0,
+      0.0,
+      3.142646535847536
+    ],
+    "r6_load": {
+      "cpus": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "workers": 3,
+      "cpu_workers": 2,
+      "cpu_worker_duty": 0.75,
+      "ram_working_set_mib": 1024
+    },
+    "native_controller_rate_warnings": 0,
+    "recording_bytes": 62396555
+  },
+  {
+    "condition": "loaded",
+    "seed": 336,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_022227_081472_578127/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_022227_081472_578127",
+    "gate_result": "FAIL",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 328.125,
+    "distance_m": 60.03602219596487,
+    "min_clearance_m": 0.1795617331513979,
+    "wall_clearance_m": 0.1795617331513979,
+    "a10_clearance_m": 0.19957712712147252,
+    "endpoint_xy_m": 0.004336917521407566,
+    "endpoint_yaw_rad": 0.08311031139164103,
+    "rmse_xy_m": 0.0760860342389722,
+    "rmse_yaw_deg": 0.2090466243216087,
+    "rtf_mean": 0.9090324136084903,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.764754855243,
+        "stamp_ns": 124977221183
+      },
+      {
+        "direction": "east",
+        "world_y": 8.741519081081869,
+        "stamp_ns": 247755562577
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.29654429820396,
+          "stamp_ns": 47354242440
+        },
+        {
+          "direction": "east",
+          "world_y": 9.306644815584198,
+          "stamp_ns": 325354348718
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.136960692825724,
+          "stamp_ns": 96904566224
+        },
+        {
+          "direction": "east",
+          "world_y": 8.15557986443425,
+          "stamp_ns": 275915194079
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.595588219082039,
+          "stamp_ns": 155378052813
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "navigation_gate": "PASS",
+    "r6_gates": {
+      "navigation": true,
+      "recording_complete": true,
+      "load_delivered": true,
+      "timing_coverage": true,
+      "callback_wall_deadline": false,
+      "recorded_sim_deadline": true
+    },
+    "r6_timing": {
+      "topics": {
+        "/batch/nav_cmd_vel": {
+          "samples": 4864,
+          "dds_source_to_callback_ms": {
+            "count": 4864,
+            "mean": 0.5111553774671053,
+            "p95": 1.2313505,
+            "max": 6.612012
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 0,
+            "mean": null,
+            "p95": null,
+            "max": null
+          }
+        },
+        "/scan": {
+          "samples": 1813,
+          "dds_source_to_callback_ms": {
+            "count": 1813,
+            "mean": 1.0597809586321014,
+            "p95": 2.350193,
+            "max": 6.790608
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 1813,
+            "mean": 3.9498069498069497,
+            "p95": 8.0,
+            "max": 16.0
+          }
+        },
+        "/odom": {
+          "samples": 7435,
+          "dds_source_to_callback_ms": {
+            "count": 7435,
+            "mean": 0.7288743943510424,
+            "p95": 1.6679856000000002,
+            "max": 13.005623
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 7435,
+            "mean": 29.053261600537997,
+            "p95": 47.0,
+            "max": 59.0
+          }
+        }
+      },
+      "controller": {
+        "callback_wall": {
+          "period_ms": {
+            "count": 4858,
+            "mean": 73.3666018787567,
+            "p95": 90.79416504999999,
+            "max": 152.130198
+          },
+          "jitter_abs_ms": {
+            "count": 4858,
+            "mean": 8.512811581652253,
+            "p95": 27.23430568333333,
+            "max": 85.46353133333334
+          },
+          "misses": 114,
+          "intervals": 4858,
+          "miss_fraction": 0.023466447097571015
+        },
+        "publisher_wall": {
+          "period_ms": {
+            "count": 4858,
+            "mean": 73.36691632729519,
+            "p95": 90.89721379999999,
+            "max": 151.390622
+          },
+          "jitter_abs_ms": {
+            "count": 4858,
+            "mean": 8.496331173734044,
+            "p95": 27.15012968333333,
+            "max": 84.72395533333334
+          },
+          "misses": 114,
+          "intervals": 4858,
+          "miss_fraction": 0.023466447097571015
+        },
+        "recorded_sim": {
+          "period_ms": {
+            "count": 4857,
+            "mean": 66.67799052913321,
+            "p95": 74.0,
+            "max": 132.0
+          },
+          "jitter_abs_ms": {
+            "count": 4857,
+            "mean": 3.022098689177132,
+            "p95": 19.33333333333333,
+            "max": 65.33333333333333
+          },
+          "misses": 40,
+          "intervals": 4857,
+          "miss_fraction": 0.008235536339304097
+        }
+      },
+      "goal_request_to_accept_wall_ms": {
+        "count": 6,
+        "mean": 2.8117475,
+        "p95": 3.911808,
+        "max": 4.088725
+      }
+    },
+    "r6_resources": {
+      "sample_count": 360,
+      "cpu_core_pct": {
+        "count": 360,
+        "mean": 118.68954550027179,
+        "p95": 124.00282547438572,
+        "max": 126.88320261673542
+      },
+      "ram_worker_rss_mib": {
+        "count": 360,
+        "mean": 1049.35546875,
+        "p95": 1049.35546875,
+        "max": 1049.35546875
+      },
+      "host_available_mib_min": 6287.5625,
+      "host_swap_used_mib_change": -0.1796875,
+      "all_load_workers_observed": true,
+      "stack": {
+        "cpu_core_pct": {
+          "count": 387,
+          "mean": 251.6193397286662,
+          "p95": 272.0313848244962,
+          "max": 294.4322446551781
+        },
+        "rss_mib": {
+          "count": 387,
+          "mean": 2812.8079275678297,
+          "p95": 2925.53515625,
+          "max": 2925.671875
+        }
+      }
+    },
+    "spawn_world": [
+      29.975316314315357,
+      8.767499276901324,
+      0.01,
+      0.0,
+      0.0,
+      3.154040096790776
+    ],
+    "r6_load": {
+      "cpus": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "workers": 3,
+      "cpu_workers": 2,
+      "cpu_worker_duty": 0.75,
+      "ram_working_set_mib": 1024
+    },
+    "native_controller_rate_warnings": 1,
+    "recording_bytes": 61981095
+  },
+  {
+    "condition": "loaded",
+    "seed": 337,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_022913_479675_580682/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_022913_479675_580682",
+    "gate_result": "FAIL",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 327.032,
+    "distance_m": 59.98610385309807,
+    "min_clearance_m": 0.18674111238396363,
+    "wall_clearance_m": 0.18674111238396363,
+    "a10_clearance_m": 0.19608655141342587,
+    "endpoint_xy_m": 0.01457973237402976,
+    "endpoint_yaw_rad": 0.10097157909273545,
+    "rmse_xy_m": 0.07605756238911948,
+    "rmse_yaw_deg": 0.20361495262932583,
+    "rtf_mean": 0.8997876376250168,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.75677862920303,
+        "stamp_ns": 124474458067
+      },
+      {
+        "direction": "east",
+        "world_y": 8.742278616302563,
+        "stamp_ns": 246548717493
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.296966054395314,
+          "stamp_ns": 46851358052
+        },
+        {
+          "direction": "east",
+          "world_y": 9.301082842878108,
+          "stamp_ns": 323888499861
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.117922230648627,
+          "stamp_ns": 96435440101
+        },
+        {
+          "direction": "east",
+          "world_y": 8.15462882070184,
+          "stamp_ns": 274714173745
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.592475092452143,
+          "stamp_ns": 154864461632
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "navigation_gate": "PASS",
+    "r6_gates": {
+      "navigation": true,
+      "recording_complete": true,
+      "load_delivered": true,
+      "timing_coverage": true,
+      "callback_wall_deadline": false,
+      "recorded_sim_deadline": true
+    },
+    "r6_timing": {
+      "topics": {
+        "/batch/nav_cmd_vel": {
+          "samples": 4848,
+          "dds_source_to_callback_ms": {
+            "count": 4848,
+            "mean": 0.5357624773102311,
+            "p95": 1.33482055,
+            "max": 12.122701
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 0,
+            "mean": null,
+            "p95": null,
+            "max": null
+          }
+        },
+        "/scan": {
+          "samples": 1807,
+          "dds_source_to_callback_ms": {
+            "count": 1807,
+            "mean": 1.0424753923630325,
+            "p95": 2.3327972999999997,
+            "max": 8.212561
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 1807,
+            "mean": 4.087437742114001,
+            "p95": 9.0,
+            "max": 21.0
+          }
+        },
+        "/odom": {
+          "samples": 7675,
+          "dds_source_to_callback_ms": {
+            "count": 7675,
+            "mean": 0.7070985124429967,
+            "p95": 1.5713133,
+            "max": 11.95539
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 7675,
+            "mean": 29.263843648208468,
+            "p95": 49.0,
+            "max": 62.0
+          }
+        }
+      },
+      "controller": {
+        "callback_wall": {
+          "period_ms": {
+            "count": 4842,
+            "mean": 74.12478079120199,
+            "p95": 92.8574008,
+            "max": 157.690869
+          },
+          "jitter_abs_ms": {
+            "count": 4842,
+            "mean": 9.064393653104773,
+            "p95": 27.64098498333333,
+            "max": 91.02420233333332
+          },
+          "misses": 122,
+          "intervals": 4842,
+          "miss_fraction": 0.025196199917389507
+        },
+        "publisher_wall": {
+          "period_ms": {
+            "count": 4842,
+            "mean": 74.1247998913672,
+            "p95": 92.84955195,
+            "max": 158.414067
+          },
+          "jitter_abs_ms": {
+            "count": 4842,
+            "mean": 9.04894910753132,
+            "p95": 27.746896583333324,
+            "max": 91.74740033333332
+          },
+          "misses": 126,
+          "intervals": 4842,
+          "miss_fraction": 0.026022304832713755
+        },
+        "recorded_sim": {
+          "period_ms": {
+            "count": 4842,
+            "mean": 66.66480793060718,
+            "p95": 71.0,
+            "max": 126.0
+          },
+          "jitter_abs_ms": {
+            "count": 4842,
+            "mean": 2.8864794162191925,
+            "p95": 18.33333333333333,
+            "max": 60.66666666666667
+          },
+          "misses": 34,
+          "intervals": 4842,
+          "miss_fraction": 0.007021891780256092
+        }
+      },
+      "goal_request_to_accept_wall_ms": {
+        "count": 6,
+        "mean": 2.6413766666666665,
+        "p95": 3.0459699999999996,
+        "max": 3.04836
+      }
+    },
+    "r6_resources": {
+      "sample_count": 363,
+      "cpu_core_pct": {
+        "count": 363,
+        "mean": 117.43692383430728,
+        "p95": 123.93417264271017,
+        "max": 128.9484609774123
+      },
+      "ram_worker_rss_mib": {
+        "count": 363,
+        "mean": 1049.4765625,
+        "p95": 1049.4765625,
+        "max": 1049.4765625
+      },
+      "host_available_mib_min": 6501.89453125,
+      "host_swap_used_mib_change": -0.01171875,
+      "all_load_workers_observed": true,
+      "stack": {
+        "cpu_core_pct": {
+          "count": 389,
+          "mean": 251.69361508070438,
+          "p95": 276.16190912290637,
+          "max": 287.9085622280194
+        },
+        "rss_mib": {
+          "count": 389,
+          "mean": 2810.6974212724936,
+          "p95": 2920.6796875,
+          "max": 2920.875
+        }
+      }
+    },
+    "spawn_world": [
+      29.985092954896345,
+      8.773736900883774,
+      0.01,
+      0.0,
+      0.0,
+      3.1374003608413896
+    ],
+    "r6_load": {
+      "cpus": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "workers": 3,
+      "cpu_workers": 2,
+      "cpu_worker_duty": 0.75,
+      "ram_working_set_mib": 1024
+    },
+    "native_controller_rate_warnings": 0,
+    "recording_bytes": 62984584
+  },
+  {
+    "condition": "loaded",
+    "seed": 338,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_022913_478087_580683/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_022913_478087_580683",
+    "gate_result": "FAIL",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 328.307,
+    "distance_m": 59.9837818275878,
+    "min_clearance_m": 0.1856859140587392,
+    "wall_clearance_m": 0.1856859140587392,
+    "a10_clearance_m": 0.1962786451067413,
+    "endpoint_xy_m": 0.010823116138252733,
+    "endpoint_yaw_rad": 0.09862601561787855,
+    "rmse_xy_m": 0.0765290819556987,
+    "rmse_yaw_deg": 0.20591563572297553,
+    "rtf_mean": 0.9041710033815494,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.76232760656154,
+        "stamp_ns": 124369756876
+      },
+      {
+        "direction": "east",
+        "world_y": 8.740908949541886,
+        "stamp_ns": 247169470386
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.29974318634327,
+          "stamp_ns": 46849323872
+        },
+        {
+          "direction": "east",
+          "world_y": 9.302477920861602,
+          "stamp_ns": 324779144526
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.163116465500618,
+          "stamp_ns": 96322464197
+        },
+        {
+          "direction": "east",
+          "world_y": 8.16077144490007,
+          "stamp_ns": 275323807597
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.59464811455721,
+          "stamp_ns": 154780776256
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "navigation_gate": "PASS",
+    "r6_gates": {
+      "navigation": true,
+      "recording_complete": true,
+      "load_delivered": true,
+      "timing_coverage": true,
+      "callback_wall_deadline": false,
+      "recorded_sim_deadline": false
+    },
+    "r6_timing": {
+      "topics": {
+        "/batch/nav_cmd_vel": {
+          "samples": 4867,
+          "dds_source_to_callback_ms": {
+            "count": 4867,
+            "mean": 0.5156973753852476,
+            "p95": 1.2584136,
+            "max": 4.826838
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 0,
+            "mean": null,
+            "p95": null,
+            "max": null
+          }
+        },
+        "/scan": {
+          "samples": 1814,
+          "dds_source_to_callback_ms": {
+            "count": 1814,
+            "mean": 1.109033967475193,
+            "p95": 2.411701,
+            "max": 6.184738
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 1814,
+            "mean": 4.38864388092613,
+            "p95": 9.0,
+            "max": 16.0
+          }
+        },
+        "/odom": {
+          "samples": 7638,
+          "dds_source_to_callback_ms": {
+            "count": 7638,
+            "mean": 0.713154982717989,
+            "p95": 1.62797,
+            "max": 7.15212
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 7638,
+            "mean": 29.287117046347213,
+            "p95": 49.0,
+            "max": 65.0
+          }
+        }
+      },
+      "controller": {
+        "callback_wall": {
+          "period_ms": {
+            "count": 4861,
+            "mean": 73.76791070355894,
+            "p95": 97.08168000000002,
+            "max": 150.676897
+          },
+          "jitter_abs_ms": {
+            "count": 4861,
+            "mean": 9.741198526229168,
+            "p95": 33.388446333333334,
+            "max": 84.01023033333333
+          },
+          "misses": 198,
+          "intervals": 4861,
+          "miss_fraction": 0.040732359596790786
+        },
+        "publisher_wall": {
+          "period_ms": {
+            "count": 4861,
+            "mean": 73.76863363135158,
+            "p95": 97.079036,
+            "max": 150.610019
+          },
+          "jitter_abs_ms": {
+            "count": 4861,
+            "mean": 9.723058228896656,
+            "p95": 33.59399433333333,
+            "max": 83.94335233333332
+          },
+          "misses": 203,
+          "intervals": 4861,
+          "miss_fraction": 0.041760954536103685
+        },
+        "recorded_sim": {
+          "period_ms": {
+            "count": 4861,
+            "mean": 66.6663238016869,
+            "p95": 79.0,
+            "max": 126.0
+          },
+          "jitter_abs_ms": {
+            "count": 4861,
+            "mean": 3.969622162792292,
+            "p95": 28.33333333333333,
+            "max": 59.66666666666667
+          },
+          "misses": 50,
+          "intervals": 4861,
+          "miss_fraction": 0.010285949393128985
+        }
+      },
+      "goal_request_to_accept_wall_ms": {
+        "count": 6,
+        "mean": 2.7317815000000003,
+        "p95": 3.77900775,
+        "max": 3.919765
+      }
+    },
+    "r6_resources": {
+      "sample_count": 363,
+      "cpu_core_pct": {
+        "count": 363,
+        "mean": 118.24153513647596,
+        "p95": 123.95138264683816,
+        "max": 130.89895530025294
+      },
+      "ram_worker_rss_mib": {
+        "count": 363,
+        "mean": 1049.68359375,
+        "p95": 1049.68359375,
+        "max": 1049.68359375
+      },
+      "host_available_mib_min": 6500.80859375,
+      "host_swap_used_mib_change": -0.01171875,
+      "all_load_workers_observed": true,
+      "stack": {
+        "cpu_core_pct": {
+          "count": 389,
+          "mean": 252.97491021848103,
+          "p95": 276.1526700337047,
+          "max": 286.25102530318856
+        },
+        "rss_mib": {
+          "count": 389,
+          "mean": 2807.8521750482005,
+          "p95": 2924.54921875,
+          "max": 2924.66796875
+        }
+      }
+    },
+    "spawn_world": [
+      29.980476724882504,
+      8.734636135791906,
+      0.01,
+      0.0,
+      0.0,
+      3.141475409808053
+    ],
+    "r6_load": {
+      "cpus": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "workers": 3,
+      "cpu_workers": 2,
+      "cpu_worker_duty": 0.75,
+      "ram_working_set_mib": 1024
+    },
+    "native_controller_rate_warnings": 0,
+    "recording_bytes": 63150988
+  },
+  {
+    "condition": "loaded",
+    "seed": 339,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_024838_501139_587769/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_024838_501139_587769",
+    "gate_result": "FAIL",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 328.588,
+    "distance_m": 60.0912636048351,
+    "min_clearance_m": 0.1978448777920067,
+    "wall_clearance_m": 0.1978448777920067,
+    "a10_clearance_m": 0.20102811741889345,
+    "endpoint_xy_m": 0.011008507816528686,
+    "endpoint_yaw_rad": 0.10472929216369113,
+    "rmse_xy_m": 0.07709552905459541,
+    "rmse_yaw_deg": 0.203921254910711,
+    "rtf_mean": 0.909489638328633,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.750479922151678,
+        "stamp_ns": 124017769677
+      },
+      {
+        "direction": "east",
+        "world_y": 8.741690568186284,
+        "stamp_ns": 247420713957
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.295951394811116,
+          "stamp_ns": 46449795792
+        },
+        {
+          "direction": "east",
+          "world_y": 9.301509333689113,
+          "stamp_ns": 324764510905
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.146764825781698,
+          "stamp_ns": 95984854887
+        },
+        {
+          "direction": "east",
+          "world_y": 8.143138378131631,
+          "stamp_ns": 275594976148
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.591633605621012,
+          "stamp_ns": 154473079245
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "navigation_gate": "PASS",
+    "r6_gates": {
+      "navigation": true,
+      "recording_complete": true,
+      "load_delivered": true,
+      "timing_coverage": true,
+      "callback_wall_deadline": false,
+      "recorded_sim_deadline": true
+    },
+    "r6_timing": {
+      "topics": {
+        "/batch/nav_cmd_vel": {
+          "samples": 4872,
+          "dds_source_to_callback_ms": {
+            "count": 4872,
+            "mean": 0.4910709330870279,
+            "p95": 1.18883615,
+            "max": 5.288934
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 0,
+            "mean": null,
+            "p95": null,
+            "max": null
+          }
+        },
+        "/scan": {
+          "samples": 1816,
+          "dds_source_to_callback_ms": {
+            "count": 1816,
+            "mean": 1.0467500005506607,
+            "p95": 2.2602595,
+            "max": 5.554322
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 1816,
+            "mean": 4.05011013215859,
+            "p95": 8.25,
+            "max": 15.0
+          }
+        },
+        "/odom": {
+          "samples": 7508,
+          "dds_source_to_callback_ms": {
+            "count": 7508,
+            "mean": 0.7158224597762387,
+            "p95": 1.6421464500000003,
+            "max": 10.147096
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 7508,
+            "mean": 28.94925412892914,
+            "p95": 49.0,
+            "max": 63.0
+          }
+        }
+      },
+      "controller": {
+        "callback_wall": {
+          "period_ms": {
+            "count": 4866,
+            "mean": 73.32367892601727,
+            "p95": 89.0708585,
+            "max": 147.798232
+          },
+          "jitter_abs_ms": {
+            "count": 4866,
+            "mean": 7.7847791242635935,
+            "p95": 24.848951333333336,
+            "max": 81.13156533333334
+          },
+          "misses": 95,
+          "intervals": 4866,
+          "miss_fraction": 0.01952322235922729
+        },
+        "publisher_wall": {
+          "period_ms": {
+            "count": 4866,
+            "mean": 73.32436831134402,
+            "p95": 88.8718675,
+            "max": 147.275969
+          },
+          "jitter_abs_ms": {
+            "count": 4866,
+            "mean": 7.775252317646249,
+            "p95": 25.01356716666666,
+            "max": 80.60930233333333
+          },
+          "misses": 95,
+          "intervals": 4866,
+          "miss_fraction": 0.01952322235922729
+        },
+        "recorded_sim": {
+          "period_ms": {
+            "count": 4866,
+            "mean": 66.66605014385533,
+            "p95": 69.0,
+            "max": 118.0
+          },
+          "jitter_abs_ms": {
+            "count": 4866,
+            "mean": 2.1932456500890525,
+            "p95": 8.166666666666664,
+            "max": 51.33333333333333
+          },
+          "misses": 27,
+          "intervals": 4866,
+          "miss_fraction": 0.005548705302096177
+        }
+      },
+      "goal_request_to_accept_wall_ms": {
+        "count": 6,
+        "mean": 2.6784065,
+        "p95": 3.94555725,
+        "max": 4.001969
+      }
+    },
+    "r6_resources": {
+      "sample_count": 361,
+      "cpu_core_pct": {
+        "count": 361,
+        "mean": 118.67083808349405,
+        "p95": 123.95802719115856,
+        "max": 128.83822582654352
+      },
+      "ram_worker_rss_mib": {
+        "count": 361,
+        "mean": 1049.35546875,
+        "p95": 1049.35546875,
+        "max": 1049.35546875
+      },
+      "host_available_mib_min": 6434.68359375,
+      "host_swap_used_mib_change": -0.03125,
+      "all_load_workers_observed": true,
+      "stack": {
+        "cpu_core_pct": {
+          "count": 387,
+          "mean": 250.80681729951158,
+          "p95": 272.78038991923967,
+          "max": 283.575310972032
+        },
+        "rss_mib": {
+          "count": 387,
+          "mean": 2812.433785529716,
+          "p95": 2920.77890625,
+          "max": 2920.97265625
+        }
+      }
+    },
+    "spawn_world": [
+      29.98206185319771,
+      8.783519898337262,
+      0.01,
+      0.0,
+      0.0,
+      3.1458063916869627
+    ],
+    "r6_load": {
+      "cpus": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "workers": 3,
+      "cpu_workers": 2,
+      "cpu_worker_duty": 0.75,
+      "ram_working_set_mib": 1024
+    },
+    "native_controller_rate_warnings": 0,
+    "recording_bytes": 61687916
+  },
+  {
+    "condition": "loaded",
+    "seed": 340,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_024838_509380_587768/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_024838_509380_587768",
+    "gate_result": "FAIL",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 327.108,
+    "distance_m": 59.95128456318847,
+    "min_clearance_m": 0.17916627837916255,
+    "wall_clearance_m": 0.17916627837916255,
+    "a10_clearance_m": 0.20010536881785596,
+    "endpoint_xy_m": 0.021917958653649868,
+    "endpoint_yaw_rad": 0.10342811792707685,
+    "rmse_xy_m": 0.07732798827371114,
+    "rmse_yaw_deg": 0.21241259882856875,
+    "rtf_mean": 0.9109688231911731,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.757322154917889,
+        "stamp_ns": 124466515375
+      },
+      {
+        "direction": "east",
+        "world_y": 8.740616442246658,
+        "stamp_ns": 246153900144
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.297418279150262,
+          "stamp_ns": 46861007430
+        },
+        {
+          "direction": "east",
+          "world_y": 9.29660594481559,
+          "stamp_ns": 323488633200
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.141333278036226,
+          "stamp_ns": 96407976914
+        },
+        {
+          "direction": "east",
+          "world_y": 8.158381695721902,
+          "stamp_ns": 274302140651
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.5916730871666065,
+          "stamp_ns": 154819952290
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "navigation_gate": "PASS",
+    "r6_gates": {
+      "navigation": true,
+      "recording_complete": true,
+      "load_delivered": true,
+      "timing_coverage": true,
+      "callback_wall_deadline": false,
+      "recorded_sim_deadline": false
+    },
+    "r6_timing": {
+      "topics": {
+        "/batch/nav_cmd_vel": {
+          "samples": 4851,
+          "dds_source_to_callback_ms": {
+            "count": 4851,
+            "mean": 0.5221959682539683,
+            "p95": 1.3051425,
+            "max": 6.197722
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 0,
+            "mean": null,
+            "p95": null,
+            "max": null
+          }
+        },
+        "/scan": {
+          "samples": 1807,
+          "dds_source_to_callback_ms": {
+            "count": 1807,
+            "mean": 1.068590743220808,
+            "p95": 2.3169578,
+            "max": 5.748174
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 1807,
+            "mean": 4.339789706696181,
+            "p95": 9.0,
+            "max": 14.0
+          }
+        },
+        "/odom": {
+          "samples": 7483,
+          "dds_source_to_callback_ms": {
+            "count": 7483,
+            "mean": 0.7328214121341707,
+            "p95": 1.639256,
+            "max": 14.818602
+          },
+          "sensor_header_age_sim_ms": {
+            "count": 7483,
+            "mean": 28.94801550180409,
+            "p95": 47.0,
+            "max": 65.0
+          }
+        }
+      },
+      "controller": {
+        "callback_wall": {
+          "period_ms": {
+            "count": 4845,
+            "mean": 73.18684919855521,
+            "p95": 90.76929999999999,
+            "max": 152.428384
+          },
+          "jitter_abs_ms": {
+            "count": 4845,
+            "mean": 8.57370959456484,
+            "p95": 29.4580028,
+            "max": 85.76171733333332
+          },
+          "misses": 134,
+          "intervals": 4845,
+          "miss_fraction": 0.027657378740970073
+        },
+        "publisher_wall": {
+          "period_ms": {
+            "count": 4845,
+            "mean": 73.18719212342621,
+            "p95": 90.8312136,
+            "max": 151.831144
+          },
+          "jitter_abs_ms": {
+            "count": 4845,
+            "mean": 8.558201419057443,
+            "p95": 29.232810333333333,
+            "max": 85.16447733333332
+          },
+          "misses": 135,
+          "intervals": 4845,
+          "miss_fraction": 0.02786377708978328
+        },
+        "recorded_sim": {
+          "period_ms": {
+            "count": 4845,
+            "mean": 66.66542827657379,
+            "p95": 70.0,
+            "max": 119.0
+          },
+          "jitter_abs_ms": {
+            "count": 4845,
+            "mean": 3.261231510147918,
+            "p95": 20.33333333333333,
+            "max": 53.66666666666667
+          },
+          "misses": 66,
+          "intervals": 4845,
+          "miss_fraction": 0.013622291021671827
+        }
+      },
+      "goal_request_to_accept_wall_ms": {
+        "count": 6,
+        "mean": 2.5817425,
+        "p95": 5.79920525,
+        "max": 6.836747
+      }
+    },
+    "r6_resources": {
+      "sample_count": 359,
+      "cpu_core_pct": {
+        "count": 359,
+        "mean": 119.49141870865867,
+        "p95": 124.94615209315596,
+        "max": 129.89911021840553
+      },
+      "ram_worker_rss_mib": {
+        "count": 359,
+        "mean": 1049.37109375,
+        "p95": 1049.37109375,
+        "max": 1049.37109375
+      },
+      "host_available_mib_min": 6434.68359375,
+      "host_swap_used_mib_change": -0.03125,
+      "all_load_workers_observed": true,
+      "stack": {
+        "cpu_core_pct": {
+          "count": 385,
+          "mean": 250.4753053846415,
+          "p95": 273.5307269011112,
+          "max": 282.41625421062594
+        },
+        "rss_mib": {
+          "count": 385,
+          "mean": 2808.4650466720777,
+          "p95": 2922.78828125,
+          "max": 2923.20703125
+        }
+      }
+    },
+    "spawn_world": [
+      29.994999832129135,
+      8.721643334099383,
+      0.01,
+      0.0,
+      0.0,
+      3.142436893821275
+    ],
+    "r6_load": {
+      "cpus": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "workers": 3,
+      "cpu_workers": 2,
+      "cpu_worker_duty": 0.75,
+      "ram_working_set_mib": 1024
+    },
+    "native_controller_rate_warnings": 0,
+    "recording_bytes": 61572897
+  }
+]

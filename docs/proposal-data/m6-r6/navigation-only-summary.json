@@ -1,0 +1,17 @@
+{
+  "conditions": {
+    "baseline": {
+      "planned": 10,
+      "valid": 10,
+      "pass": 10,
+      "gate_pass": true
+    },
+    "loaded": {
+      "planned": 10,
+      "valid": 10,
+      "pass": 10,
+      "gate_pass": true
+    }
+  },
+  "pairs": 0
+}

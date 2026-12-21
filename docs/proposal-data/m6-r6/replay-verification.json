@@ -1,0 +1,93 @@
+{
+  "timestamp_utc": "2026-12-21T02:55:35.191373+00:00",
+  "recordings_audited": [
+    "baseline-331",
+    "baseline-332",
+    "baseline-333",
+    "baseline-334",
+    "baseline-335",
+    "baseline-336",
+    "baseline-337",
+    "baseline-338",
+    "baseline-339",
+    "baseline-340",
+    "loaded-331",
+    "loaded-332",
+    "loaded-333",
+    "loaded-334",
+    "loaded-335",
+    "loaded-336",
+    "loaded-337",
+    "loaded-338",
+    "loaded-339",
+    "loaded-340"
+  ],
+  "replays": [
+    {
+      "alias": "R6-baseline-331",
+      "terminal": {
+        "event": "terminal",
+        "name": "W8",
+        "target": [
+          5.623754692542311,
+          -0.2631219453187657,
+          -0.005
+        ],
+        "stamp_ns": 336564000000,
+        "nav_status": 4,
+        "error_code": 0,
+        "error_msg": "",
+        "wall_ns": 1797818173170594071,
+        "monotonic_ns": 85077126709346
+      },
+      "gazebo_pose_error_m": 2.267795472070191e-05,
+      "rviz_map_loaded": true,
+      "dashboard_terminal_and_route_displayed": true,
+      "snapshots": 205
+    },
+    {
+      "alias": "R6-loaded-331",
+      "terminal": {
+        "event": "terminal",
+        "name": "W8",
+        "target": [
+          5.623754692542311,
+          -0.2631219453187657,
+          -0.005
+        ],
+        "stamp_ns": 343090000000,
+        "nav_status": 4,
+        "error_code": 0,
+        "error_msg": "",
+        "wall_ns": 1797818580534027649,
+        "monotonic_ns": 85484490143171
+      },
+      "gazebo_pose_error_m": 1.9371744016501418e-05,
+      "rviz_map_loaded": true,
+      "dashboard_terminal_and_route_displayed": true,
+      "snapshots": 207
+    },
+    {
+      "alias": "R6-baseline-334",
+      "terminal": {
+        "event": "terminal",
+        "name": "W8",
+        "target": [
+          5.623754692542311,
+          -0.2631219453187657,
+          -0.005
+        ],
+        "stamp_ns": 343270000000,
+        "nav_status": 4,
+        "error_code": 0,
+        "error_msg": "",
+        "wall_ns": 1797819353377202048,
+        "monotonic_ns": 86257333317456
+      },
+      "gazebo_pose_error_m": 4.538640651084989e-05,
+      "rviz_map_loaded": true,
+      "dashboard_terminal_and_route_displayed": true,
+      "snapshots": 205
+    }
+  ]
+}

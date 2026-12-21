@@ -828,7 +828,22 @@
       element('nav-monitor-native-fault').textContent = result ?
         'Nav2 ' + result.error_code + ' · ' + result.error_msg : 'Menunggu hasil action Nav2.';
     }
-    const route = data.milestone === 'M6-R1-R9';
+    const robustness = data.milestone === 'M6-R5';
+    const compute = data.milestone === 'M6-R6';
+    const route = data.milestone === 'M6-R1-R9' || robustness || compute;
+    if (compute) {
+      element('nav-monitor-fault').textContent = data.scenario === 'loaded'
+        ? 'R6 · Beban CPU dan RAM' : 'R6 · Baseline Dijkstra';
+    }
+    if (robustness) {
+      const noise = data.sensor_noise;
+      const offset = data.spawn_offset;
+      const spawn = offset ? ' · offset ' + number(offset[0], 2) + ' m, ' +
+        number(offset[1], 2) + ' m, ' + number(offset[2] * 180 / Math.PI, 1) + '°' : '';
+      element('nav-monitor-fault').textContent = 'R5 · ' + data.scenario + spawn +
+        (noise ? ' · σ LiDAR ' + number(noise.lidar_range_stddev_m, 3) +
+          ' m · σ gyro ' + number(noise.gyro_stddev_rad_s, 3) + ' rad/s' : '');
+    }
     const endurance = data.milestone === 'M6-R2-R4';
     element('nav-monitor-route').hidden = !(route || endurance);
     if (route || endurance) {
@@ -864,7 +879,21 @@
         return item;
       }));
     }
-    if (metrics && endurance) {
+    if (metrics && compute) {
+      const timing = metrics.r6_timing;
+      const resources = metrics.r6_resources;
+      element('nav-monitor-trial-metrics').textContent = [
+        'Gate arsip ' + metrics.gate_result,
+        'navigasi ' + metrics.navigation_gate,
+        'latensi controller p95 ' + number(timing.topics['/batch/nav_cmd_vel'].dds_source_to_callback_ms.p95, 2) + ' ms',
+        'jitter wall p95 ' + number(timing.controller.callback_wall.jitter_abs_ms.p95, 2) + ' ms',
+        'miss wall ' + number(100 * timing.controller.callback_wall.miss_fraction, 2) + '%',
+        'miss sim ' + number(100 * timing.controller.recorded_sim.miss_fraction, 2) + '%',
+        'CPU beban ' + number(resources.cpu_core_pct.mean / 100, 2) + ' core',
+        'RAM beban ' + number(resources.ram_worker_rss_mib.mean, 0) + ' MiB',
+        'RTF ' + number(metrics.rtf_mean, 3),
+      ].join(' · ');
+    } else if (metrics && endurance) {
       const resource = metrics.resource;
       const missPct = metrics.controller_intervals ?
         100 * metrics.deadline_misses / metrics.controller_intervals : null;

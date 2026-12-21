@@ -13,11 +13,21 @@ Diperbarui 21 Desember 2026. [Laporan sprint dan panduan replay](ky123-sprint-pr
 | M4 · Obstacle avoidance | Lulus operasional | A8 replan memutari obstacle, galat akhir 1,0 cm dan 0,107 rad dengan clearance 17,0 cm. A9 abort sesuai skenario jalur tertutup. [Grafik A8](assets/ky123-m1-m6/a8-replan-axle.png) |
 | M5-lite · Scan dropout | Lulus operasional | Baseline 60 s tanpa warning/critical. D1–D3 berhenti dan tidak lanjut otomatis setelah scan pulih. [Timeline](assets/ky123-m1-m6/m5-scan-dropout.png) · [CSV](assets/ky123-m1-m6/m5-scan-dropout.csv) |
 | M5 penuh · Failure awareness | Lulus gate benchmark simulator | 129/129 trial benchmark sah. [Hasil per mode dan skenario](m5-evidence.md#benchmark-m5-lintas-seed) |
-| M6 · Reliabilitas terintegrasi | R7–R8 lulus · R1 lulus · R9 lulus dengan Dijkstra | [Perbandingan benchmark R1/R9](m6-rcl-planner-benchmark.md). Misi berulang dan endurance lulus, 12/12 tujuan dalam 60.0 menit. [Bukti R2–R4](m6-endurance.md). R5 dan R6 masih terbuka. |
+| M6 · Reliabilitas terintegrasi | R7–R8 lulus · R1 lulus · R9 lulus dengan Dijkstra | [Perbandingan benchmark R1/R9](m6-rcl-planner-benchmark.md). Misi berulang dan endurance lulus, 12/12 tujuan dalam 60.0 menit. [Bukti R2–R4](m6-endurance.md). [Uji variasi noise dan pose R5](m6-r5.md) lulus. [Uji beban terkontrol R6](m6-r6.md) gagal. |
 
 **Output terbaru.** Replay A8/D3 sudah tersedia di Gazebo, RViz, dan web. Dashboard memperlihatkan empat IMU mentah, keluaran fusion, LiDAR, roda, odometri, perintah gerak, hasil trial, koordinat absolut/relatif, pose awal, target, dan perubahan plan. Bag A8/D3 memakai IMU 1 untuk fusion. Replay D3 sudah ditinjau pengguna. [Detail replay dan lokasi bukti](ky123-sprint-progress.md#output-replay-terbaru)
 
-Kelulusan di tabel berlaku untuk simulator. R5, R6, evaluasi pada Raspberry Pi/ESP32, dan peralihan kendali pada kursi fisik masih terbuka. [Indeks paket bukti](proposal-data/README.md)
+Kelulusan di tabel berlaku untuk simulator. [Indeks paket bukti dan keterangan output](proposal-data/README.md)
+
+## Pekerjaan yang masih terbuka
+
+| Lingkup | Status dan pekerjaan tersisa |
+|---|---|
+| Gate M6 R6 | Seluruh 20 trial telah direkam. Seluruh gate dipenuhi pada 8/10 baseline dan 1/10 trial berbeban. Investigasi deadline controller, perbaiki bila diperlukan, dan ulangi benchmark berpasangan sebelum menutup gate M6. |
+| Kasus diagnostik simulator | R1 seed 312 gagal progres di W4. R5 gabungan seed 338 gagal yaw di W8. Kedua gate skenario sudah lulus dan kedua kasus tersedia untuk pemeriksaan per trial. |
+| Target komputasi dan sensor | Benchmark pada Raspberry Pi 4 8 GB, konfirmasi revisi RPLIDAR A1M8 fisik, kalibrasi beberapa MPU-6050, serta validasi encoder roda pada unit KY123. |
+| Kendali fisik | Integrasi Raspberry Pi–ESP32 dengan joystick, controller, motor, serta rem. Verifikasi watchdog/deadman, hilang koneksi ESP32, dan peralihan kendali manual–otonom pada prototipe. |
+| Evaluasi tambahan | Penilaian cakupan peta terhadap denah, perbandingan Cartographer 2D, KISS-ICP untuk scan planar, ESKF, dan profil SLAM Toolbox untuk odometri lokal. |
 
 ## Galeri bukti dan jejak iterasi
 

@@ -1,0 +1,5082 @@
+[
+  {
+    "condition": "baseline",
+    "seed": 331,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_003513_058656_497269/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_003513_058656_497269",
+    "gate_result": "PASS",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 329.259,
+    "distance_m": 60.217035995074745,
+    "min_clearance_m": 0.19378680644652135,
+    "wall_clearance_m": 0.19378680644652135,
+    "a10_clearance_m": 0.1951002324941273,
+    "endpoint_xy_m": 0.026731823731978806,
+    "endpoint_yaw_rad": 0.10137959797131676,
+    "rmse_xy_m": 0.07680562234655913,
+    "rmse_yaw_deg": 0.20506946765328693,
+    "rtf_mean": 0.9169354998689705,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.752461690434387,
+        "stamp_ns": 125363953246
+      },
+      {
+        "direction": "east",
+        "world_y": 8.74129402799187,
+        "stamp_ns": 249083650479
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.29676080273099,
+          "stamp_ns": 47752740866
+        },
+        {
+          "direction": "east",
+          "world_y": 9.294135675332795,
+          "stamp_ns": 326430602248
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.154739366317825,
+          "stamp_ns": 97294657002
+        },
+        {
+          "direction": "east",
+          "world_y": 8.160001372246471,
+          "stamp_ns": 277275033696
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.593067183304633,
+          "stamp_ns": 155670358523
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "pose_spawn_world": [
+      30.01678497408774,
+      8.73747817837436,
+      0.01,
+      0.0,
+      0.0,
+      3.131729944674305
+    ],
+    "sensor_evidence": {
+      "scan_messages_before_goal": 32,
+      "lidar_valid_beams_all_scans": 1404,
+      "lidar_beam_temporal_stddev_median_m": 0.0,
+      "gyro_z_stddev_rad_s": {
+        "/imu_4/raw": 0.009327845370315044,
+        "/imu_3/raw": 0.0099646124663774,
+        "/imu_2/raw": 0.010109870710870068,
+        "/imu_1/raw": 0.010157382714594623
+      },
+      "accel_x_stddev_m_s2": {
+        "/imu_4/raw": 0.08984962335531206,
+        "/imu_3/raw": 0.10259810595251465,
+        "/imu_2/raw": 0.10597096084474315,
+        "/imu_1/raw": 0.10705822651238057
+      },
+      "imu_messages_before_goal": {
+        "/imu_4/raw": 289,
+        "/imu_3/raw": 289,
+        "/imu_2/raw": 289,
+        "/imu_1/raw": 289
+      },
+      "pre_goal_xy_span_m": 0.0
+    },
+    "imu_fusion": {
+      "accepted_channel_counts": {
+        "0": 1,
+        "2": 4,
+        "3": 7176
+      },
+      "samples": 7181,
+      "safe_action_advisory_samples": 1
+    },
+    "mcap_files": 1,
+    "recording_bytes": 62560525
+  },
+  {
+    "condition": "noise",
+    "seed": 331,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_003513_055527_497270/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_003513_055527_497270",
+    "gate_result": "PASS",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 329.176,
+    "distance_m": 60.159363733124124,
+    "min_clearance_m": 0.1804067972755829,
+    "wall_clearance_m": 0.1804067972755829,
+    "a10_clearance_m": 0.19462793859234626,
+    "endpoint_xy_m": 0.013254630883343195,
+    "endpoint_yaw_rad": 0.10623312751165444,
+    "rmse_xy_m": 0.0703929160724005,
+    "rmse_yaw_deg": 0.20694154542360954,
+    "rtf_mean": 0.9155552887351043,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.74567676291156,
+        "stamp_ns": 126417198150
+      },
+      {
+        "direction": "east",
+        "world_y": 8.719018311920028,
+        "stamp_ns": 250215502955
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.333803668507773,
+          "stamp_ns": 48634301201
+        },
+        {
+          "direction": "east",
+          "world_y": 9.343383924863446,
+          "stamp_ns": 327714777885
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.096992492442546,
+          "stamp_ns": 98336513507
+        },
+        {
+          "direction": "east",
+          "world_y": 8.099193425870798,
+          "stamp_ns": 278456092431
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.646298411765039,
+          "stamp_ns": 158495272137
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "pose_spawn_world": [
+      30.01678497408774,
+      8.73747817837436,
+      0.01,
+      0.0,
+      0.0,
+      3.131729944674305
+    ],
+    "sensor_evidence": {
+      "scan_messages_before_goal": 23,
+      "lidar_valid_beams_all_scans": 1403,
+      "lidar_beam_temporal_stddev_median_m": 0.01974748820066452,
+      "gyro_z_stddev_rad_s": {
+        "/imu_4/raw": 0.02000425586293712,
+        "/imu_3/raw": 0.018339623902172884,
+        "/imu_2/raw": 0.0195531365776508,
+        "/imu_1/raw": 0.019960119268171466
+      },
+      "accel_x_stddev_m_s2": {
+        "/imu_4/raw": 0.1895995827676167,
+        "/imu_3/raw": 0.19968026326914343,
+        "/imu_2/raw": 0.21366159797228493,
+        "/imu_1/raw": 0.19030895989399985
+      },
+      "imu_messages_before_goal": {
+        "/imu_4/raw": 202,
+        "/imu_3/raw": 202,
+        "/imu_2/raw": 202,
+        "/imu_1/raw": 202
+      },
+      "pre_goal_xy_span_m": 0.0
+    },
+    "imu_fusion": {
+      "accepted_channel_counts": {
+        "2": 3,
+        "3": 7187
+      },
+      "samples": 7190,
+      "safe_action_advisory_samples": 0
+    },
+    "mcap_files": 1,
+    "recording_bytes": 63232644
+  },
+  {
+    "condition": "pose",
+    "seed": 331,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_003513_056059_497272/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_003513_056059_497272",
+    "gate_result": "PASS",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 334.204,
+    "distance_m": 60.74299755624004,
+    "min_clearance_m": 0.17824823783527766,
+    "wall_clearance_m": 0.17824823783527766,
+    "a10_clearance_m": 0.2062011535008838,
+    "endpoint_xy_m": 0.012221260127034967,
+    "endpoint_yaw_rad": 0.1109979598211546,
+    "rmse_xy_m": 0.07559472521379808,
+    "rmse_yaw_deg": 0.1910468873495654,
+    "rtf_mean": 0.9178224179446451,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.75975804122213,
+        "stamp_ns": 124308404591
+      },
+      {
+        "direction": "east",
+        "world_y": 8.745481759779365,
+        "stamp_ns": 252434895214
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.296162887770276,
+          "stamp_ns": 46670242896
+        },
+        {
+          "direction": "east",
+          "world_y": 9.304550193286818,
+          "stamp_ns": 329908875700
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.135061390545964,
+          "stamp_ns": 96260358953
+        },
+        {
+          "direction": "east",
+          "world_y": 8.153237080018213,
+          "stamp_ns": 280600245426
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.593365560199726,
+          "stamp_ns": 154980897550
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "pose_spawn_world": [
+      30.160201388412315,
+      8.618012325208472,
+      0.01,
+      0.0,
+      0.0,
+      3.0408862953918336
+    ],
+    "sensor_evidence": {
+      "scan_messages_before_goal": 22,
+      "lidar_valid_beams_all_scans": 1403,
+      "lidar_beam_temporal_stddev_median_m": 0.0,
+      "gyro_z_stddev_rad_s": {
+        "/imu_4/raw": 0.009866959602069642,
+        "/imu_3/raw": 0.010022359830499102,
+        "/imu_2/raw": 0.010946424291761665,
+        "/imu_1/raw": 0.009704587612662257
+      },
+      "accel_x_stddev_m_s2": {
+        "/imu_4/raw": 0.0895503875932789,
+        "/imu_3/raw": 0.11056573548441395,
+        "/imu_2/raw": 0.10320256731172488,
+        "/imu_1/raw": 0.11083430418226567
+      },
+      "imu_messages_before_goal": {
+        "/imu_4/raw": 193,
+        "/imu_3/raw": 193,
+        "/imu_2/raw": 193,
+        "/imu_1/raw": 193
+      },
+      "pre_goal_xy_span_m": 0.0
+    },
+    "imu_fusion": {
+      "accepted_channel_counts": {
+        "2": 2,
+        "3": 7281
+      },
+      "samples": 7283,
+      "safe_action_advisory_samples": 0
+    },
+    "mcap_files": 1,
+    "recording_bytes": 63345700
+  },
+  {
+    "condition": "combined",
+    "seed": 331,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_003513_056216_497271/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_003513_056216_497271",
+    "gate_result": "PASS",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 330.53,
+    "distance_m": 60.39591721519536,
+    "min_clearance_m": 0.1964391131002673,
+    "wall_clearance_m": 0.1964391131002673,
+    "a10_clearance_m": 0.21571367762462507,
+    "endpoint_xy_m": 0.018545810775160966,
+    "endpoint_yaw_rad": 0.10513981884878422,
+    "rmse_xy_m": 0.07193355303672155,
+    "rmse_yaw_deg": 0.21256535827666775,
+    "rtf_mean": 0.9170551466291744,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.737300675402631,
+        "stamp_ns": 123206198334
+      },
+      {
+        "direction": "east",
+        "world_y": 8.734481453105989,
+        "stamp_ns": 244999575830
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.345019918579768,
+          "stamp_ns": 45506665341
+        },
+        {
+          "direction": "east",
+          "world_y": 9.337905760902496,
+          "stamp_ns": 322403723212
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.102195928565509,
+          "stamp_ns": 95147164483
+        },
+        {
+          "direction": "east",
+          "world_y": 8.105118542734782,
+          "stamp_ns": 273232982673
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.637885955912229,
+          "stamp_ns": 153866076407
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "pose_spawn_world": [
+      30.160201388412315,
+      8.618012325208472,
+      0.01,
+      0.0,
+      0.0,
+      3.0408862953918336
+    ],
+    "sensor_evidence": {
+      "scan_messages_before_goal": 21,
+      "lidar_valid_beams_all_scans": 1403,
+      "lidar_beam_temporal_stddev_median_m": 0.019896095618605614,
+      "gyro_z_stddev_rad_s": {
+        "/imu_4/raw": 0.020907988358179728,
+        "/imu_2/raw": 0.021093617900788866,
+        "/imu_3/raw": 0.018703322159668922,
+        "/imu_1/raw": 0.02288565610883638
+      },
+      "accel_x_stddev_m_s2": {
+        "/imu_4/raw": 0.2009161528666488,
+        "/imu_2/raw": 0.20322633202492724,
+        "/imu_3/raw": 0.1970854578567666,
+        "/imu_1/raw": 0.20245308405931497
+      },
+      "imu_messages_before_goal": {
+        "/imu_4/raw": 192,
+        "/imu_2/raw": 192,
+        "/imu_3/raw": 191,
+        "/imu_1/raw": 191
+      },
+      "pre_goal_xy_span_m": 0.0
+    },
+    "imu_fusion": {
+      "accepted_channel_counts": {
+        "3": 7208
+      },
+      "samples": 7208,
+      "safe_action_advisory_samples": 0
+    },
+    "mcap_files": 1,
+    "recording_bytes": 63253512
+  },
+  {
+    "condition": "baseline",
+    "seed": 332,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_004148_388628_503319/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_004148_388628_503319",
+    "gate_result": "PASS",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 327.685,
+    "distance_m": 59.979645466734766,
+    "min_clearance_m": 0.1852051639576091,
+    "wall_clearance_m": 0.1852051639576091,
+    "a10_clearance_m": 0.19781023425484795,
+    "endpoint_xy_m": 0.01156975803278044,
+    "endpoint_yaw_rad": 0.0902448768295517,
+    "rmse_xy_m": 0.05302864570053311,
+    "rmse_yaw_deg": 0.20949293813543282,
+    "rtf_mean": 0.8986674021799351,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.760661834866388,
+        "stamp_ns": 122511960031
+      },
+      {
+        "direction": "east",
+        "world_y": 8.741319497651492,
+        "stamp_ns": 244691038045
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.29790860676138,
+          "stamp_ns": 44822490263
+        },
+        {
+          "direction": "east",
+          "world_y": 9.302149958599324,
+          "stamp_ns": 321921217112
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.110406101041704,
+          "stamp_ns": 94438105503
+        },
+        {
+          "direction": "east",
+          "world_y": 8.157023089946081,
+          "stamp_ns": 272841788420
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.59181895863143,
+          "stamp_ns": 153001580547
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "pose_spawn_world": [
+      29.987441753790208,
+      8.752001775082832,
+      0.01,
+      0.0,
+      0.0,
+      3.1439776008492957
+    ],
+    "sensor_evidence": {
+      "scan_messages_before_goal": 33,
+      "lidar_valid_beams_all_scans": 1403,
+      "lidar_beam_temporal_stddev_median_m": 0.0,
+      "gyro_z_stddev_rad_s": {
+        "/imu_4/raw": 0.00925889756853863,
+        "/imu_3/raw": 0.009071438359202709,
+        "/imu_2/raw": 0.011212217443999148,
+        "/imu_1/raw": 0.010067399634744486
+      },
+      "accel_x_stddev_m_s2": {
+        "/imu_4/raw": 0.09905452670519163,
+        "/imu_3/raw": 0.09819566359408646,
+        "/imu_2/raw": 0.1035067252233781,
+        "/imu_1/raw": 0.09815673473103632
+      },
+      "imu_messages_before_goal": {
+        "/imu_4/raw": 298,
+        "/imu_3/raw": 298,
+        "/imu_2/raw": 298,
+        "/imu_1/raw": 298
+      },
+      "pre_goal_xy_span_m": 0.0
+    },
+    "imu_fusion": {
+      "accepted_channel_counts": {
+        "2": 1,
+        "3": 7291
+      },
+      "samples": 7292,
+      "safe_action_advisory_samples": 0
+    },
+    "mcap_files": 1,
+    "recording_bytes": 62593039
+  },
+  {
+    "condition": "noise",
+    "seed": 332,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_004150_286771_503797/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_004150_286771_503797",
+    "gate_result": "PASS",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 329.088,
+    "distance_m": 60.16665505341546,
+    "min_clearance_m": 0.175733692129592,
+    "wall_clearance_m": 0.175733692129592,
+    "a10_clearance_m": 0.1916866491016547,
+    "endpoint_xy_m": 0.005172876930142689,
+    "endpoint_yaw_rad": 0.09904640833932468,
+    "rmse_xy_m": 0.08605303275486786,
+    "rmse_yaw_deg": 0.2215286852295861,
+    "rtf_mean": 0.9006996932807504,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.755478286287524,
+        "stamp_ns": 123196567066
+      },
+      {
+        "direction": "east",
+        "world_y": 8.727751099570353,
+        "stamp_ns": 246260006287
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.34116535397329,
+          "stamp_ns": 45425362499
+        },
+        {
+          "direction": "east",
+          "world_y": 9.349925050617497,
+          "stamp_ns": 323748442246
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.099728673746828,
+          "stamp_ns": 95128878810
+        },
+        {
+          "direction": "east",
+          "world_y": 8.10487853948808,
+          "stamp_ns": 274484152719
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.643809739027055,
+          "stamp_ns": 153150568558
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "pose_spawn_world": [
+      29.987441753790208,
+      8.752001775082832,
+      0.01,
+      0.0,
+      0.0,
+      3.1439776008492957
+    ],
+    "sensor_evidence": {
+      "scan_messages_before_goal": 28,
+      "lidar_valid_beams_all_scans": 1403,
+      "lidar_beam_temporal_stddev_median_m": 0.019319474697113037,
+      "gyro_z_stddev_rad_s": {
+        "/imu_4/raw": 0.020206855184968234,
+        "/imu_3/raw": 0.020320910823923514,
+        "/imu_2/raw": 0.019803874624184436,
+        "/imu_1/raw": 0.01866078935609578
+      },
+      "accel_x_stddev_m_s2": {
+        "/imu_4/raw": 0.19489416729032047,
+        "/imu_3/raw": 0.21061938331617258,
+        "/imu_2/raw": 0.21262077981233582,
+        "/imu_1/raw": 0.18652153638459587
+      },
+      "imu_messages_before_goal": {
+        "/imu_4/raw": 253,
+        "/imu_3/raw": 253,
+        "/imu_2/raw": 253,
+        "/imu_1/raw": 253
+      },
+      "pre_goal_xy_span_m": 0.0
+    },
+    "imu_fusion": {
+      "accepted_channel_counts": {
+        "2": 4,
+        "3": 7304
+      },
+      "samples": 7308,
+      "safe_action_advisory_samples": 0
+    },
+    "mcap_files": 1,
+    "recording_bytes": 63242371
+  },
+  {
+    "condition": "pose",
+    "seed": 332,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_004151_410077_503931/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_004151_410077_503931",
+    "gate_result": "PASS",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 327.235,
+    "distance_m": 59.77764235704963,
+    "min_clearance_m": 0.18547479552212526,
+    "wall_clearance_m": 0.18547479552212526,
+    "a10_clearance_m": 0.19195863729140264,
+    "endpoint_xy_m": 0.010693661872094168,
+    "endpoint_yaw_rad": 0.10292350261616155,
+    "rmse_xy_m": 0.05255512170777411,
+    "rmse_yaw_deg": 0.2109229205322148,
+    "rtf_mean": 0.8997432170809164,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.757246107283457,
+        "stamp_ns": 120906166888
+      },
+      {
+        "direction": "east",
+        "world_y": 8.73856578311479,
+        "stamp_ns": 244482032648
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.293590048521335,
+          "stamp_ns": 43304374011
+        },
+        {
+          "direction": "east",
+          "world_y": 9.297983997263687,
+          "stamp_ns": 321807533778
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.141058749856573,
+          "stamp_ns": 92848475885
+        },
+        {
+          "direction": "east",
+          "world_y": 8.16023785476941,
+          "stamp_ns": 272640173758
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.593863118379586,
+          "stamp_ns": 151600544654
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "pose_spawn_world": [
+      29.708833839075407,
+      8.933735594373728,
+      0.01,
+      0.0,
+      0.0,
+      3.0723842417606244
+    ],
+    "sensor_evidence": {
+      "scan_messages_before_goal": 22,
+      "lidar_valid_beams_all_scans": 1404,
+      "lidar_beam_temporal_stddev_median_m": 0.0,
+      "gyro_z_stddev_rad_s": {
+        "/imu_4/raw": 0.00924134886668744,
+        "/imu_3/raw": 0.0090268478801892,
+        "/imu_2/raw": 0.0112140919019448,
+        "/imu_1/raw": 0.010143836904784122
+      },
+      "accel_x_stddev_m_s2": {
+        "/imu_4/raw": 0.09953415862335915,
+        "/imu_3/raw": 0.0984691679150084,
+        "/imu_2/raw": 0.10349219588571634,
+        "/imu_1/raw": 0.09678233897286628
+      },
+      "imu_messages_before_goal": {
+        "/imu_4/raw": 189,
+        "/imu_3/raw": 189,
+        "/imu_2/raw": 189,
+        "/imu_1/raw": 189
+      },
+      "pre_goal_xy_span_m": 0.0
+    },
+    "imu_fusion": {
+      "accepted_channel_counts": {
+        "2": 2,
+        "3": 7272
+      },
+      "samples": 7274,
+      "safe_action_advisory_samples": 0
+    },
+    "mcap_files": 1,
+    "recording_bytes": 62415223
+  },
+  {
+    "condition": "combined",
+    "seed": 332,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_004152_231176_504454/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_004152_231176_504454",
+    "gate_result": "PASS",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 327.26,
+    "distance_m": 59.83172345862698,
+    "min_clearance_m": 0.19072661895571358,
+    "wall_clearance_m": 0.19072661895571358,
+    "a10_clearance_m": 0.2063591075924157,
+    "endpoint_xy_m": 0.006900740060096551,
+    "endpoint_yaw_rad": 0.09808205020400208,
+    "rmse_xy_m": 0.08674414488580141,
+    "rmse_yaw_deg": 0.2126552417836708,
+    "rtf_mean": 0.8979648580468932,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.747148445672892,
+        "stamp_ns": 121101700891
+      },
+      {
+        "direction": "east",
+        "world_y": 8.7293983451311,
+        "stamp_ns": 243872832692
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.336259941112166,
+          "stamp_ns": 43475294884
+        },
+        {
+          "direction": "east",
+          "world_y": 9.343424797393398,
+          "stamp_ns": 321314855282
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.110764365971878,
+          "stamp_ns": 93043384822
+        },
+        {
+          "direction": "east",
+          "world_y": 8.107648712648317,
+          "stamp_ns": 272105470256
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.64555601657134,
+          "stamp_ns": 151557286008
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "pose_spawn_world": [
+      29.708833839075407,
+      8.933735594373728,
+      0.01,
+      0.0,
+      0.0,
+      3.0723842417606244
+    ],
+    "sensor_evidence": {
+      "scan_messages_before_goal": 23,
+      "lidar_valid_beams_all_scans": 1404,
+      "lidar_beam_temporal_stddev_median_m": 0.019386783242225647,
+      "gyro_z_stddev_rad_s": {
+        "/imu_4/raw": 0.0189925338856308,
+        "/imu_3/raw": 0.019586755320909865,
+        "/imu_2/raw": 0.019585863367332663,
+        "/imu_1/raw": 0.020322168112042148
+      },
+      "accel_x_stddev_m_s2": {
+        "/imu_4/raw": 0.20673221082942164,
+        "/imu_3/raw": 0.1932335356386205,
+        "/imu_2/raw": 0.21457842207100902,
+        "/imu_1/raw": 0.18681087341404243
+      },
+      "imu_messages_before_goal": {
+        "/imu_4/raw": 200,
+        "/imu_3/raw": 200,
+        "/imu_2/raw": 200,
+        "/imu_1/raw": 200
+      },
+      "pre_goal_xy_span_m": 0.0
+    },
+    "imu_fusion": {
+      "accepted_channel_counts": {
+        "2": 3,
+        "3": 7286
+      },
+      "samples": 7289,
+      "safe_action_advisory_samples": 0
+    },
+    "mcap_files": 1,
+    "recording_bytes": 63429593
+  },
+  {
+    "condition": "baseline",
+    "seed": 333,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_004831_037315_510320/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_004831_037315_510320",
+    "gate_result": "PASS",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 329.718,
+    "distance_m": 60.30717868873852,
+    "min_clearance_m": 0.18376037838566922,
+    "wall_clearance_m": 0.18376037838566922,
+    "a10_clearance_m": 0.19367884920504305,
+    "endpoint_xy_m": 0.00846226998287035,
+    "endpoint_yaw_rad": 0.09265922349659665,
+    "rmse_xy_m": 0.08222693534679812,
+    "rmse_yaw_deg": 0.21962099314895378,
+    "rtf_mean": 0.9094169012517455,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.76154438092791,
+        "stamp_ns": 122788185974
+      },
+      {
+        "direction": "east",
+        "world_y": 8.743081233221687,
+        "stamp_ns": 247213751792
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.291689410608175,
+          "stamp_ns": 45135746427
+        },
+        {
+          "direction": "east",
+          "world_y": 9.298013357030333,
+          "stamp_ns": 324499076957
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.116259794744908,
+          "stamp_ns": 94719222144
+        },
+        {
+          "direction": "east",
+          "world_y": 8.159226786803764,
+          "stamp_ns": 275368851483
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.593443908723024,
+          "stamp_ns": 153224894828
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "pose_spawn_world": [
+      30.00274177281216,
+      8.739719432183378,
+      0.01,
+      0.0,
+      0.0,
+      3.1560845109704516
+    ],
+    "sensor_evidence": {
+      "scan_messages_before_goal": 22,
+      "lidar_valid_beams_all_scans": 1403,
+      "lidar_beam_temporal_stddev_median_m": 0.0,
+      "gyro_z_stddev_rad_s": {
+        "/imu_4/raw": 0.010238082675227196,
+        "/imu_3/raw": 0.009891306678403647,
+        "/imu_2/raw": 0.011311369294493693,
+        "/imu_1/raw": 0.010064362953298576
+      },
+      "accel_x_stddev_m_s2": {
+        "/imu_4/raw": 0.09071814843340255,
+        "/imu_3/raw": 0.09221712968545472,
+        "/imu_2/raw": 0.10188962973973897,
+        "/imu_1/raw": 0.10760351922576042
+      },
+      "imu_messages_before_goal": {
+        "/imu_4/raw": 198,
+        "/imu_3/raw": 198,
+        "/imu_2/raw": 198,
+        "/imu_1/raw": 198
+      },
+      "pre_goal_xy_span_m": 0.0
+    },
+    "imu_fusion": {
+      "accepted_channel_counts": {
+        "2": 2,
+        "3": 7249
+      },
+      "samples": 7251,
+      "safe_action_advisory_samples": 0
+    },
+    "mcap_files": 1,
+    "recording_bytes": 62322247
+  },
+  {
+    "condition": "noise",
+    "seed": 333,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_004827_667089_509490/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_004827_667089_509490",
+    "gate_result": "PASS",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 327.106,
+    "distance_m": 60.03467419451583,
+    "min_clearance_m": 0.18620215511274252,
+    "wall_clearance_m": 0.18620215511274252,
+    "a10_clearance_m": 0.19080795829745922,
+    "endpoint_xy_m": 0.01220710867470945,
+    "endpoint_yaw_rad": 0.09486916438108876,
+    "rmse_xy_m": 0.07395657875461269,
+    "rmse_yaw_deg": 0.2174768168424758,
+    "rtf_mean": 0.9083215248968364,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.743816598067372,
+        "stamp_ns": 121931313096
+      },
+      {
+        "direction": "east",
+        "world_y": 8.734439166425547,
+        "stamp_ns": 243932168802
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.345584950200859,
+          "stamp_ns": 44190674056
+        },
+        {
+          "direction": "east",
+          "world_y": 9.333034137563496,
+          "stamp_ns": 321382168558
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.09829538772201,
+          "stamp_ns": 93842778224
+        },
+        {
+          "direction": "east",
+          "world_y": 8.107514962056333,
+          "stamp_ns": 272150608131
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.648357675364849,
+          "stamp_ns": 153794471231
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "pose_spawn_world": [
+      30.00274177281216,
+      8.739719432183378,
+      0.01,
+      0.0,
+      0.0,
+      3.1560845109704516
+    ],
+    "sensor_evidence": {
+      "scan_messages_before_goal": 23,
+      "lidar_valid_beams_all_scans": 1403,
+      "lidar_beam_temporal_stddev_median_m": 0.019470492377877235,
+      "gyro_z_stddev_rad_s": {
+        "/imu_4/raw": 0.022498887883502728,
+        "/imu_3/raw": 0.02124739587483415,
+        "/imu_2/raw": 0.02104431440058108,
+        "/imu_1/raw": 0.018383804853817267
+      },
+      "accel_x_stddev_m_s2": {
+        "/imu_4/raw": 0.19415642466150568,
+        "/imu_3/raw": 0.19186313582147013,
+        "/imu_2/raw": 0.195306566359646,
+        "/imu_1/raw": 0.19977768671731935
+      },
+      "imu_messages_before_goal": {
+        "/imu_4/raw": 208,
+        "/imu_3/raw": 208,
+        "/imu_2/raw": 208,
+        "/imu_1/raw": 208
+      },
+      "pre_goal_xy_span_m": 0.0
+    },
+    "imu_fusion": {
+      "accepted_channel_counts": {
+        "2": 2,
+        "3": 7200
+      },
+      "samples": 7202,
+      "safe_action_advisory_samples": 0
+    },
+    "mcap_files": 1,
+    "recording_bytes": 62944173
+  },
+  {
+    "condition": "pose",
+    "seed": 333,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_004830_708804_510063/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_004830_708804_510063",
+    "gate_result": "PASS",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 326.344,
+    "distance_m": 59.740509367992864,
+    "min_clearance_m": 0.19700660522646984,
+    "wall_clearance_m": 0.19700660522646984,
+    "a10_clearance_m": 0.19748644548225297,
+    "endpoint_xy_m": 0.019891957684809256,
+    "endpoint_yaw_rad": 0.07899496607518165,
+    "rmse_xy_m": 0.07628288593038658,
+    "rmse_yaw_deg": 0.19315055967429226,
+    "rtf_mean": 0.9074562548563077,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.75567150312473,
+        "stamp_ns": 122293888322
+      },
+      {
+        "direction": "east",
+        "world_y": 8.742376695181939,
+        "stamp_ns": 244424403531
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.294946607642679,
+          "stamp_ns": 44717197288
+        },
+        {
+          "direction": "east",
+          "world_y": 9.299626120979754,
+          "stamp_ns": 321684615726
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.163555447869843,
+          "stamp_ns": 94232863496
+        },
+        {
+          "direction": "east",
+          "world_y": 8.154425675438,
+          "stamp_ns": 272594214347
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.594308024440201,
+          "stamp_ns": 152852676990
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "pose_spawn_world": [
+      29.799791755914924,
+      8.840340646343646,
+      0.01,
+      0.0,
+      0.0,
+      3.0924622244452533
+    ],
+    "sensor_evidence": {
+      "scan_messages_before_goal": 22,
+      "lidar_valid_beams_all_scans": 1404,
+      "lidar_beam_temporal_stddev_median_m": 0.0,
+      "gyro_z_stddev_rad_s": {
+        "/imu_4/raw": 0.009520854639895108,
+        "/imu_3/raw": 0.009822777989809295,
+        "/imu_2/raw": 0.011304627786516046,
+        "/imu_1/raw": 0.010488401807258052
+      },
+      "accel_x_stddev_m_s2": {
+        "/imu_4/raw": 0.09035788796375185,
+        "/imu_3/raw": 0.09022641976678059,
+        "/imu_2/raw": 0.09629344163763812,
+        "/imu_1/raw": 0.10924265525517393
+      },
+      "imu_messages_before_goal": {
+        "/imu_4/raw": 198,
+        "/imu_3/raw": 198,
+        "/imu_2/raw": 198,
+        "/imu_1/raw": 198
+      },
+      "pre_goal_xy_span_m": 0.0
+    },
+    "imu_fusion": {
+      "accepted_channel_counts": {
+        "2": 2,
+        "3": 7190
+      },
+      "samples": 7192,
+      "safe_action_advisory_samples": 0
+    },
+    "mcap_files": 1,
+    "recording_bytes": 62104728
+  },
+  {
+    "condition": "combined",
+    "seed": 333,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_004829_678770_509970/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_004829_678770_509970",
+    "gate_result": "PASS",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 330.635,
+    "distance_m": 60.53360856706247,
+    "min_clearance_m": 0.1926021478340625,
+    "wall_clearance_m": 0.1926021478340625,
+    "a10_clearance_m": 0.20235109835989631,
+    "endpoint_xy_m": 0.018659525110217894,
+    "endpoint_yaw_rad": 0.11177195990353013,
+    "rmse_xy_m": 0.07630020345560139,
+    "rmse_yaw_deg": 0.2223200653382472,
+    "rtf_mean": 0.908617712324501,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.73992739496572,
+        "stamp_ns": 121451820259
+      },
+      {
+        "direction": "east",
+        "world_y": 8.731127653837468,
+        "stamp_ns": 247180748172
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.332339554485154,
+          "stamp_ns": 43644814071
+        },
+        {
+          "direction": "east",
+          "world_y": 9.341920746219033,
+          "stamp_ns": 324637766620
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.098766572408783,
+          "stamp_ns": 93363483261
+        },
+        {
+          "direction": "east",
+          "world_y": 8.103669940596122,
+          "stamp_ns": 275400094899
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.640592189091512,
+          "stamp_ns": 152312444896
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "pose_spawn_world": [
+      29.799791755914924,
+      8.840340646343646,
+      0.01,
+      0.0,
+      0.0,
+      3.0924622244452533
+    ],
+    "sensor_evidence": {
+      "scan_messages_before_goal": 22,
+      "lidar_valid_beams_all_scans": 1404,
+      "lidar_beam_temporal_stddev_median_m": 0.019359497353434563,
+      "gyro_z_stddev_rad_s": {
+        "/imu_4/raw": 0.020779170083014074,
+        "/imu_3/raw": 0.019651382617577557,
+        "/imu_2/raw": 0.019121741741812807,
+        "/imu_1/raw": 0.018867446887136614
+      },
+      "accel_x_stddev_m_s2": {
+        "/imu_4/raw": 0.21862926283055534,
+        "/imu_3/raw": 0.2048135436638062,
+        "/imu_2/raw": 0.196168308762677,
+        "/imu_1/raw": 0.1984357036178272
+      },
+      "imu_messages_before_goal": {
+        "/imu_4/raw": 196,
+        "/imu_3/raw": 196,
+        "/imu_2/raw": 196,
+        "/imu_1/raw": 196
+      },
+      "pre_goal_xy_span_m": 0.0
+    },
+    "imu_fusion": {
+      "accepted_channel_counts": {
+        "2": 3,
+        "3": 7274
+      },
+      "samples": 7277,
+      "safe_action_advisory_samples": 0
+    },
+    "mcap_files": 1,
+    "recording_bytes": 63571298
+  },
+  {
+    "condition": "baseline",
+    "seed": 334,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_005507_110282_516489/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_005507_110282_516489",
+    "gate_result": "PASS",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 327.559,
+    "distance_m": 59.99128283768711,
+    "min_clearance_m": 0.1884652704053807,
+    "wall_clearance_m": 0.20529084527781283,
+    "a10_clearance_m": 0.1884652704053807,
+    "endpoint_xy_m": 0.007043627140870549,
+    "endpoint_yaw_rad": 0.09433436830451446,
+    "rmse_xy_m": 0.05274904753875766,
+    "rmse_yaw_deg": 0.1999043862317819,
+    "rtf_mean": 0.9139039109613777,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.753489617495955,
+        "stamp_ns": 121929328435
+      },
+      {
+        "direction": "east",
+        "world_y": 8.739588354451998,
+        "stamp_ns": 243888285481
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.297300622920039,
+          "stamp_ns": 44244743503
+        },
+        {
+          "direction": "east",
+          "world_y": 9.297005326881665,
+          "stamp_ns": 321214567235
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.111929740836336,
+          "stamp_ns": 93870570948
+        },
+        {
+          "direction": "east",
+          "world_y": 8.156930169981393,
+          "stamp_ns": 272046341762
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.595323674597494,
+          "stamp_ns": 152185266271
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "pose_spawn_world": [
+      30.021239136996293,
+      8.753833073271336,
+      0.01,
+      0.0,
+      0.0,
+      3.1535139401835584
+    ],
+    "sensor_evidence": {
+      "scan_messages_before_goal": 21,
+      "lidar_valid_beams_all_scans": 1402,
+      "lidar_beam_temporal_stddev_median_m": 0.0,
+      "gyro_z_stddev_rad_s": {
+        "/imu_4/raw": 0.009654277456697618,
+        "/imu_3/raw": 0.010531661800708244,
+        "/imu_2/raw": 0.009774595445047473,
+        "/imu_1/raw": 0.009797555500430048
+      },
+      "accel_x_stddev_m_s2": {
+        "/imu_4/raw": 0.09880652408306197,
+        "/imu_3/raw": 0.09311093563109245,
+        "/imu_2/raw": 0.09505266083834366,
+        "/imu_1/raw": 0.11346315479450725
+      },
+      "imu_messages_before_goal": {
+        "/imu_4/raw": 169,
+        "/imu_3/raw": 169,
+        "/imu_2/raw": 169,
+        "/imu_1/raw": 169
+      },
+      "pre_goal_xy_span_m": 0.0
+    },
+    "imu_fusion": {
+      "accepted_channel_counts": {
+        "2": 4,
+        "3": 7164
+      },
+      "samples": 7168,
+      "safe_action_advisory_samples": 0
+    },
+    "mcap_files": 1,
+    "recording_bytes": 62046258
+  },
+  {
+    "condition": "noise",
+    "seed": 334,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_005508_406381_516800/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_005508_406381_516800",
+    "gate_result": "PASS",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 331.064,
+    "distance_m": 60.38606688717753,
+    "min_clearance_m": 0.19367886803909573,
+    "wall_clearance_m": 0.20135465725185658,
+    "a10_clearance_m": 0.19367886803909573,
+    "endpoint_xy_m": 0.017885015957591444,
+    "endpoint_yaw_rad": 0.1041640618371273,
+    "rmse_xy_m": 0.07786453742799616,
+    "rmse_yaw_deg": 0.21527081981061633,
+    "rtf_mean": 0.9125894101636496,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.743133706445795,
+        "stamp_ns": 122036480537
+      },
+      {
+        "direction": "east",
+        "world_y": 8.726713800034382,
+        "stamp_ns": 244610357379
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.329241764790517,
+          "stamp_ns": 44327165266
+        },
+        {
+          "direction": "east",
+          "world_y": 9.335129478435874,
+          "stamp_ns": 322112212351
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.097128552916823,
+          "stamp_ns": 93985914680
+        },
+        {
+          "direction": "east",
+          "world_y": 8.09543931842532,
+          "stamp_ns": 272841299164
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.644493041478184,
+          "stamp_ns": 154311550184
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "pose_spawn_world": [
+      30.021239136996293,
+      8.753833073271336,
+      0.01,
+      0.0,
+      0.0,
+      3.1535139401835584
+    ],
+    "sensor_evidence": {
+      "scan_messages_before_goal": 21,
+      "lidar_valid_beams_all_scans": 1402,
+      "lidar_beam_temporal_stddev_median_m": 0.01955769956111908,
+      "gyro_z_stddev_rad_s": {
+        "/imu_2/raw": 0.01881632721132464,
+        "/imu_4/raw": 0.02050246112671096,
+        "/imu_3/raw": 0.02071483435849484,
+        "/imu_1/raw": 0.02105359631837145
+      },
+      "accel_x_stddev_m_s2": {
+        "/imu_2/raw": 0.19128137723184016,
+        "/imu_4/raw": 0.2106189015686584,
+        "/imu_3/raw": 0.2145127557838083,
+        "/imu_1/raw": 0.19964857313031742
+      },
+      "imu_messages_before_goal": {
+        "/imu_2/raw": 187,
+        "/imu_4/raw": 187,
+        "/imu_3/raw": 186,
+        "/imu_1/raw": 186
+      },
+      "pre_goal_xy_span_m": 0.0
+    },
+    "imu_fusion": {
+      "accepted_channel_counts": {
+        "2": 7,
+        "3": 7248
+      },
+      "samples": 7255,
+      "safe_action_advisory_samples": 0
+    },
+    "mcap_files": 1,
+    "recording_bytes": 63466561
+  },
+  {
+    "condition": "pose",
+    "seed": 334,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_005501_938948_515356/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_005501_938948_515356",
+    "gate_result": "PASS",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 335.236,
+    "distance_m": 61.11080905844772,
+    "min_clearance_m": 0.18274555355254934,
+    "wall_clearance_m": 0.1973481599999074,
+    "a10_clearance_m": 0.18274555355254934,
+    "endpoint_xy_m": 0.014994271008921718,
+    "endpoint_yaw_rad": 0.12178701012101636,
+    "rmse_xy_m": 0.053593239793155195,
+    "rmse_yaw_deg": 0.2106261735839006,
+    "rtf_mean": 0.9114543033136069,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.755183084380013,
+        "stamp_ns": 122612801239
+      },
+      {
+        "direction": "east",
+        "world_y": 8.744337449793882,
+        "stamp_ns": 250741344123
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.298215407659447,
+          "stamp_ns": 44973449658
+        },
+        {
+          "direction": "east",
+          "world_y": 9.299870297440167,
+          "stamp_ns": 328079182765
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.128626652752928,
+          "stamp_ns": 94605382262
+        },
+        {
+          "direction": "east",
+          "world_y": 8.153333171565773,
+          "stamp_ns": 278945219943
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.592089674613836,
+          "stamp_ns": 153110530549
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "pose_spawn_world": [
+      30.33867400833534,
+      8.577803683511975,
+      0.01,
+      0.0,
+      0.0,
+      3.2442295182950147
+    ],
+    "sensor_evidence": {
+      "scan_messages_before_goal": 19,
+      "lidar_valid_beams_all_scans": 1402,
+      "lidar_beam_temporal_stddev_median_m": 0.0,
+      "gyro_z_stddev_rad_s": {
+        "/imu_4/raw": 0.010237837686687765,
+        "/imu_3/raw": 0.00936861071277018,
+        "/imu_2/raw": 0.010275271605162234,
+        "/imu_1/raw": 0.009336266251504249
+      },
+      "accel_x_stddev_m_s2": {
+        "/imu_4/raw": 0.09577276569158283,
+        "/imu_3/raw": 0.09073478853177604,
+        "/imu_2/raw": 0.09550046329162032,
+        "/imu_1/raw": 0.10794581363756633
+      },
+      "imu_messages_before_goal": {
+        "/imu_4/raw": 174,
+        "/imu_3/raw": 174,
+        "/imu_2/raw": 174,
+        "/imu_1/raw": 174
+      },
+      "pre_goal_xy_span_m": 0.0
+    },
+    "imu_fusion": {
+      "accepted_channel_counts": {
+        "2": 1,
+        "3": 7354
+      },
+      "samples": 7355,
+      "safe_action_advisory_samples": 0
+    },
+    "mcap_files": 1,
+    "recording_bytes": 64063796
+  },
+  {
+    "condition": "combined",
+    "seed": 334,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_005505_591432_515951/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_005505_591432_515951",
+    "gate_result": "PASS",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 328.928,
+    "distance_m": 60.2946237422725,
+    "min_clearance_m": 0.21699153818334133,
+    "wall_clearance_m": 0.22387285554380743,
+    "a10_clearance_m": 0.21699153818334133,
+    "endpoint_xy_m": 0.018044559932696876,
+    "endpoint_yaw_rad": 0.11394911624088663,
+    "rmse_xy_m": 0.08641287146625541,
+    "rmse_yaw_deg": 0.21523673173239907,
+    "rtf_mean": 0.9144436549877119,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.74305539044113,
+        "stamp_ns": 122563970601
+      },
+      {
+        "direction": "east",
+        "world_y": 8.718190560481164,
+        "stamp_ns": 244456679279
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.327057593539273,
+          "stamp_ns": 44904056351
+        },
+        {
+          "direction": "east",
+          "world_y": 9.348497868196747,
+          "stamp_ns": 321917141220
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.10277286780067,
+          "stamp_ns": 94514463556
+        },
+        {
+          "direction": "east",
+          "world_y": 8.102822126798609,
+          "stamp_ns": 272697787382
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.63949547230544,
+          "stamp_ns": 154545032406
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "pose_spawn_world": [
+      30.33867400833534,
+      8.577803683511975,
+      0.01,
+      0.0,
+      0.0,
+      3.2442295182950147
+    ],
+    "sensor_evidence": {
+      "scan_messages_before_goal": 21,
+      "lidar_valid_beams_all_scans": 1402,
+      "lidar_beam_temporal_stddev_median_m": 0.01957283355295658,
+      "gyro_z_stddev_rad_s": {
+        "/imu_4/raw": 0.02103007045050863,
+        "/imu_3/raw": 0.019842256601865053,
+        "/imu_2/raw": 0.020114645864635104,
+        "/imu_1/raw": 0.02059183560058093
+      },
+      "accel_x_stddev_m_s2": {
+        "/imu_4/raw": 0.19943915221186367,
+        "/imu_3/raw": 0.19529174010022957,
+        "/imu_2/raw": 0.18159447349736205,
+        "/imu_1/raw": 0.19877794856274772
+      },
+      "imu_messages_before_goal": {
+        "/imu_4/raw": 190,
+        "/imu_3/raw": 190,
+        "/imu_2/raw": 190,
+        "/imu_1/raw": 190
+      },
+      "pre_goal_xy_span_m": 0.0
+    },
+    "imu_fusion": {
+      "accepted_channel_counts": {
+        "3": 7194
+      },
+      "samples": 7194,
+      "safe_action_advisory_samples": 0
+    },
+    "mcap_files": 1,
+    "recording_bytes": 63508542
+  },
+  {
+    "condition": "baseline",
+    "seed": 335,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_010137_651710_521256/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_010137_651710_521256",
+    "gate_result": "PASS",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 326.454,
+    "distance_m": 59.88538898481487,
+    "min_clearance_m": 0.19074411326405832,
+    "wall_clearance_m": 0.19074411326405832,
+    "a10_clearance_m": 0.1916287059381669,
+    "endpoint_xy_m": 0.013407608328088648,
+    "endpoint_yaw_rad": 0.10894437731887692,
+    "rmse_xy_m": 0.07722086655292319,
+    "rmse_yaw_deg": 0.21651844106825435,
+    "rtf_mean": 0.9332802443969661,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.755089300325478,
+        "stamp_ns": 119050325202
+      },
+      {
+        "direction": "east",
+        "world_y": 8.742716015994723,
+        "stamp_ns": 240314505620
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.301777329293902,
+          "stamp_ns": 41510754949
+        },
+        {
+          "direction": "east",
+          "world_y": 9.302481512265524,
+          "stamp_ns": 317728913822
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.163267749889696,
+          "stamp_ns": 91005518416
+        },
+        {
+          "direction": "east",
+          "world_y": 8.15872371327499,
+          "stamp_ns": 268464828993
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.594268269141042,
+          "stamp_ns": 149433798747
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "pose_spawn_world": [
+      29.982227502391105,
+      8.769004550587075,
+      0.01,
+      0.0,
+      0.0,
+      3.142646535847536
+    ],
+    "sensor_evidence": {
+      "scan_messages_before_goal": 18,
+      "lidar_valid_beams_all_scans": 1402,
+      "lidar_beam_temporal_stddev_median_m": 0.0,
+      "gyro_z_stddev_rad_s": {
+        "/imu_2/raw": 0.010950907257401875,
+        "/imu_4/raw": 0.0091171586968481,
+        "/imu_3/raw": 0.009753284985504772,
+        "/imu_1/raw": 0.009079552743764638
+      },
+      "accel_x_stddev_m_s2": {
+        "/imu_2/raw": 0.08888327081726353,
+        "/imu_4/raw": 0.10094414909442509,
+        "/imu_3/raw": 0.09423214420846726,
+        "/imu_1/raw": 0.11529497448228487
+      },
+      "imu_messages_before_goal": {
+        "/imu_2/raw": 165,
+        "/imu_4/raw": 164,
+        "/imu_3/raw": 164,
+        "/imu_1/raw": 164
+      },
+      "pre_goal_xy_span_m": 0.0
+    },
+    "imu_fusion": {
+      "accepted_channel_counts": {
+        "3": 6996
+      },
+      "samples": 6996,
+      "safe_action_advisory_samples": 0
+    },
+    "mcap_files": 1,
+    "recording_bytes": 61202888
+  },
+  {
+    "condition": "noise",
+    "seed": 335,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_010138_873830_521516/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_010138_873830_521516",
+    "gate_result": "PASS",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 332.832,
+    "distance_m": 60.702797677597296,
+    "min_clearance_m": 0.19152277159374798,
+    "wall_clearance_m": 0.19152277159374798,
+    "a10_clearance_m": 0.19916804375663008,
+    "endpoint_xy_m": 0.009691185158547371,
+    "endpoint_yaw_rad": 0.08521093955716912,
+    "rmse_xy_m": 0.0674647541802175,
+    "rmse_yaw_deg": 0.22040480542650928,
+    "rtf_mean": 0.9366673851480122,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.74728570125845,
+        "stamp_ns": 123224241532
+      },
+      {
+        "direction": "east",
+        "world_y": 8.726251031631557,
+        "stamp_ns": 250858861012
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.32730613821674,
+          "stamp_ns": 45598484741
+        },
+        {
+          "direction": "east",
+          "world_y": 9.337007991416998,
+          "stamp_ns": 328360133565
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.107781354885104,
+          "stamp_ns": 95160772398
+        },
+        {
+          "direction": "east",
+          "world_y": 8.097380790937981,
+          "stamp_ns": 279098216125
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.647884327935718,
+          "stamp_ns": 153619942109
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "pose_spawn_world": [
+      29.982227502391105,
+      8.769004550587075,
+      0.01,
+      0.0,
+      0.0,
+      3.142646535847536
+    ],
+    "sensor_evidence": {
+      "scan_messages_before_goal": 21,
+      "lidar_valid_beams_all_scans": 1402,
+      "lidar_beam_temporal_stddev_median_m": 0.019702456891536713,
+      "gyro_z_stddev_rad_s": {
+        "/imu_2/raw": 0.020542822479007253,
+        "/imu_1/raw": 0.01937285146219805,
+        "/imu_4/raw": 0.018712170126720058,
+        "/imu_3/raw": 0.020001579630007527
+      },
+      "accel_x_stddev_m_s2": {
+        "/imu_2/raw": 0.20590832864714648,
+        "/imu_1/raw": 0.18178938318380625,
+        "/imu_4/raw": 0.195715909878618,
+        "/imu_3/raw": 0.1829305148040796
+      },
+      "imu_messages_before_goal": {
+        "/imu_2/raw": 189,
+        "/imu_1/raw": 189,
+        "/imu_4/raw": 188,
+        "/imu_3/raw": 188
+      },
+      "pre_goal_xy_span_m": 0.0
+    },
+    "imu_fusion": {
+      "accepted_channel_counts": {
+        "2": 6,
+        "3": 7101
+      },
+      "samples": 7107,
+      "safe_action_advisory_samples": 0
+    },
+    "mcap_files": 1,
+    "recording_bytes": 63587076
+  },
+  {
+    "condition": "pose",
+    "seed": 335,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_010144_173361_523183/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_010144_173361_523183",
+    "gate_result": "PASS",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 328.901,
+    "distance_m": 60.22424888748665,
+    "min_clearance_m": 0.17131114317951346,
+    "wall_clearance_m": 0.1888253312218584,
+    "a10_clearance_m": 0.17131114317951346,
+    "endpoint_xy_m": 0.013781514773588901,
+    "endpoint_yaw_rad": 0.11962530056522434,
+    "rmse_xy_m": 0.07675577330153942,
+    "rmse_yaw_deg": 0.21107362576570904,
+    "rtf_mean": 0.9456776736393294,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.757143370888418,
+        "stamp_ns": 124216819664
+      },
+      {
+        "direction": "east",
+        "world_y": 8.743257479592456,
+        "stamp_ns": 246183646026
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.295294666929964,
+          "stamp_ns": 46562369417
+        },
+        {
+          "direction": "east",
+          "world_y": 9.30504806860498,
+          "stamp_ns": 323691551749
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.130718715001265,
+          "stamp_ns": 96123210399
+        },
+        {
+          "direction": "east",
+          "world_y": 8.159495639169293,
+          "stamp_ns": 274346230081
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.593879782552777,
+          "stamp_ns": 154848321089
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "pose_spawn_world": [
+      30.317065227062187,
+      8.646626783328593,
+      0.01,
+      0.0,
+      0.0,
+      3.0460184752423336
+    ],
+    "sensor_evidence": {
+      "scan_messages_before_goal": 22,
+      "lidar_valid_beams_all_scans": 1401,
+      "lidar_beam_temporal_stddev_median_m": 0.0,
+      "gyro_z_stddev_rad_s": {
+        "/imu_2/raw": 0.00966638077818293,
+        "/imu_4/raw": 0.00933428779717303,
+        "/imu_3/raw": 0.010605519553123537,
+        "/imu_1/raw": 0.010878398617770514
+      },
+      "accel_x_stddev_m_s2": {
+        "/imu_2/raw": 0.10068222454777065,
+        "/imu_4/raw": 0.09225857107727727,
+        "/imu_3/raw": 0.0978022817014902,
+        "/imu_1/raw": 0.10176947921620912
+      },
+      "imu_messages_before_goal": {
+        "/imu_2/raw": 197,
+        "/imu_4/raw": 196,
+        "/imu_3/raw": 196,
+        "/imu_1/raw": 196
+      },
+      "pre_goal_xy_span_m": 0.0
+    },
+    "imu_fusion": {
+      "accepted_channel_counts": {
+        "2": 2,
+        "3": 6953
+      },
+      "samples": 6955,
+      "safe_action_advisory_samples": 0
+    },
+    "mcap_files": 1,
+    "recording_bytes": 61922690
+  },
+  {
+    "condition": "combined",
+    "seed": 335,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_010142_268783_522631/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_010142_268783_522631",
+    "gate_result": "PASS",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 332.992,
+    "distance_m": 60.81628659149077,
+    "min_clearance_m": 0.17381681777525104,
+    "wall_clearance_m": 0.17381681777525104,
+    "a10_clearance_m": 0.21216990199773936,
+    "endpoint_xy_m": 0.025466012149034475,
+    "endpoint_yaw_rad": 0.11603456246925842,
+    "rmse_xy_m": 0.07278472473984604,
+    "rmse_yaw_deg": 0.2140430344093305,
+    "rtf_mean": 0.9365628993496206,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.75398375554083,
+        "stamp_ns": 125480701798
+      },
+      {
+        "direction": "east",
+        "world_y": 8.733695413205934,
+        "stamp_ns": 246915236859
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.34248790778617,
+          "stamp_ns": 47719201469
+        },
+        {
+          "direction": "east",
+          "world_y": 9.341895646217475,
+          "stamp_ns": 324373332273
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.108240158457518,
+          "stamp_ns": 97411801071
+        },
+        {
+          "direction": "east",
+          "world_y": 8.102677964349724,
+          "stamp_ns": 275154453286
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.640585740783478,
+          "stamp_ns": 157292815475
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "pose_spawn_world": [
+      30.317065227062187,
+      8.646626783328593,
+      0.01,
+      0.0,
+      0.0,
+      3.0460184752423336
+    ],
+    "sensor_evidence": {
+      "scan_messages_before_goal": 22,
+      "lidar_valid_beams_all_scans": 1401,
+      "lidar_beam_temporal_stddev_median_m": 0.019632184877991676,
+      "gyro_z_stddev_rad_s": {
+        "/imu_4/raw": 0.0200828686430635,
+        "/imu_3/raw": 0.018006007954855352,
+        "/imu_2/raw": 0.020767719338248093,
+        "/imu_1/raw": 0.02012795393736303
+      },
+      "accel_x_stddev_m_s2": {
+        "/imu_4/raw": 0.19169539370211552,
+        "/imu_3/raw": 0.21526203021573537,
+        "/imu_2/raw": 0.19598929206748636,
+        "/imu_1/raw": 0.1894230133289123
+      },
+      "imu_messages_before_goal": {
+        "/imu_4/raw": 194,
+        "/imu_3/raw": 194,
+        "/imu_2/raw": 194,
+        "/imu_1/raw": 194
+      },
+      "pre_goal_xy_span_m": 0.0
+    },
+    "imu_fusion": {
+      "accepted_channel_counts": {
+        "2": 1,
+        "3": 7110
+      },
+      "samples": 7111,
+      "safe_action_advisory_samples": 0
+    },
+    "mcap_files": 1,
+    "recording_bytes": 64311341
+  },
+  {
+    "condition": "baseline",
+    "seed": 336,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_010813_403598_529276/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_010813_403598_529276",
+    "gate_result": "PASS",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 328.537,
+    "distance_m": 59.96100837864052,
+    "min_clearance_m": 0.20293274814568346,
+    "wall_clearance_m": 0.2038548703170866,
+    "a10_clearance_m": 0.20293274814568346,
+    "endpoint_xy_m": 0.012356250681626286,
+    "endpoint_yaw_rad": 0.09615184565793453,
+    "rmse_xy_m": 0.07643252970356468,
+    "rmse_yaw_deg": 0.21061408877230084,
+    "rtf_mean": 0.9444163765255927,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.754043798862151,
+        "stamp_ns": 121489837067
+      },
+      {
+        "direction": "east",
+        "world_y": 8.738988750022905,
+        "stamp_ns": 244930591482
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.295091809016519,
+          "stamp_ns": 43855891965
+        },
+        {
+          "direction": "east",
+          "world_y": 9.292863644062603,
+          "stamp_ns": 322235265846
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.12435423373326,
+          "stamp_ns": 93440051914
+        },
+        {
+          "direction": "east",
+          "world_y": 8.161768523377487,
+          "stamp_ns": 273086827614
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.593823579995996,
+          "stamp_ns": 152670878399
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "pose_spawn_world": [
+      29.975316314315357,
+      8.767499276901324,
+      0.01,
+      0.0,
+      0.0,
+      3.154040096790776
+    ],
+    "sensor_evidence": {
+      "scan_messages_before_goal": 21,
+      "lidar_valid_beams_all_scans": 1402,
+      "lidar_beam_temporal_stddev_median_m": 0.0,
+      "gyro_z_stddev_rad_s": {
+        "/imu_4/raw": 0.0097861090902783,
+        "/imu_2/raw": 0.010292977582956322,
+        "/imu_3/raw": 0.009433859279522635,
+        "/imu_1/raw": 0.008856287397046882
+      },
+      "accel_x_stddev_m_s2": {
+        "/imu_4/raw": 0.09273764875242978,
+        "/imu_2/raw": 0.10201986835978011,
+        "/imu_3/raw": 0.09121374648444468,
+        "/imu_1/raw": 0.10387647794987451
+      },
+      "imu_messages_before_goal": {
+        "/imu_4/raw": 192,
+        "/imu_2/raw": 192,
+        "/imu_3/raw": 191,
+        "/imu_1/raw": 191
+      },
+      "pre_goal_xy_span_m": 0.0
+    },
+    "imu_fusion": {
+      "accepted_channel_counts": {
+        "2": 1,
+        "3": 6956
+      },
+      "samples": 6957,
+      "safe_action_advisory_samples": 0
+    },
+    "mcap_files": 1,
+    "recording_bytes": 62130414
+  },
+  {
+    "condition": "noise",
+    "seed": 336,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_010758_509171_526931/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_010758_509171_526931",
+    "gate_result": "PASS",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 326.206,
+    "distance_m": 60.01381713864782,
+    "min_clearance_m": 0.1822482747585698,
+    "wall_clearance_m": 0.19214776767051367,
+    "a10_clearance_m": 0.1822482747585698,
+    "endpoint_xy_m": 0.02057118261623393,
+    "endpoint_yaw_rad": 0.0959466298807358,
+    "rmse_xy_m": 0.07531497390325424,
+    "rmse_yaw_deg": 0.21419339618413177,
+    "rtf_mean": 0.9414620141294365,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.752505055082967,
+        "stamp_ns": 121530845571
+      },
+      {
+        "direction": "east",
+        "world_y": 8.734680507822784,
+        "stamp_ns": 243048082532
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.331346025922494,
+          "stamp_ns": 43782302752
+        },
+        {
+          "direction": "east",
+          "world_y": 9.329387712716743,
+          "stamp_ns": 320494488346
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.100995666144632,
+          "stamp_ns": 93488178971
+        },
+        {
+          "direction": "east",
+          "world_y": 8.103557906422774,
+          "stamp_ns": 271260234174
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.645792693899683,
+          "stamp_ns": 152216837795
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "pose_spawn_world": [
+      29.975316314315357,
+      8.767499276901324,
+      0.01,
+      0.0,
+      0.0,
+      3.154040096790776
+    ],
+    "sensor_evidence": {
+      "scan_messages_before_goal": 20,
+      "lidar_valid_beams_all_scans": 1402,
+      "lidar_beam_temporal_stddev_median_m": 0.01999582350254059,
+      "gyro_z_stddev_rad_s": {
+        "/imu_4/raw": 0.02134908972849,
+        "/imu_3/raw": 0.020641102117578664,
+        "/imu_2/raw": 0.017582857170058697,
+        "/imu_1/raw": 0.019159889746159692
+      },
+      "accel_x_stddev_m_s2": {
+        "/imu_4/raw": 0.1796732109944173,
+        "/imu_3/raw": 0.20746980384339161,
+        "/imu_2/raw": 0.20895211999321092,
+        "/imu_1/raw": 0.2035116838692819
+      },
+      "imu_messages_before_goal": {
+        "/imu_4/raw": 178,
+        "/imu_3/raw": 178,
+        "/imu_2/raw": 178,
+        "/imu_1/raw": 178
+      },
+      "pre_goal_xy_span_m": 0.0
+    },
+    "imu_fusion": {
+      "accepted_channel_counts": {
+        "2": 2,
+        "3": 6927
+      },
+      "samples": 6929,
+      "safe_action_advisory_samples": 0
+    },
+    "mcap_files": 1,
+    "recording_bytes": 62068807
+  },
+  {
+    "condition": "pose",
+    "seed": 336,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_010808_875546_528291/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_010808_875546_528291",
+    "gate_result": "PASS",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 328.545,
+    "distance_m": 59.87856984246592,
+    "min_clearance_m": 0.17745937729712905,
+    "wall_clearance_m": 0.19351573499937896,
+    "a10_clearance_m": 0.17745937729712905,
+    "endpoint_xy_m": 0.010549616139707611,
+    "endpoint_yaw_rad": 0.0972823994892617,
+    "rmse_xy_m": 0.07682809482579415,
+    "rmse_yaw_deg": 0.2164503956905182,
+    "rtf_mean": 0.9452138301540363,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.753505230910859,
+        "stamp_ns": 124606908339
+      },
+      {
+        "direction": "east",
+        "world_y": 8.743590969488706,
+        "stamp_ns": 248939897003
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.288523230072439,
+          "stamp_ns": 47010038377
+        },
+        {
+          "direction": "east",
+          "world_y": 9.295125993746225,
+          "stamp_ns": 326236405774
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.142504759882145,
+          "stamp_ns": 96544017253
+        },
+        {
+          "direction": "east",
+          "world_y": 8.159960481997816,
+          "stamp_ns": 277095641674
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.596454357701984,
+          "stamp_ns": 155094194561
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "pose_spawn_world": [
+      29.699298486276973,
+      8.606337655900598,
+      0.01,
+      0.0,
+      0.0,
+      3.1024719132701
+    ],
+    "sensor_evidence": {
+      "scan_messages_before_goal": 22,
+      "lidar_valid_beams_all_scans": 1403,
+      "lidar_beam_temporal_stddev_median_m": 0.0,
+      "gyro_z_stddev_rad_s": {
+        "/imu_4/raw": 0.00996976945218609,
+        "/imu_3/raw": 0.010389840372847946,
+        "/imu_2/raw": 0.010789365045610873,
+        "/imu_1/raw": 0.010018754353908131
+      },
+      "accel_x_stddev_m_s2": {
+        "/imu_4/raw": 0.09659542796825543,
+        "/imu_3/raw": 0.08691850611018911,
+        "/imu_2/raw": 0.10243024398201517,
+        "/imu_1/raw": 0.10147729522336123
+      },
+      "imu_messages_before_goal": {
+        "/imu_4/raw": 190,
+        "/imu_3/raw": 190,
+        "/imu_2/raw": 190,
+        "/imu_1/raw": 190
+      },
+      "pre_goal_xy_span_m": 0.0
+    },
+    "imu_fusion": {
+      "accepted_channel_counts": {
+        "2": 3,
+        "3": 6948
+      },
+      "samples": 6951,
+      "safe_action_advisory_samples": 0
+    },
+    "mcap_files": 1,
+    "recording_bytes": 62334100
+  },
+  {
+    "condition": "combined",
+    "seed": 336,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_010806_359325_527771/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_010806_359325_527771",
+    "gate_result": "PASS",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 330.078,
+    "distance_m": 60.1398689840056,
+    "min_clearance_m": 0.18403044346765335,
+    "wall_clearance_m": 0.18403044346765335,
+    "a10_clearance_m": 0.21527946771674394,
+    "endpoint_xy_m": 0.02734122139480949,
+    "endpoint_yaw_rad": 0.10353238154170996,
+    "rmse_xy_m": 0.0749236202170854,
+    "rmse_yaw_deg": 0.22526121027609936,
+    "rtf_mean": 0.9429982507214528,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.751878535871082,
+        "stamp_ns": 121105842847
+      },
+      {
+        "direction": "east",
+        "world_y": 8.730937514356794,
+        "stamp_ns": 245961554136
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.340704624931123,
+          "stamp_ns": 43379272047
+        },
+        {
+          "direction": "east",
+          "world_y": 9.341369413722276,
+          "stamp_ns": 323380141164
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.101337336642256,
+          "stamp_ns": 93040930900
+        },
+        {
+          "direction": "east",
+          "world_y": 8.092513305516581,
+          "stamp_ns": 274204611283
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.640718613073367,
+          "stamp_ns": 152754593721
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "pose_spawn_world": [
+      29.699298486276973,
+      8.606337655900598,
+      0.01,
+      0.0,
+      0.0,
+      3.1024719132701
+    ],
+    "sensor_evidence": {
+      "scan_messages_before_goal": 20,
+      "lidar_valid_beams_all_scans": 1403,
+      "lidar_beam_temporal_stddev_median_m": 0.01962418295443058,
+      "gyro_z_stddev_rad_s": {
+        "/imu_4/raw": 0.01915482156172699,
+        "/imu_3/raw": 0.018596161772834626,
+        "/imu_2/raw": 0.02107919604913432,
+        "/imu_1/raw": 0.022202337207040797
+      },
+      "accel_x_stddev_m_s2": {
+        "/imu_4/raw": 0.19925314038054037,
+        "/imu_3/raw": 0.20050673391097623,
+        "/imu_2/raw": 0.2026439524366291,
+        "/imu_1/raw": 0.21271159877065293
+      },
+      "imu_messages_before_goal": {
+        "/imu_4/raw": 178,
+        "/imu_3/raw": 178,
+        "/imu_2/raw": 178,
+        "/imu_1/raw": 178
+      },
+      "pre_goal_xy_span_m": 0.0
+    },
+    "imu_fusion": {
+      "accepted_channel_counts": {
+        "2": 3,
+        "3": 6997
+      },
+      "samples": 7000,
+      "safe_action_advisory_samples": 0
+    },
+    "mcap_files": 1,
+    "recording_bytes": 63500437
+  },
+  {
+    "condition": "baseline",
+    "seed": 337,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_011430_842519_533676/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_011430_842519_533676",
+    "gate_result": "PASS",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 329.087,
+    "distance_m": 60.09839030775774,
+    "min_clearance_m": 0.18386741868736617,
+    "wall_clearance_m": 0.18386741868736617,
+    "a10_clearance_m": 0.19314643143542656,
+    "endpoint_xy_m": 0.027799819957017496,
+    "endpoint_yaw_rad": 0.10235767412038953,
+    "rmse_xy_m": 0.053814358923490374,
+    "rmse_yaw_deg": 0.21000745886837696,
+    "rtf_mean": 0.9424147553758323,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.758475170555341,
+        "stamp_ns": 122921752500
+      },
+      {
+        "direction": "east",
+        "world_y": 8.740281461067543,
+        "stamp_ns": 246563111457
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.297920853100592,
+          "stamp_ns": 45322143443
+        },
+        {
+          "direction": "east",
+          "world_y": 9.302183090634978,
+          "stamp_ns": 323866620241
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.130149061995432,
+          "stamp_ns": 94861369805
+        },
+        {
+          "direction": "east",
+          "world_y": 8.157076734537773,
+          "stamp_ns": 274717009854
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.594344066551639,
+          "stamp_ns": 153465190571
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "pose_spawn_world": [
+      29.985092954896345,
+      8.773736900883774,
+      0.01,
+      0.0,
+      0.0,
+      3.1374003608413896
+    ],
+    "sensor_evidence": {
+      "scan_messages_before_goal": 21,
+      "lidar_valid_beams_all_scans": 1403,
+      "lidar_beam_temporal_stddev_median_m": 0.0,
+      "gyro_z_stddev_rad_s": {
+        "/imu_4/raw": 0.010284170901091008,
+        "/imu_3/raw": 0.010226927702246877,
+        "/imu_2/raw": 0.010564122107889843,
+        "/imu_1/raw": 0.009244315505251453
+      },
+      "accel_x_stddev_m_s2": {
+        "/imu_4/raw": 0.10308464160942504,
+        "/imu_3/raw": 0.10127006801125665,
+        "/imu_2/raw": 0.10212101787420394,
+        "/imu_1/raw": 0.10823187927386665
+      },
+      "imu_messages_before_goal": {
+        "/imu_4/raw": 185,
+        "/imu_3/raw": 185,
+        "/imu_2/raw": 185,
+        "/imu_1/raw": 185
+      },
+      "pre_goal_xy_span_m": 0.0
+    },
+    "imu_fusion": {
+      "accepted_channel_counts": {
+        "2": 1,
+        "3": 6983
+      },
+      "samples": 6984,
+      "safe_action_advisory_samples": 0
+    },
+    "mcap_files": 1,
+    "recording_bytes": 62152169
+  },
+  {
+    "condition": "noise",
+    "seed": 337,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_011434_880584_534268/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_011434_880584_534268",
+    "gate_result": "PASS",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 329.272,
+    "distance_m": 60.34623933902254,
+    "min_clearance_m": 0.19082815401075437,
+    "wall_clearance_m": 0.19082815401075437,
+    "a10_clearance_m": 0.21423101329586497,
+    "endpoint_xy_m": 0.01151302673845155,
+    "endpoint_yaw_rad": 0.09347253920252387,
+    "rmse_xy_m": 0.09253792486996908,
+    "rmse_yaw_deg": 0.22098089792432715,
+    "rtf_mean": 0.9416850288956489,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.742221628486124,
+        "stamp_ns": 123460451386
+      },
+      {
+        "direction": "east",
+        "world_y": 8.733944526426958,
+        "stamp_ns": 247073196363
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.344025003977304,
+          "stamp_ns": 45704149530
+        },
+        {
+          "direction": "east",
+          "world_y": 9.342686250345396,
+          "stamp_ns": 324542015216
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.111539693397177,
+          "stamp_ns": 95374452919
+        },
+        {
+          "direction": "east",
+          "world_y": 8.102005300902436,
+          "stamp_ns": 275310982359
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.648382393564229,
+          "stamp_ns": 154604994927
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "pose_spawn_world": [
+      29.985092954896345,
+      8.773736900883774,
+      0.01,
+      0.0,
+      0.0,
+      3.1374003608413896
+    ],
+    "sensor_evidence": {
+      "scan_messages_before_goal": 22,
+      "lidar_valid_beams_all_scans": 1403,
+      "lidar_beam_temporal_stddev_median_m": 0.01958724856376648,
+      "gyro_z_stddev_rad_s": {
+        "/imu_1/raw": 0.01705287447757579,
+        "/imu_4/raw": 0.01931259613267852,
+        "/imu_3/raw": 0.01823542130316121,
+        "/imu_2/raw": 0.021642858868392966
+      },
+      "accel_x_stddev_m_s2": {
+        "/imu_1/raw": 0.19011602233983393,
+        "/imu_4/raw": 0.21132368426753678,
+        "/imu_3/raw": 0.2035016208535267,
+        "/imu_2/raw": 0.19466390778250106
+      },
+      "imu_messages_before_goal": {
+        "/imu_1/raw": 194,
+        "/imu_4/raw": 193,
+        "/imu_3/raw": 193,
+        "/imu_2/raw": 193
+      },
+      "pre_goal_xy_span_m": 0.0
+    },
+    "imu_fusion": {
+      "accepted_channel_counts": {
+        "2": 2,
+        "3": 6991
+      },
+      "samples": 6993,
+      "safe_action_advisory_samples": 0
+    },
+    "mcap_files": 1,
+    "recording_bytes": 62508281
+  },
+  {
+    "condition": "pose",
+    "seed": 337,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_011418_369927_532695/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_011418_369927_532695",
+    "gate_result": "PASS",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 327.361,
+    "distance_m": 59.79897375852892,
+    "min_clearance_m": 0.18569703576432534,
+    "wall_clearance_m": 0.19283585082644572,
+    "a10_clearance_m": 0.18569703576432534,
+    "endpoint_xy_m": 0.01243380613639827,
+    "endpoint_yaw_rad": 0.10768625947659002,
+    "rmse_xy_m": 0.052998793785163284,
+    "rmse_yaw_deg": 0.20280709178377895,
+    "rtf_mean": 0.9361172315228008,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.759532680722062,
+        "stamp_ns": 119982651925
+      },
+      {
+        "direction": "east",
+        "world_y": 8.740757506358447,
+        "stamp_ns": 241458222116
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.296280356615213,
+          "stamp_ns": 42390038707
+        },
+        {
+          "direction": "east",
+          "world_y": 9.297923183507214,
+          "stamp_ns": 318750883436
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.153145568554915,
+          "stamp_ns": 91946169725
+        },
+        {
+          "direction": "east",
+          "world_y": 8.156275887109805,
+          "stamp_ns": 269624280009
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.59328625302068,
+          "stamp_ns": 150660416313
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "pose_spawn_world": [
+      29.713071246861475,
+      8.959860317700093,
+      0.01,
+      0.0,
+      0.0,
+      3.2417378671421555
+    ],
+    "sensor_evidence": {
+      "scan_messages_before_goal": 22,
+      "lidar_valid_beams_all_scans": 1404,
+      "lidar_beam_temporal_stddev_median_m": 0.0,
+      "gyro_z_stddev_rad_s": {
+        "/imu_4/raw": 0.011143858596607383,
+        "/imu_3/raw": 0.01042508654989323,
+        "/imu_2/raw": 0.010646210344564358,
+        "/imu_1/raw": 0.009274547395711727
+      },
+      "accel_x_stddev_m_s2": {
+        "/imu_4/raw": 0.10278774935256949,
+        "/imu_3/raw": 0.10260886768950377,
+        "/imu_2/raw": 0.09728697844173118,
+        "/imu_1/raw": 0.10207923865682532
+      },
+      "imu_messages_before_goal": {
+        "/imu_4/raw": 201,
+        "/imu_3/raw": 201,
+        "/imu_2/raw": 201,
+        "/imu_1/raw": 201
+      },
+      "pre_goal_xy_span_m": 0.0
+    },
+    "imu_fusion": {
+      "accepted_channel_counts": {
+        "2": 1,
+        "3": 6993
+      },
+      "samples": 6994,
+      "safe_action_advisory_samples": 0
+    },
+    "mcap_files": 1,
+    "recording_bytes": 61795753
+  },
+  {
+    "condition": "combined",
+    "seed": 337,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_011434_542964_534254/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_011434_542964_534254",
+    "gate_result": "PASS",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 328.231,
+    "distance_m": 59.98079521852953,
+    "min_clearance_m": 0.18228715492774228,
+    "wall_clearance_m": 0.18228715492774228,
+    "a10_clearance_m": 0.19912942228886413,
+    "endpoint_xy_m": 0.012150048161213966,
+    "endpoint_yaw_rad": 0.11623893485776086,
+    "rmse_xy_m": 0.07636732048293052,
+    "rmse_yaw_deg": 0.22147912242421566,
+    "rtf_mean": 0.9421008299942112,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.755247214759088,
+        "stamp_ns": 122255987893
+      },
+      {
+        "direction": "east",
+        "world_y": 8.738946082778321,
+        "stamp_ns": 246865797737
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.33693285424768,
+          "stamp_ns": 44449679092
+        },
+        {
+          "direction": "east",
+          "world_y": 9.338100254237073,
+          "stamp_ns": 324308601408
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.105301619783184,
+          "stamp_ns": 94177839935
+        },
+        {
+          "direction": "east",
+          "world_y": 8.102966946330435,
+          "stamp_ns": 275093049890
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.64599972103075,
+          "stamp_ns": 153600674680
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "pose_spawn_world": [
+      29.713071246861475,
+      8.959860317700093,
+      0.01,
+      0.0,
+      0.0,
+      3.2417378671421555
+    ],
+    "sensor_evidence": {
+      "scan_messages_before_goal": 22,
+      "lidar_valid_beams_all_scans": 1404,
+      "lidar_beam_temporal_stddev_median_m": 0.019538166001439095,
+      "gyro_z_stddev_rad_s": {
+        "/imu_4/raw": 0.018511794682677784,
+        "/imu_3/raw": 0.01769122065496334,
+        "/imu_2/raw": 0.021683153458258917,
+        "/imu_1/raw": 0.016991559231930412
+      },
+      "accel_x_stddev_m_s2": {
+        "/imu_4/raw": 0.21802722743516564,
+        "/imu_3/raw": 0.21046066894385326,
+        "/imu_2/raw": 0.19636215387722192,
+        "/imu_1/raw": 0.18940892810823062
+      },
+      "imu_messages_before_goal": {
+        "/imu_4/raw": 196,
+        "/imu_3/raw": 196,
+        "/imu_2/raw": 196,
+        "/imu_1/raw": 196
+      },
+      "pre_goal_xy_span_m": 0.0
+    },
+    "imu_fusion": {
+      "accepted_channel_counts": {
+        "2": 3,
+        "3": 6965
+      },
+      "samples": 6968,
+      "safe_action_advisory_samples": 0
+    },
+    "mcap_files": 1,
+    "recording_bytes": 62969308
+  },
+  {
+    "condition": "baseline",
+    "seed": 338,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_012058_360790_540351/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_012058_360790_540351",
+    "gate_result": "PASS",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 330.87,
+    "distance_m": 60.36426827258764,
+    "min_clearance_m": 0.18096359449096336,
+    "wall_clearance_m": 0.18342664212592186,
+    "a10_clearance_m": 0.18096359449096336,
+    "endpoint_xy_m": 0.02235148814994085,
+    "endpoint_yaw_rad": 0.1050584367779187,
+    "rmse_xy_m": 0.07596895282507844,
+    "rmse_yaw_deg": 0.21407202071918469,
+    "rtf_mean": 0.9397070990735452,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.752980766935123,
+        "stamp_ns": 122096468976
+      },
+      {
+        "direction": "east",
+        "world_y": 8.74100008563782,
+        "stamp_ns": 247097834975
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.300557791241474,
+          "stamp_ns": 44401139079
+        },
+        {
+          "direction": "east",
+          "world_y": 9.30211830487235,
+          "stamp_ns": 324709517544
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.115325126184135,
+          "stamp_ns": 94029765746
+        },
+        {
+          "direction": "east",
+          "world_y": 8.158067947400841,
+          "stamp_ns": 275245698852
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.594949218562459,
+          "stamp_ns": 152614444268
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "pose_spawn_world": [
+      29.980476724882504,
+      8.734636135791906,
+      0.01,
+      0.0,
+      0.0,
+      3.141475409808053
+    ],
+    "sensor_evidence": {
+      "scan_messages_before_goal": 23,
+      "lidar_valid_beams_all_scans": 1402,
+      "lidar_beam_temporal_stddev_median_m": 0.0,
+      "gyro_z_stddev_rad_s": {
+        "/imu_4/raw": 0.010339325543257841,
+        "/imu_3/raw": 0.010292144420049172,
+        "/imu_2/raw": 0.00982564219980923,
+        "/imu_1/raw": 0.009055177768470651
+      },
+      "accel_x_stddev_m_s2": {
+        "/imu_4/raw": 0.09446384031603128,
+        "/imu_3/raw": 0.09196691359327444,
+        "/imu_2/raw": 0.0979379731749057,
+        "/imu_1/raw": 0.10750592460708266
+      },
+      "imu_messages_before_goal": {
+        "/imu_4/raw": 214,
+        "/imu_3/raw": 214,
+        "/imu_2/raw": 214,
+        "/imu_1/raw": 214
+      },
+      "pre_goal_xy_span_m": 0.0
+    },
+    "imu_fusion": {
+      "accepted_channel_counts": {
+        "2": 4,
+        "3": 7038
+      },
+      "samples": 7042,
+      "safe_action_advisory_samples": 0
+    },
+    "mcap_files": 1,
+    "recording_bytes": 62269320
+  },
+  {
+    "condition": "noise",
+    "seed": 338,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_012054_551255_539754/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_012054_551255_539754",
+    "gate_result": "PASS",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 332.655,
+    "distance_m": 60.5829439718555,
+    "min_clearance_m": 0.20289242398926022,
+    "wall_clearance_m": 0.20289242398926022,
+    "a10_clearance_m": 0.21274625744455214,
+    "endpoint_xy_m": 0.02152161036457825,
+    "endpoint_yaw_rad": 0.1007728507872532,
+    "rmse_xy_m": 0.07814847582824654,
+    "rmse_yaw_deg": 0.2397291132321629,
+    "rtf_mean": 0.9375542088002196,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.744682872400107,
+        "stamp_ns": 121023673425
+      },
+      {
+        "direction": "east",
+        "world_y": 8.726200104002318,
+        "stamp_ns": 247668167640
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.338147550882727,
+          "stamp_ns": 43271463455
+        },
+        {
+          "direction": "east",
+          "world_y": 9.345291246354043,
+          "stamp_ns": 325137824756
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.107878630024329,
+          "stamp_ns": 92964606003
+        },
+        {
+          "direction": "east",
+          "world_y": 8.09905406555268,
+          "stamp_ns": 275886934046
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.646717581903501,
+          "stamp_ns": 154824926530
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "pose_spawn_world": [
+      29.980476724882504,
+      8.734636135791906,
+      0.01,
+      0.0,
+      0.0,
+      3.141475409808053
+    ],
+    "sensor_evidence": {
+      "scan_messages_before_goal": 20,
+      "lidar_valid_beams_all_scans": 1402,
+      "lidar_beam_temporal_stddev_median_m": 0.019463013857603073,
+      "gyro_z_stddev_rad_s": {
+        "/imu_2/raw": 0.023168909409350024,
+        "/imu_4/raw": 0.019077552082504584,
+        "/imu_3/raw": 0.01922003280293292,
+        "/imu_1/raw": 0.020077121683449894
+      },
+      "accel_x_stddev_m_s2": {
+        "/imu_2/raw": 0.19365386867113882,
+        "/imu_4/raw": 0.2041207988092172,
+        "/imu_3/raw": 0.19227116947793366,
+        "/imu_1/raw": 0.19050604699108764
+      },
+      "imu_messages_before_goal": {
+        "/imu_2/raw": 181,
+        "/imu_4/raw": 181,
+        "/imu_3/raw": 180,
+        "/imu_1/raw": 180
+      },
+      "pre_goal_xy_span_m": 0.0
+    },
+    "imu_fusion": {
+      "accepted_channel_counts": {
+        "2": 4,
+        "3": 7092
+      },
+      "samples": 7096,
+      "safe_action_advisory_samples": 0
+    },
+    "mcap_files": 1,
+    "recording_bytes": 63480639
+  },
+  {
+    "condition": "pose",
+    "seed": 338,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_012100_629154_541064/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_012100_629154_541064",
+    "gate_result": "PASS",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 328.718,
+    "distance_m": 59.93988144613966,
+    "min_clearance_m": 0.18884030096656357,
+    "wall_clearance_m": 0.18884030096656357,
+    "a10_clearance_m": 0.19050977371921496,
+    "endpoint_xy_m": 0.010571684128302271,
+    "endpoint_yaw_rad": 0.08272240028319254,
+    "rmse_xy_m": 0.08451639793209224,
+    "rmse_yaw_deg": 0.21138223159414238,
+    "rtf_mean": 0.9384994617900988,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.750564546554372,
+        "stamp_ns": 122626548866
+      },
+      {
+        "direction": "east",
+        "world_y": 8.745395269148691,
+        "stamp_ns": 246367737159
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.290896677525616,
+          "stamp_ns": 44975523128
+        },
+        {
+          "direction": "east",
+          "world_y": 9.303105261171792,
+          "stamp_ns": 323854665629
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.128252396806564,
+          "stamp_ns": 94558329903
+        },
+        {
+          "direction": "east",
+          "world_y": 8.129291947046942,
+          "stamp_ns": 274556073640
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.591046670082164,
+          "stamp_ns": 153186058928
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "pose_spawn_world": [
+      29.7630236956995,
+      8.635250262068539,
+      0.01,
+      0.0,
+      0.0,
+      3.087426543979836
+    ],
+    "sensor_evidence": {
+      "scan_messages_before_goal": 22,
+      "lidar_valid_beams_all_scans": 1404,
+      "lidar_beam_temporal_stddev_median_m": 0.0,
+      "gyro_z_stddev_rad_s": {
+        "/imu_4/raw": 0.009759769440903007,
+        "/imu_3/raw": 0.00959353620717637,
+        "/imu_2/raw": 0.00940988410164324,
+        "/imu_1/raw": 0.008678023998040746
+      },
+      "accel_x_stddev_m_s2": {
+        "/imu_4/raw": 0.09993694231221298,
+        "/imu_3/raw": 0.09598873996210884,
+        "/imu_2/raw": 0.1014175929934551,
+        "/imu_1/raw": 0.11432462752635535
+      },
+      "imu_messages_before_goal": {
+        "/imu_4/raw": 195,
+        "/imu_3/raw": 195,
+        "/imu_2/raw": 195,
+        "/imu_1/raw": 195
+      },
+      "pre_goal_xy_span_m": 0.0
+    },
+    "imu_fusion": {
+      "accepted_channel_counts": {
+        "2": 3,
+        "3": 7002
+      },
+      "samples": 7005,
+      "safe_action_advisory_samples": 0
+    },
+    "mcap_files": 1,
+    "recording_bytes": 61789090
+  },
+  {
+    "condition": "combined",
+    "seed": 338,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_012040_944602_538791/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_012040_944602_538791",
+    "gate_result": "FAIL",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": false,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 331.599,
+    "distance_m": 60.69489848043966,
+    "min_clearance_m": 0.1924491830909305,
+    "wall_clearance_m": 0.1924491830909305,
+    "a10_clearance_m": 0.20627456619845222,
+    "endpoint_xy_m": 0.08500799458520647,
+    "endpoint_yaw_rad": 0.24951847247634082,
+    "rmse_xy_m": 0.09144194638787753,
+    "rmse_yaw_deg": 0.2316355791926024,
+    "rtf_mean": 0.9345415454339698,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.744041537191853,
+        "stamp_ns": 120446321879
+      },
+      {
+        "direction": "east",
+        "world_y": 8.729425491624934,
+        "stamp_ns": 249091597805
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.331372131757727,
+          "stamp_ns": 42764008378
+        },
+        {
+          "direction": "east",
+          "world_y": 9.34456720478851,
+          "stamp_ns": 326576698666
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.109685228469692,
+          "stamp_ns": 92418107153
+        },
+        {
+          "direction": "east",
+          "world_y": 8.102927562205704,
+          "stamp_ns": 277336900047
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.644851807084743,
+          "stamp_ns": 152674401850
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "pose_spawn_world": [
+      29.7630236956995,
+      8.635250262068539,
+      0.01,
+      0.0,
+      0.0,
+      3.087426543979836
+    ],
+    "sensor_evidence": {
+      "scan_messages_before_goal": 20,
+      "lidar_valid_beams_all_scans": 1404,
+      "lidar_beam_temporal_stddev_median_m": 0.01970307156443596,
+      "gyro_z_stddev_rad_s": {
+        "/imu_4/raw": 0.021060800369987157,
+        "/imu_3/raw": 0.018646615755780086,
+        "/imu_2/raw": 0.02180093314857336,
+        "/imu_1/raw": 0.018515415148278442
+      },
+      "accel_x_stddev_m_s2": {
+        "/imu_4/raw": 0.2273451491965217,
+        "/imu_3/raw": 0.18055791477885882,
+        "/imu_2/raw": 0.1971389457359953,
+        "/imu_1/raw": 0.1939078120103596
+      },
+      "imu_messages_before_goal": {
+        "/imu_4/raw": 178,
+        "/imu_3/raw": 178,
+        "/imu_2/raw": 178,
+        "/imu_1/raw": 178
+      },
+      "pre_goal_xy_span_m": 0.0
+    },
+    "imu_fusion": {
+      "accepted_channel_counts": {
+        "2": 4,
+        "3": 7092
+      },
+      "samples": 7096,
+      "safe_action_advisory_samples": 0
+    },
+    "mcap_files": 1,
+    "recording_bytes": 63647733
+  },
+  {
+    "condition": "baseline",
+    "seed": 339,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_012708_211378_544808/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_012708_211378_544808",
+    "gate_result": "PASS",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 328.305,
+    "distance_m": 60.12400964563798,
+    "min_clearance_m": 0.1927468679736872,
+    "wall_clearance_m": 0.2032267252721951,
+    "a10_clearance_m": 0.1927468679736872,
+    "endpoint_xy_m": 0.023311652691347023,
+    "endpoint_yaw_rad": 0.11523647488169819,
+    "rmse_xy_m": 0.07708163536630319,
+    "rmse_yaw_deg": 0.21527377872189957,
+    "rtf_mean": 0.9263975949777415,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.748844637993251,
+        "stamp_ns": 121861653065
+      },
+      {
+        "direction": "east",
+        "world_y": 8.741361233329524,
+        "stamp_ns": 244478642587
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.299313795376536,
+          "stamp_ns": 44274618143
+        },
+        {
+          "direction": "east",
+          "world_y": 9.298736617247641,
+          "stamp_ns": 322012050746
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.136808892929457,
+          "stamp_ns": 93840089583
+        },
+        {
+          "direction": "east",
+          "world_y": 8.155750855471952,
+          "stamp_ns": 272642211010
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.595703246793346,
+          "stamp_ns": 152190662824
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "pose_spawn_world": [
+      29.98206185319771,
+      8.783519898337262,
+      0.01,
+      0.0,
+      0.0,
+      3.1458063916869627
+    ],
+    "sensor_evidence": {
+      "scan_messages_before_goal": 22,
+      "lidar_valid_beams_all_scans": 1403,
+      "lidar_beam_temporal_stddev_median_m": 0.0,
+      "gyro_z_stddev_rad_s": {
+        "/imu_4/raw": 0.008730612498296847,
+        "/imu_3/raw": 0.010579097408485933,
+        "/imu_2/raw": 0.00927599509347009,
+        "/imu_1/raw": 0.010195734717022176
+      },
+      "accel_x_stddev_m_s2": {
+        "/imu_4/raw": 0.09407391292206041,
+        "/imu_3/raw": 0.09864263091907201,
+        "/imu_2/raw": 0.1022179237467724,
+        "/imu_1/raw": 0.11085942138947974
+      },
+      "imu_messages_before_goal": {
+        "/imu_4/raw": 200,
+        "/imu_3/raw": 200,
+        "/imu_2/raw": 200,
+        "/imu_1/raw": 200
+      },
+      "pre_goal_xy_span_m": 0.0
+    },
+    "imu_fusion": {
+      "accepted_channel_counts": {
+        "2": 4,
+        "3": 7083
+      },
+      "samples": 7087,
+      "safe_action_advisory_samples": 0
+    },
+    "mcap_files": 1,
+    "recording_bytes": 61559268
+  },
+  {
+    "condition": "noise",
+    "seed": 339,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_012724_670490_546255/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_012724_670490_546255",
+    "gate_result": "PASS",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 332.159,
+    "distance_m": 60.80005873007596,
+    "min_clearance_m": 0.20752751510561446,
+    "wall_clearance_m": 0.20752751510561446,
+    "a10_clearance_m": 0.20972448262460822,
+    "endpoint_xy_m": 0.014446949890127828,
+    "endpoint_yaw_rad": 0.046288370086955875,
+    "rmse_xy_m": 0.0757248603364547,
+    "rmse_yaw_deg": 0.2187044915782258,
+    "rtf_mean": 0.9330962147674404,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.740623275626083,
+        "stamp_ns": 123066042747
+      },
+      {
+        "direction": "east",
+        "world_y": 8.732127326327268,
+        "stamp_ns": 247964227122
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.336915098898025,
+          "stamp_ns": 45356283163
+        },
+        {
+          "direction": "east",
+          "world_y": 9.337000511904625,
+          "stamp_ns": 325407345982
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.111853232987093,
+          "stamp_ns": 95011393916
+        },
+        {
+          "direction": "east",
+          "world_y": 8.105112045888143,
+          "stamp_ns": 276202341647
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.64876121915865,
+          "stamp_ns": 153051138201
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "pose_spawn_world": [
+      29.98206185319771,
+      8.783519898337262,
+      0.01,
+      0.0,
+      0.0,
+      3.1458063916869627
+    ],
+    "sensor_evidence": {
+      "scan_messages_before_goal": 26,
+      "lidar_valid_beams_all_scans": 1402,
+      "lidar_beam_temporal_stddev_median_m": 0.019457384943962097,
+      "gyro_z_stddev_rad_s": {
+        "/imu_4/raw": 0.019220459971849256,
+        "/imu_3/raw": 0.020489459065174735,
+        "/imu_2/raw": 0.02151637573339627,
+        "/imu_1/raw": 0.020245603689205784
+      },
+      "accel_x_stddev_m_s2": {
+        "/imu_4/raw": 0.19537644312598,
+        "/imu_3/raw": 0.20108826463550794,
+        "/imu_2/raw": 0.21509470476903472,
+        "/imu_1/raw": 0.1983514950552202
+      },
+      "imu_messages_before_goal": {
+        "/imu_4/raw": 230,
+        "/imu_3/raw": 230,
+        "/imu_2/raw": 230,
+        "/imu_1/raw": 230
+      },
+      "pre_goal_xy_span_m": 0.0
+    },
+    "imu_fusion": {
+      "accepted_channel_counts": {
+        "2": 6,
+        "3": 7113
+      },
+      "samples": 7119,
+      "safe_action_advisory_samples": 0
+    },
+    "mcap_files": 1,
+    "recording_bytes": 63850732
+  },
+  {
+    "condition": "pose",
+    "seed": 339,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_012722_653953_545775/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_012722_653953_545775",
+    "gate_result": "PASS",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 326.669,
+    "distance_m": 59.79124352994832,
+    "min_clearance_m": 0.1894673088801722,
+    "wall_clearance_m": 0.1894673088801722,
+    "a10_clearance_m": 0.18960527503337585,
+    "endpoint_xy_m": 0.014541016755731719,
+    "endpoint_yaw_rad": 0.10952399916325674,
+    "rmse_xy_m": 0.0837843893206034,
+    "rmse_yaw_deg": 0.2170275518876234,
+    "rtf_mean": 0.9327178114932879,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.75693762620599,
+        "stamp_ns": 122754478663
+      },
+      {
+        "direction": "east",
+        "world_y": 8.742163616573906,
+        "stamp_ns": 244923215129
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.300842131865954,
+          "stamp_ns": 45160692208
+        },
+        {
+          "direction": "east",
+          "world_y": 9.299786260768432,
+          "stamp_ns": 322245251604
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.162904973346262,
+          "stamp_ns": 94710457194
+        },
+        {
+          "direction": "east",
+          "world_y": 8.159581334760139,
+          "stamp_ns": 273109246973
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.595660897607282,
+          "stamp_ns": 153152319416
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "pose_spawn_world": [
+      29.75625481526287,
+      8.600525900092869,
+      0.01,
+      0.0,
+      0.0,
+      3.057269289151144
+    ],
+    "sensor_evidence": {
+      "scan_messages_before_goal": 20,
+      "lidar_valid_beams_all_scans": 1404,
+      "lidar_beam_temporal_stddev_median_m": 0.0,
+      "gyro_z_stddev_rad_s": {
+        "/imu_4/raw": 0.009492321398874813,
+        "/imu_3/raw": 0.009939268383629872,
+        "/imu_2/raw": 0.009951825348150204,
+        "/imu_1/raw": 0.009595747161370282
+      },
+      "accel_x_stddev_m_s2": {
+        "/imu_4/raw": 0.10117651156430964,
+        "/imu_3/raw": 0.09766344061181259,
+        "/imu_2/raw": 0.09721131841488943,
+        "/imu_1/raw": 0.1016671818301758
+      },
+      "imu_messages_before_goal": {
+        "/imu_4/raw": 152,
+        "/imu_3/raw": 152,
+        "/imu_2/raw": 153,
+        "/imu_1/raw": 153
+      },
+      "pre_goal_xy_span_m": 0.0
+    },
+    "imu_fusion": {
+      "accepted_channel_counts": {
+        "2": 1,
+        "3": 7004
+      },
+      "samples": 7005,
+      "safe_action_advisory_samples": 0
+    },
+    "mcap_files": 1,
+    "recording_bytes": 61390380
+  },
+  {
+    "condition": "combined",
+    "seed": 339,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_012726_367816_546829/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_012726_367816_546829",
+    "gate_result": "PASS",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 330.391,
+    "distance_m": 60.05736897982141,
+    "min_clearance_m": 0.18962131712473002,
+    "wall_clearance_m": 0.18962131712473002,
+    "a10_clearance_m": 0.2025937836180119,
+    "endpoint_xy_m": 0.026200003358936286,
+    "endpoint_yaw_rad": 0.11722541523854896,
+    "rmse_xy_m": 0.07640684264427092,
+    "rmse_yaw_deg": 0.2284724013217896,
+    "rtf_mean": 0.9325138981517525,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.750028541719667,
+        "stamp_ns": 121897261424
+      },
+      {
+        "direction": "east",
+        "world_y": 8.733473170206095,
+        "stamp_ns": 246476614678
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.340906698896084,
+          "stamp_ns": 44168048420
+        },
+        {
+          "direction": "east",
+          "world_y": 9.34901370919735,
+          "stamp_ns": 323930946204
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.101477340550383,
+          "stamp_ns": 93827614809
+        },
+        {
+          "direction": "east",
+          "world_y": 8.105634056968,
+          "stamp_ns": 274702730311
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.648233778301364,
+          "stamp_ns": 153514901734
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "pose_spawn_world": [
+      29.75625481526287,
+      8.600525900092869,
+      0.01,
+      0.0,
+      0.0,
+      3.057269289151144
+    ],
+    "sensor_evidence": {
+      "scan_messages_before_goal": 24,
+      "lidar_valid_beams_all_scans": 1404,
+      "lidar_beam_temporal_stddev_median_m": 0.019458193331956863,
+      "gyro_z_stddev_rad_s": {
+        "/imu_4/raw": 0.019432471861989667,
+        "/imu_2/raw": 0.020001979510097197,
+        "/imu_3/raw": 0.020194436935004993,
+        "/imu_1/raw": 0.019517322533378085
+      },
+      "accel_x_stddev_m_s2": {
+        "/imu_4/raw": 0.18005620329101737,
+        "/imu_2/raw": 0.21495089466448566,
+        "/imu_3/raw": 0.1975252481788337,
+        "/imu_1/raw": 0.2096319952203746
+      },
+      "imu_messages_before_goal": {
+        "/imu_4/raw": 215,
+        "/imu_2/raw": 215,
+        "/imu_3/raw": 214,
+        "/imu_1/raw": 214
+      },
+      "pre_goal_xy_span_m": 0.0
+    },
+    "imu_fusion": {
+      "accepted_channel_counts": {
+        "0": 1,
+        "2": 1,
+        "3": 7083
+      },
+      "samples": 7085,
+      "safe_action_advisory_samples": 1
+    },
+    "mcap_files": 1,
+    "recording_bytes": 65634882
+  },
+  {
+    "condition": "baseline",
+    "seed": 340,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_013355_800194_552934/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_013355_800194_552934",
+    "gate_result": "PASS",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 326.528,
+    "distance_m": 60.02271326872677,
+    "min_clearance_m": 0.1867767407678224,
+    "wall_clearance_m": 0.1867767407678224,
+    "a10_clearance_m": 0.18881115121176278,
+    "endpoint_xy_m": 0.012263851351859327,
+    "endpoint_yaw_rad": 0.08358004975915463,
+    "rmse_xy_m": 0.07637755832868352,
+    "rmse_yaw_deg": 0.20943124419524858,
+    "rtf_mean": 0.9120986509985133,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.75633992864925,
+        "stamp_ns": 119553010148
+      },
+      {
+        "direction": "east",
+        "world_y": 8.742194929599721,
+        "stamp_ns": 239075045529
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.297475840287719,
+          "stamp_ns": 41956614324
+        },
+        {
+          "direction": "east",
+          "world_y": 9.302169915076684,
+          "stamp_ns": 316402043487
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.14219025574837,
+          "stamp_ns": 91506612964
+        },
+        {
+          "direction": "east",
+          "world_y": 8.162381230151974,
+          "stamp_ns": 267225951061
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.593070283932069,
+          "stamp_ns": 149989342772
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "pose_spawn_world": [
+      29.994999832129135,
+      8.721643334099383,
+      0.01,
+      0.0,
+      0.0,
+      3.142436893821275
+    ],
+    "sensor_evidence": {
+      "scan_messages_before_goal": 23,
+      "lidar_valid_beams_all_scans": 1403,
+      "lidar_beam_temporal_stddev_median_m": 0.0,
+      "gyro_z_stddev_rad_s": {
+        "/imu_4/raw": 0.010016321538779729,
+        "/imu_3/raw": 0.010475747705496315,
+        "/imu_2/raw": 0.010137929703902152,
+        "/imu_1/raw": 0.009621241135783614
+      },
+      "accel_x_stddev_m_s2": {
+        "/imu_4/raw": 0.112891980233287,
+        "/imu_3/raw": 0.09857966078612761,
+        "/imu_2/raw": 0.09216626526590917,
+        "/imu_1/raw": 0.09695839226029279
+      },
+      "imu_messages_before_goal": {
+        "/imu_4/raw": 203,
+        "/imu_3/raw": 203,
+        "/imu_2/raw": 203,
+        "/imu_1/raw": 203
+      },
+      "pre_goal_xy_span_m": 0.0
+    },
+    "imu_fusion": {
+      "accepted_channel_counts": {
+        "2": 3,
+        "3": 7157
+      },
+      "samples": 7160,
+      "safe_action_advisory_samples": 0
+    },
+    "mcap_files": 1,
+    "recording_bytes": 64169267
+  },
+  {
+    "condition": "noise",
+    "seed": 340,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_013335_544656_550997/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_013335_544656_550997",
+    "gate_result": "PASS",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 326.188,
+    "distance_m": 60.03128988561445,
+    "min_clearance_m": 0.19383410455827565,
+    "wall_clearance_m": 0.19383410455827565,
+    "a10_clearance_m": 0.19394440150807135,
+    "endpoint_xy_m": 0.02131039812024107,
+    "endpoint_yaw_rad": 0.09649642437156883,
+    "rmse_xy_m": 0.09194484988611601,
+    "rmse_yaw_deg": 0.22035136296420754,
+    "rtf_mean": 0.9095689755321464,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.741151984134046,
+        "stamp_ns": 123707438639
+      },
+      {
+        "direction": "east",
+        "world_y": 8.736217990023528,
+        "stamp_ns": 243945836106
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.33744688437099,
+          "stamp_ns": 46038820504
+        },
+        {
+          "direction": "east",
+          "world_y": 9.34713872867042,
+          "stamp_ns": 321367731788
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.104410063469757,
+          "stamp_ns": 95628146366
+        },
+        {
+          "direction": "east",
+          "world_y": 8.103922878232428,
+          "stamp_ns": 272158784169
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.647176209952579,
+          "stamp_ns": 154004811865
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "pose_spawn_world": [
+      29.994999832129135,
+      8.721643334099383,
+      0.01,
+      0.0,
+      0.0,
+      3.142436893821275
+    ],
+    "sensor_evidence": {
+      "scan_messages_before_goal": 20,
+      "lidar_valid_beams_all_scans": 1403,
+      "lidar_beam_temporal_stddev_median_m": 0.01940557360649109,
+      "gyro_z_stddev_rad_s": {
+        "/imu_2/raw": 0.02317135269453649,
+        "/imu_1/raw": 0.020162943261778917,
+        "/imu_4/raw": 0.019447365191874275,
+        "/imu_3/raw": 0.019688130191266414
+      },
+      "accel_x_stddev_m_s2": {
+        "/imu_2/raw": 0.2137054431555773,
+        "/imu_1/raw": 0.19269941219858677,
+        "/imu_4/raw": 0.20804756410209144,
+        "/imu_3/raw": 0.18070348098754657
+      },
+      "imu_messages_before_goal": {
+        "/imu_2/raw": 184,
+        "/imu_1/raw": 184,
+        "/imu_4/raw": 183,
+        "/imu_3/raw": 183
+      },
+      "pre_goal_xy_span_m": 0.0
+    },
+    "imu_fusion": {
+      "accepted_channel_counts": {
+        "0": 1,
+        "2": 2,
+        "3": 7169
+      },
+      "samples": 7172,
+      "safe_action_advisory_samples": 1
+    },
+    "mcap_files": 1,
+    "recording_bytes": 62846754
+  },
+  {
+    "condition": "pose",
+    "seed": 340,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_013354_852722_552819/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_013354_852722_552819",
+    "gate_result": "PASS",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 335.331,
+    "distance_m": 60.85724317494315,
+    "min_clearance_m": 0.20144951926663585,
+    "wall_clearance_m": 0.20436208733323902,
+    "a10_clearance_m": 0.20144951926663585,
+    "endpoint_xy_m": 0.011472529803958322,
+    "endpoint_yaw_rad": 0.09972477556748355,
+    "rmse_xy_m": 0.07667653066510227,
+    "rmse_yaw_deg": 0.206057597229331,
+    "rtf_mean": 0.9148494838024244,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.748745548167188,
+        "stamp_ns": 121806772102
+      },
+      {
+        "direction": "east",
+        "world_y": 8.744135734876178,
+        "stamp_ns": 250210870313
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.303096333863808,
+          "stamp_ns": 44199046165
+        },
+        {
+          "direction": "east",
+          "world_y": 9.304124422699848,
+          "stamp_ns": 327728583308
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.149869446306875,
+          "stamp_ns": 93739966516
+        },
+        {
+          "direction": "east",
+          "world_y": 8.158095641840218,
+          "stamp_ns": 278380636211
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.592863649277756,
+          "stamp_ns": 152588569432
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "pose_spawn_world": [
+      30.297564927032294,
+      8.84151989194054,
+      0.01,
+      0.0,
+      0.0,
+      3.2342758986190385
+    ],
+    "sensor_evidence": {
+      "scan_messages_before_goal": 19,
+      "lidar_valid_beams_all_scans": 1402,
+      "lidar_beam_temporal_stddev_median_m": 0.0,
+      "gyro_z_stddev_rad_s": {
+        "/imu_4/raw": 0.0098349734361686,
+        "/imu_3/raw": 0.010631163078613377,
+        "/imu_2/raw": 0.010030892305940153,
+        "/imu_1/raw": 0.009701922510856826
+      },
+      "accel_x_stddev_m_s2": {
+        "/imu_4/raw": 0.10752021189456526,
+        "/imu_3/raw": 0.09942823957364737,
+        "/imu_2/raw": 0.09026012343463988,
+        "/imu_1/raw": 0.1019413428744612
+      },
+      "imu_messages_before_goal": {
+        "/imu_4/raw": 176,
+        "/imu_3/raw": 176,
+        "/imu_2/raw": 176,
+        "/imu_1/raw": 176
+      },
+      "pre_goal_xy_span_m": 0.0
+    },
+    "imu_fusion": {
+      "accepted_channel_counts": {
+        "2": 3,
+        "3": 7328
+      },
+      "samples": 7331,
+      "safe_action_advisory_samples": 0
+    },
+    "mcap_files": 1,
+    "recording_bytes": 63889826
+  },
+  {
+    "condition": "combined",
+    "seed": 340,
+    "bag": "outputs/tower2_world_v2/experiments/nav_batch_20261221_013348_747920_551981/ekf-rf2o-imu3-wheel-off/bag",
+    "batch": "outputs/tower2_world_v2/experiments/nav_batch_20261221_013348_747920_551981",
+    "gate_result": "PASS",
+    "gate_checks": {
+      "nav2_success": true,
+      "waypoints_completed": true,
+      "unique_nav_goals": true,
+      "door_both_directions_in_opening": true,
+      "actual_endpoint": true,
+      "stopped_at_endpoint": true,
+      "pose_coverage": true,
+      "no_obstacle_clearance_violation": true,
+      "contact_free": true,
+      "no_supervisor_critical": true,
+      "within_timeout": true,
+      "all_obstacle_segments_traversed": true
+    },
+    "contact_free": true,
+    "external_contact_pairs": 0,
+    "floor_contact_pairs": 4,
+    "physical_monitor_enabled": true,
+    "sim_elapsed_s": 331.422,
+    "distance_m": 60.65566288442764,
+    "min_clearance_m": 0.19911660971969236,
+    "wall_clearance_m": 0.19911660971969236,
+    "a10_clearance_m": 0.20339769726791362,
+    "endpoint_xy_m": 0.006318176548919237,
+    "endpoint_yaw_rad": 0.10927793982293489,
+    "rmse_xy_m": 0.08886300117663938,
+    "rmse_yaw_deg": 0.21977078543568684,
+    "rtf_mean": 0.9124020483204297,
+    "segments_done": 6,
+    "door_crossings": [
+      {
+        "direction": "west",
+        "world_y": 8.741969966976118,
+        "stamp_ns": 122224579346
+      },
+      {
+        "direction": "east",
+        "world_y": 8.725450182378946,
+        "stamp_ns": 245359117176
+      }
+    ],
+    "obstacle_passages": {
+      "A10_east": [
+        {
+          "direction": "west",
+          "world_y": 9.327771774015114,
+          "stamp_ns": 44473186993
+        },
+        {
+          "direction": "east",
+          "world_y": 9.343889482992061,
+          "stamp_ns": 322853903317
+        }
+      ],
+      "A10_west": [
+        {
+          "direction": "west",
+          "world_y": 8.109025659844663,
+          "stamp_ns": 94203176582
+        },
+        {
+          "direction": "east",
+          "world_y": 8.105598749984283,
+          "stamp_ns": 273599288946
+        }
+      ],
+      "A10_lobby": [
+        {
+          "direction": "south",
+          "world_x": 5.643622441091286,
+          "stamp_ns": 153408556186
+        }
+      ]
+    },
+    "nav_status": 4,
+    "phase": "succeeded",
+    "max_pose_gap_s": 0.05,
+    "max_command_v_m_s": 0.2,
+    "pose_spawn_world": [
+      30.297564927032294,
+      8.84151989194054,
+      0.01,
+      0.0,
+      0.0,
+      3.2342758986190385
+    ],
+    "sensor_evidence": {
+      "scan_messages_before_goal": 19,
+      "lidar_valid_beams_all_scans": 1402,
+      "lidar_beam_temporal_stddev_median_m": 0.019587866961956024,
+      "gyro_z_stddev_rad_s": {
+        "/imu_4/raw": 0.021591136894813852,
+        "/imu_2/raw": 0.01949173333918451,
+        "/imu_3/raw": 0.020978629017000382,
+        "/imu_1/raw": 0.019480102713316114
+      },
+      "accel_x_stddev_m_s2": {
+        "/imu_4/raw": 0.19413345773179602,
+        "/imu_2/raw": 0.21357984210145348,
+        "/imu_3/raw": 0.2068384035924758,
+        "/imu_1/raw": 0.19261594009412092
+      },
+      "imu_messages_before_goal": {
+        "/imu_4/raw": 173,
+        "/imu_2/raw": 173,
+        "/imu_3/raw": 172,
+        "/imu_1/raw": 172
+      },
+      "pre_goal_xy_span_m": 0.0
+    },
+    "imu_fusion": {
+      "accepted_channel_counts": {
+        "2": 2,
+        "3": 7262
+      },
+      "samples": 7264,
+      "safe_action_advisory_samples": 0
+    },
+    "mcap_files": 1,
+    "recording_bytes": 63713734
+  }
+]

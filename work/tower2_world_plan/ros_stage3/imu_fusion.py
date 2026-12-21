@@ -306,6 +306,7 @@ class ImuFusion(Node):
         batch["monitor"] = {
             "scenario": profile.get("scenario"), "spawn": profile.get("spawn"),
             "milestone": profile.get("milestone"), "recovery_events": recovery_events,
+            "sensor_noise": profile.get("sensor_noise"), "spawn_offset": profile.get("r5_spawn_offset"),
             "route_events": route_events,
             "route_obstacles": [{"name": name, "pose": to_local_pose({"x": x, "y": y, "yaw": 0}, origin),
                                  "width": w, "depth": d}

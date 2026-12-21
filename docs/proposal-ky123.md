@@ -115,6 +115,8 @@ localization encoder ON dan OFF pada Bagian 3 memakai protokol tersendiri.
 | R1 · Rute panjang nominal | 10 seed berpasangan 311–320 | A* 9/10 dan Dijkstra 9/10. Gate skenario lulus. |
 | R9 · Rute panjang dengan A10 | 10 seed dan start yang sama dengan R1 | A* 1/10 dan Dijkstra 10/10. Error planner 208 turun dari 19 menjadi 0. |
 | R2–R4 · Sekuens goal dan endurance | 12 misi ke empat tujuan, satu stack selama 60 menit waktu nyata | 12/12 lulus. Galat akhir maksimum 8,20 cm dan 0,124 rad. Tidak tercatat kontak eksternal atau restart. |
+| R5 · Variasi noise dan pose awal | 40 trial pada 10 seed berpasangan 331–340 | Baseline, noise, dan pose masing-masing 10/10. Gabungan 9/10. Gate R5 lulus. |
+| R6 · Beban komputasi | 20 trial baseline dan CPU/RAM pada seed 331–340 | Navigasi 10/10 per kondisi. Seluruh gate lulus pada 8/10 baseline dan 1/10 berbeban. Gate timing R6 belum lulus. |
 | R7–R8 · Gangguan dan goal baru | Scan dropout dan TF hilang, masing-masing tiga seed | 6/6 lulus. Perpindahan aktual tersampel setelah data pulih hingga goal baru adalah 0 mm. |
 
 ![Hasil R1 dan R9 per seed untuk NavFn A* dan Dijkstra](assets/ky123-m1-m6/m6-navfn-seeds.png)
@@ -133,15 +135,29 @@ Uji endurance berjalan pada RTF 1,000. CPU rata-rata 2,49 core dan p95
 100 ms, yaitu **0,23%** terhadap gate **≤1%**. Pengukuran dilakukan di komputer
 simulasi dengan Gazebo tanpa GUI. [Laporan, metrik, dan cara replay endurance](m6-endurance.md)
 
+![Status setiap seed pada empat kondisi R5](assets/ky123-m1-m6/m6-r5-seeds.png)
+
+*Gambar 7. Status gate R5 per kondisi dan seed. Kasus gabungan seed 338
+merekam status Nav2 berhasil dan yaw aktual 0,250 rad dengan batas 0,20 rad.*
+[Laporan dan daftar output R5](m6-r5.md)
+
+![Latensi, jitter, serta deadline miss pada seed R6](assets/ky123-m1-m6/m6-r6-timing.png)
+
+*Gambar 8. Metrik timing per seed untuk baseline dan beban CPU/RAM dalam
+R6. Garis putus-putus menandai batas deadline miss 1% per trial.*
+[Laporan dan daftar output R6](m6-r6.md)
+
 ## 7. Bukti, replikasi, dan tahap berikutnya
 
 | Tahap | Bukti yang dapat dikutip |
 |---|---|
-| P0–M2 · Smoke test, odometri, mapping dan localization | [Status dan angka pilot](progress.md) · [Laporan sprint](ky123-sprint-progress.md) · [CSV localization](proposal-data/localization-encoder.csv) |
+| P0–M2 · Smoke test, odometri, mapping dan localization | [Status dan angka pilot](progress.md) · [CSV localization](proposal-data/localization-encoder.csv) · [ZIP data dan peta pilot](proposal-data/p0-m4/evidence.zip) |
 | M3–M4 · Goal nominal, detour dan kondisi jalur tertutup | [Hasil dan cara replay A8/D3](ky123-sprint-progress.md) · [CSV uji A5–A9](assets/ky123-m1-m6/m4-metrics.csv) |
 | M5 · Pilot dan benchmark lintas seed | [Laporan M5](m5-evidence.md) · [CSV dan arsip bukti](proposal-data/README.md) |
 | M6 R1/R9 · Benchmark NavFn | [CSV per seed](proposal-data/m6-rcl-benchmark/planner-comparison.csv) · [ZIP bukti dan konfigurasi](proposal-data/m6-rcl-benchmark/evidence.zip) · [Manifest 40 rosbag](proposal-data/m6-rcl-benchmark/manifest.json) |
 | M6 R2–R4 · Endurance | [CSV 12 misi](proposal-data/m6-endurance/missions.csv) · [Metrik lengkap](proposal-data/m6-endurance/metrics.json) · [ZIP CPU/RAM per proses](proposal-data/m6-endurance/evidence.zip) · [Bukti replay](proposal-data/m6-endurance/replay-verification.json) |
+| M6 R5 · Noise dan pose awal | [CSV 40 trial](proposal-data/m6-r5/trials.csv) · [CSV 30 pasangan](proposal-data/m6-r5/paired.csv) · [ZIP bukti](proposal-data/m6-r5/evidence.zip) · [Manifest rosbag](proposal-data/m6-r5/manifest.json) |
+| M6 R6 · Beban CPU/RAM | [CSV 20 trial](proposal-data/m6-r6/trials.csv) · [CSV 10 pasangan](proposal-data/m6-r6/paired.csv) · [ZIP timing dan beban](proposal-data/m6-r6/evidence.zip) · [Manifest rosbag](proposal-data/m6-r6/manifest.json) |
 | M6 R7–R8 · Pemulihan | [Laporan, CSV dan replay](m6-r7-r8.md) · [ZIP bukti](proposal-data/m6-r7-r8/evidence.zip) |
 
 Untuk mereplikasi hasil, ikuti [urutan startup](getting-started.md) dan
@@ -152,10 +168,10 @@ Rosbag MCAP dan pose graph baseline tersedia di workspace simulator pada
 lokalisasi dari klon baru, salin bag utuh, direktori batch yang dirujuk
 manifest, serta empat berkas baseline `.posegraph`, `.data`, `.pgm`, dan `.yaml`.
 
-Uji M6 yang masih terbuka adalah **R5**, generalisasi melalui variasi noise,
-pose dan seed, serta **R6**, beban komputasi terkontrol. Hasil proposal
-berlaku untuk simulasi KY123 tanpa pengguna. Uji pada Raspberry Pi/ESP32 dan
-peralihan kendali manual–otonom pada kursi fisik tetap menjadi tahap lanjutan.
+Semua skenario R1–R9 pada cakupan benchmark simulator telah dijalankan.
+Gate **R6** masih terbuka dan perlu uji ulang setelah investigasi timing.
+Hasil proposal berlaku untuk simulasi KY123 tanpa pengguna.
+[Daftar pekerjaan yang masih terbuka](progress.md#pekerjaan-yang-masih-terbuka)
 
 ## Referensi teknis
 
